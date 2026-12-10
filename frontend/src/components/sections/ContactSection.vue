@@ -10,14 +10,20 @@ const props = withDefaults(
     profile: ProfileInfo;
     links: ContactLink[];
     showHeading?: boolean;
+    showLinksPanel?: boolean;
   }>(),
   {
     showHeading: true,
+    showLinksPanel: true,
   },
 );
 
 const { t } = useI18n({ useScope: "global" });
 const { localizedPath } = useLocalizedPath();
+
+const isExternalLink = (href?: string): boolean => {
+  return Boolean(href && /^https?:\/\//i.test(href));
+};
 </script>
 
 <template>
@@ -46,13 +52,13 @@ const { localizedPath } = useLocalizedPath();
           </div>
         </div>
 
-        <div class="links-panel">
+        <div v-if="props.showLinksPanel" class="links-panel">
           <a
             v-for="link in links"
             :key="link.label"
             :href="link.href"
-            :target="link.href ? '_blank' : undefined"
-            :rel="link.href ? 'noreferrer' : undefined"
+            :target="isExternalLink(link.href) ? '_blank' : undefined"
+            :rel="isExternalLink(link.href) ? 'noopener noreferrer' : undefined"
             class="link-item"
           >
             <div class="link-icon">
@@ -65,11 +71,40 @@ const { localizedPath } = useLocalizedPath();
               }}</span>
             </div>
             <AppIcon
-              :icon="link.href ? 'mdi-arrow-top-right' : 'mdi-clock-outline'"
+              :icon="
+                link.href
+                  ? isExternalLink(link.href)
+                    ? 'mdi-arrow-top-right'
+                    : 'mdi-arrow-right'
+                  : 'mdi-clock-outline'
+              "
               size="16"
               class="link-arrow"
             />
           </a>
+        </div>
+
+        <div v-else class="links-panel direct-details-panel">
+          <a :href="`mailto:${profile.email}`" class="link-item">
+            <div class="link-icon">
+              <AppIcon icon="mdi-email-outline" size="20" />
+            </div>
+            <div class="link-content">
+              <span class="link-label">{{ t("contact.emailLabel") }}</span>
+              <span class="link-sublabel direct-email">{{ profile.email }}</span>
+            </div>
+            <AppIcon icon="mdi-arrow-right" size="16" class="link-arrow" />
+          </a>
+
+          <div class="link-item static-item">
+            <div class="link-icon">
+              <AppIcon icon="mdi-map-marker-outline" size="20" />
+            </div>
+            <div class="link-content">
+              <span class="link-label">{{ t("contact.locationLabel") }}</span>
+              <span class="link-sublabel">{{ profile.location }}</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -167,6 +202,19 @@ const { localizedPath } = useLocalizedPath();
 
 .link-item:hover {
   background: var(--chip-bg);
+}
+
+.static-item:hover {
+  background: transparent;
+}
+
+.direct-details-panel {
+  justify-content: center;
+}
+
+.direct-email {
+  color: var(--primary);
+  font-weight: 600;
 }
 
 .link-icon {

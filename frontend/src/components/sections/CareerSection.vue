@@ -70,7 +70,7 @@ const { localizedPath } = useLocalizedPath();
       </div>
 
       <div v-if="props.showViewAll" class="section-footer reveal-up" style="--delay: 260ms">
-        <RouterLink :to="localizedPath('/career')" class="section-link">
+        <RouterLink :to="localizedPath('/cv')" class="section-link">
           {{ t("career.viewAll") }}
           <AppIcon icon="mdi-arrow-right" size="16" />
         </RouterLink>

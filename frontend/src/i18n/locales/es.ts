@@ -5,10 +5,8 @@ export const messages = {
   nav: {
     overview: "Inicio",
     cv: "CV",
-    career: "Trayectoria",
     publications: "Investigación",
     projects: "Proyectos",
-    profiles: "Perfiles",
     contact: "Contacto",
     consulting: "Consultoría",
     services: "Líneas de investigación",
@@ -63,7 +61,7 @@ export const messages = {
     kicker: "Curriculum Vitae",
     heading: "CV",
     copy: "Formación académica, cargos y cualificaciones técnicas en modelización climática regional, ingeniería de datos climáticos y software científico.",
-    download: "Descargar CV (PDF)",
+    printPdf: "Imprimir / Guardar como PDF",
     profileTitle: "Perfil",
     professionalAppointments: "Cargos",
     education: "Formación",
@@ -121,6 +119,7 @@ export const messages = {
   },
   profiles: {
     heading: "Perfiles externos",
+    copy: "Perfiles académicos, de código, institucionales y notas públicas verificables.",
     visitProfile: "Abrir perfil",
     comingSoon: "Próximamente",
     categories: {
@@ -162,6 +161,8 @@ export const messages = {
     kicker: "Contacto",
     heading: "¿Interesado en colaborar o en experiencia climática aplicada?",
     copy: "Estaré encantado de conversar sobre colaboraciones de investigación, cuestiones de datos y modelización climática, docencia y proyectos aplicados en la intersección entre ciencia del clima y software.",
+    emailLabel: "Contacto público",
+    locationLabel: "Ubicación",
     primaryCta: "Enviar un correo",
     secondaryCta: "Ver mi CV",
     openProfile: "Abrir perfil",
@@ -187,12 +188,6 @@ export const messages = {
       metaTitle: "CV",
       copy: "Formación académica, cargos, distinciones y cualificaciones técnicas en ciencia climática y software de investigación.",
     },
-    career: {
-      title: "Trayectoria",
-      kicker: "Investigación, docencia, ciencia aplicada",
-      metaTitle: "Trayectoria",
-      copy: "Una vista cronológica de mis etapas en investigación climática, docencia universitaria y dirección científica aplicada.",
-    },
     publications: {
       title: "Investigación",
       kicker: "Publicaciones y resultados",
@@ -207,12 +202,6 @@ export const messages = {
       kicker: "Software de investigación, modelización y HPC",
       metaTitle: "Proyectos",
       copy: "Proyectos académicos de modelización climática, software de investigación, infraestructura de datos climáticos y flujos de trabajo HPC.",
-    },
-    profiles: {
-      title: "Perfiles externos",
-      kicker: "Registro público de investigación",
-      metaTitle: "Perfiles",
-      copy: "Dónde mis publicaciones, mi código y mi perfil profesional son públicamente visibles y verificables de forma independiente.",
     },
     contact: {
       title: "Contacto",
@@ -252,10 +241,8 @@ export const content: SiteContent = {
     { label: "nav.overview", to: "/" },
     { label: "nav.publications", to: "/publications" },
     { label: "nav.projects", to: "/projects" },
-    { label: "nav.career", to: "/career" },
     { label: "nav.cv", to: "/cv" },
     { label: "nav.consulting", to: "/consulting" },
-    { label: "nav.profiles", to: "/profiles" },
     { label: "nav.contact", to: "/contact" },
     { label: "nav.garden", to: "https://garden.benrlschmidt.de", external: true },
   ],
@@ -728,6 +715,14 @@ export const content: SiteContent = {
       description:
         "Página institucional en la Universidad Técnica de Brandeburgo Cottbus-Senftenberg.",
       category: "Academic",
+    },
+    {
+      label: "Jardín digital",
+      href: "https://garden.benrlschmidt.de",
+      icon: "mdi-sprout-outline",
+      description:
+        "Notas públicas sobre ciencia climática, computación científica, NixOS y flujos de investigación.",
+      category: "Personal",
     },
   ],
   services: [

@@ -290,15 +290,15 @@ export const legalDocuments: LegalDocumentsByPage = {
         id: "no-contract",
         heading: "2. Ausencia de relación contractual o de consultoría",
         paragraphs: [
-          "Todos los contenidos de este sitio web —incluidos los resúmenes de investigación, las descripciones de proyectos y el currículum descargable— se facilitan únicamente con fines informativos generales y no constituyen una oferta vinculante ni asesoramiento científico, técnico o empresarial individualizado.",
-          "La mera visita al sitio web, la descarga de documentos o el envío de una consulta inicial por correo electrónico o teléfono no establece ningún contrato de consultoría, servicios, empleo ni colaboración. Cualquier encargo profesional requiere un acuerdo escrito independiente.",
+          "Todos los contenidos de este sitio web —incluidos los resúmenes de investigación, las descripciones de proyectos y el currículum vítae (incluidas las copias impresas o guardadas en PDF)— se facilitan únicamente con fines informativos generales y no constituyen una oferta vinculante ni asesoramiento científico, técnico o empresarial individualizado.",
+          "La mera visita al sitio web, la impresión o el guardado de páginas o el envío de una consulta inicial por correo electrónico o teléfono no establece ningún contrato de consultoría, servicios, empleo ni colaboración. Cualquier encargo profesional requiere un acuerdo escrito independiente.",
         ],
       },
       {
         id: "intellectual-property",
         heading: "3. Propiedad intelectual y derechos de autor",
         paragraphs: [
-          "Todos los textos, la estructura, el diseño, los gráficos, las fotografías y los documentos de currículum creados por el operador en este sitio web están protegidos por la ley alemana de derechos de autor (Urheberrechtsgesetz – UrhG).",
+          "Todos los textos, la estructura, el diseño, los gráficos, las fotografías y los contenidos del currículum vítae creados por el operador en este sitio web están protegidos por la ley alemana de derechos de autor (Urheberrechtsgesetz – UrhG).",
           "Cualquier reproducción, adaptación, distribución o explotación comercial que exceda las excepciones legales (como el uso privado conforme al § 53 UrhG o la cita académica adecuada conforme al § 51 UrhG) requiere el consentimiento previo por escrito.",
           "Las publicaciones científicas revisadas por pares, los conjuntos de datos y los repositorios de software de código abierto enlazados están sujetos a las condiciones de sus respectivas editoriales o licencias de código abierto.",
         ],

@@ -5,10 +5,8 @@ export const messages = {
   nav: {
     overview: "Überblick",
     cv: "Lebenslauf",
-    career: "Werdegang",
     publications: "Forschung",
     projects: "Projekte",
-    profiles: "Profile",
     contact: "Kontakt",
     consulting: "Beratung",
     services: "Forschungsschwerpunkte",
@@ -63,7 +61,7 @@ export const messages = {
     kicker: "Lebenslauf",
     heading: "Lebenslauf",
     copy: "Akademischer Werdegang, Positionen und technische Qualifikationen in regionaler Klimamodellierung, Klimadaten-Engineering und wissenschaftlicher Software.",
-    download: "Lebenslauf herunterladen (PDF)",
+    printPdf: "Drucken / Als PDF speichern",
     profileTitle: "Profil",
     professionalAppointments: "Positionen",
     education: "Ausbildung",
@@ -121,6 +119,7 @@ export const messages = {
   },
   profiles: {
     heading: "Externe Profile",
+    copy: "Verifizierte wissenschaftliche, technische, institutionelle und persönliche Profile.",
     visitProfile: "Profil öffnen",
     comingSoon: "Demnächst",
     categories: {
@@ -162,6 +161,8 @@ export const messages = {
     kicker: "Kontakt",
     heading: "Interesse an Zusammenarbeit oder angewandter Klimaexpertise?",
     copy: "Ich freue mich über Anfragen zu Forschungskooperationen, Klimadaten- und Modellierungsfragen, Lehre sowie angewandten Projekten an der Schnittstelle von Klimawissenschaft und Software.",
+    emailLabel: "Öffentlicher Kontakt",
+    locationLabel: "Standort",
     primaryCta: "E-Mail schreiben",
     secondaryCta: "Lebenslauf ansehen",
     openProfile: "Profil öffnen",
@@ -187,12 +188,6 @@ export const messages = {
       metaTitle: "Lebenslauf",
       copy: "Akademischer Werdegang, Positionen, Auszeichnungen und technische Qualifikationen in Klimawissenschaft und Forschungssoftware.",
     },
-    career: {
-      title: "Werdegang",
-      kicker: "Forschung, Lehre, angewandte Wissenschaft",
-      metaTitle: "Werdegang",
-      copy: "Ein chronologischer Blick auf meine Stationen in der Klimaforschung, der universitären Lehre und der angewandten wissenschaftlichen Leitung.",
-    },
     publications: {
       title: "Forschung",
       kicker: "Publikationen und Ergebnisse",
@@ -207,12 +202,6 @@ export const messages = {
       kicker: "Forschungssoftware, Modellierung und HPC",
       metaTitle: "Projekte",
       copy: "Akademische Klimamodellierungsprojekte, Forschungssoftware, Klimadaten-Infrastruktur und HPC-Workflows, die ich entwerfe und leite.",
-    },
-    profiles: {
-      title: "Externe Profile",
-      kicker: "Öffentliche Forschungsbilanz",
-      metaTitle: "Profile",
-      copy: "Wo meine Publikationen, mein Code und mein berufliches Profil öffentlich sichtbar und unabhängig überprüfbar sind.",
     },
     contact: {
       title: "Kontakt",
@@ -252,10 +241,8 @@ export const content: SiteContent = {
     { label: "nav.overview", to: "/" },
     { label: "nav.publications", to: "/publications" },
     { label: "nav.projects", to: "/projects" },
-    { label: "nav.career", to: "/career" },
     { label: "nav.cv", to: "/cv" },
     { label: "nav.consulting", to: "/consulting" },
-    { label: "nav.profiles", to: "/profiles" },
     { label: "nav.contact", to: "/contact" },
     { label: "nav.garden", to: "https://garden.benrlschmidt.de", external: true },
   ],
@@ -728,6 +715,14 @@ export const content: SiteContent = {
       description:
         "Fachgebietsseite an der Brandenburgischen Technischen Universität Cottbus-Senftenberg.",
       category: "Academic",
+    },
+    {
+      label: "Digitaler Garten",
+      href: "https://garden.benrlschmidt.de",
+      icon: "mdi-sprout-outline",
+      description:
+        "Öffentliche Arbeitsnotizen zu Klimawissenschaft, wissenschaftlichem Rechnen, NixOS und Forschungsworkflows.",
+      category: "Personal",
     },
   ],
   services: [

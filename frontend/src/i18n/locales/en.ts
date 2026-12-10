@@ -5,10 +5,8 @@ export const messages = {
   nav: {
     overview: "Overview",
     cv: "CV",
-    career: "Experience",
     publications: "Research",
     projects: "Projects",
-    profiles: "Profiles",
     contact: "Contact",
     consulting: "Consulting",
     services: "Research Focus",
@@ -63,7 +61,7 @@ export const messages = {
     kicker: "Curriculum Vitae",
     heading: "CV",
     copy: "Academic background, appointments, and technical qualifications in regional climate modelling, climate data engineering, and scientific software.",
-    download: "Download CV (PDF)",
+    printPdf: "Print / Save as PDF",
     profileTitle: "Profile",
     professionalAppointments: "Appointments",
     education: "Education",
@@ -121,6 +119,7 @@ export const messages = {
   },
   profiles: {
     heading: "External Profiles",
+    copy: "Verified academic, code, institutional, and writing profiles across the web.",
     visitProfile: "Open profile",
     comingSoon: "Coming soon",
     categories: {
@@ -162,6 +161,8 @@ export const messages = {
     kicker: "Contact",
     heading: "Interested in collaboration or applied climate expertise?",
     copy: "I am happy to discuss research collaborations, climate data and modelling questions, teaching, and applied projects at the intersection of climate science and software.",
+    emailLabel: "Public Contact",
+    locationLabel: "Location",
     primaryCta: "Send an email",
     secondaryCta: "Review my CV",
     openProfile: "Open profile",
@@ -187,12 +188,6 @@ export const messages = {
       metaTitle: "CV",
       copy: "Academic background, appointments, distinctions, and technical qualifications in climate science and research software.",
     },
-    career: {
-      title: "Experience",
-      kicker: "Research, Teaching, Applied Science",
-      metaTitle: "Experience",
-      copy: "A chronological view of my appointments in climate research, university teaching, and applied scientific leadership.",
-    },
     publications: {
       title: "Research",
       kicker: "Publications and Findings",
@@ -207,12 +202,6 @@ export const messages = {
       kicker: "Research Software, Modelling, and HPC",
       metaTitle: "Projects",
       copy: "Academic climate-modelling initiatives, research software, climate data infrastructure, and HPC workflows I build and lead.",
-    },
-    profiles: {
-      title: "External Profiles",
-      kicker: "Public Research Record",
-      metaTitle: "Profiles",
-      copy: "Where my publications, code, and professional profile are publicly visible and independently verifiable.",
     },
     contact: {
       title: "Contact",
@@ -252,10 +241,8 @@ export const content: SiteContent = {
     { label: "nav.overview", to: "/" },
     { label: "nav.publications", to: "/publications" },
     { label: "nav.projects", to: "/projects" },
-    { label: "nav.career", to: "/career" },
     { label: "nav.cv", to: "/cv" },
     { label: "nav.consulting", to: "/consulting" },
-    { label: "nav.profiles", to: "/profiles" },
     { label: "nav.contact", to: "/contact" },
     { label: "nav.garden", to: "https://garden.benrlschmidt.de", external: true },
   ],
@@ -728,6 +715,14 @@ export const content: SiteContent = {
       description:
         "Institutional chair page at Brandenburg University of Technology Cottbus-Senftenberg.",
       category: "Academic",
+    },
+    {
+      label: "Digital Garden",
+      href: "https://garden.benrlschmidt.de",
+      icon: "mdi-sprout-outline",
+      description:
+        "Public working notes on climate science, scientific computing, NixOS, and research workflows.",
+      category: "Personal",
     },
   ],
   services: [
