@@ -3,6 +3,7 @@ import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
+
 import type { PublicationInsight } from "@/types/site";
 
 defineProps<{
@@ -16,22 +17,15 @@ const { localizedPath } = useLocalizedPath();
 <template>
   <section id="publication-highlights" class="section-block section-anchor">
     <div class="app-container">
-      <div class="section-heading reveal-up" style="--delay: 40ms">
+      <div class="section-heading">
         <p class="kicker">{{ t("publicationHighlights.kicker") }}</p>
         <h2>{{ t("publicationHighlights.heading") }}</h2>
         <p class="section-copy">{{ t("publicationHighlights.copy") }}</p>
       </div>
 
       <div class="highlights-grid">
-        <article
-          v-for="(item, index) in insights"
-          :key="item.slug"
-          class="highlight-card reveal-up"
-          :style="`--delay: ${120 + index * 70}ms`"
-        >
-          <p class="highlight-outlet">
-            {{ item.outlet }} · {{ item.published.slice(0, 4) }}
-          </p>
+        <article v-for="item in insights" :key="item.slug" class="highlight-card">
+          <p class="highlight-outlet">{{ item.outlet }} · {{ item.published.slice(0, 4) }}</p>
           <h3 class="highlight-title">{{ item.title }}</h3>
           <p class="highlight-oneliner">{{ item.oneLiner }}</p>
 
@@ -48,11 +42,7 @@ const { localizedPath } = useLocalizedPath();
         </article>
       </div>
 
-      <div
-        v-if="insights.length"
-        class="section-footer reveal-up"
-        style="--delay: 420ms"
-      >
+      <div v-if="insights.length" class="section-footer">
         <RouterLink :to="localizedPath('/publications')" class="section-link">
           {{ t("publicationHighlights.viewAll") }}
           <AppIcon icon="mdi-arrow-right" size="16" />
@@ -65,7 +55,7 @@ const { localizedPath } = useLocalizedPath();
 <style scoped>
 .kicker {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -82,17 +72,22 @@ const { localizedPath } = useLocalizedPath();
 
 .highlights-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
 
 .highlight-card {
   display: flex;
   flex-direction: column;
-  padding: 1.15rem;
+  padding: 1.25rem;
   border: 1px solid var(--border-color);
   border-radius: 14px;
   background: var(--surface);
+  transition: border-color 0.15s ease;
+}
+
+.highlight-card:hover {
+  border-color: var(--primary-border);
 }
 
 .highlight-outlet {
@@ -105,16 +100,16 @@ const { localizedPath } = useLocalizedPath();
 }
 
 .highlight-title {
-  margin: 0.5rem 0 0;
+  margin: 0.45rem 0 0;
   font-size: 1.02rem;
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.4;
   color: var(--page-text);
 }
 
 .highlight-oneliner {
-  margin: 0.6rem 0 0;
-  font-size: 0.88rem;
+  margin: 0.55rem 0 0;
+  font-size: 0.89rem;
   line-height: 1.65;
   color: var(--page-text-muted);
 }
@@ -132,26 +127,37 @@ const { localizedPath } = useLocalizedPath();
   align-items: center;
   gap: 0.35rem;
   margin-top: auto;
-  padding-top: 0.9rem;
+  padding-top: 0.95rem;
   font-size: 0.87rem;
   font-weight: 600;
   color: var(--primary);
   text-decoration: none;
 }
 
+.detail-link:hover,
+.section-link:hover {
+  text-decoration: underline;
+}
+
 .section-footer {
   display: flex;
   justify-content: flex-start;
-  margin-top: 1rem;
+  margin-top: 1.25rem;
 }
 
 .section-link {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--primary);
   text-decoration: none;
+}
+
+@media (width <= 760px) {
+  .highlights-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

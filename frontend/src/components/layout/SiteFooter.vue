@@ -61,13 +61,13 @@ const onFooterNavClick = (event: MouseEvent, item: NavigationItem) => {
           </p>
         </div>
 
-        <nav class="footer-nav" aria-label="Footer navigation">
+        <nav class="footer-nav" :aria-label="t('a11y.footerNavigation')">
           <a
             v-for="item in content.navItems"
             :key="item.to"
             :href="item.external ? item.to : localizedPath(item.to)"
             :target="item.external ? '_blank' : undefined"
-            :rel="item.external ? 'noreferrer noopener' : undefined"
+            :rel="item.external ? 'noopener noreferrer' : undefined"
             class="footer-nav-link"
             @click="onFooterNavClick($event, item)"
           >

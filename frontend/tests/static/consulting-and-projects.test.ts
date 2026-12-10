@@ -326,21 +326,15 @@ describe("Separation of Research Collaborations and Consulting Clients", () => {
     for (const locale of LOCALES) {
       const expected = institutionNamesByLocale[locale];
 
-      // Homepage Research Collaborations section
+      // Homepage Research Focus section stays strictly academic (no commercial clients mixed in)
       const homePath = localizePath("/", locale);
       const homeDoc = parseHtml(readFileSync(htmlFilePathForRoute(homePath), "utf8"));
-      const homeCollabSection = homeDoc.querySelector("#research-collaborations");
-      expect(
-        homeCollabSection,
-        `Expected #research-collaborations section on ${homePath}`,
-      ).not.toBeNull();
-      const homeCollabText = homeCollabSection?.textContent ?? "";
-      expect(homeCollabText).toContain(expected.btu);
-      expect(homeCollabText).toContain(expected.tu);
-      expect(homeCollabText).toContain(expected.fu);
-      expect(homeCollabText).toContain(expected.pik);
-      expect(homeCollabText).not.toContain("farm-food-climate");
-      expect(homeCollabText).not.toContain("Alganize");
+      const homeFocusSection = homeDoc.querySelector("#research-focus");
+      expect(homeFocusSection, `Expected #research-focus section on ${homePath}`).not.toBeNull();
+      const homeFocusText = homeFocusSection?.textContent ?? "";
+      expect(homeFocusText).toContain(expected.btu);
+      expect(homeFocusText).not.toContain("farm-food-climate");
+      expect(homeFocusText).not.toContain("Alganize");
 
       // CV Research Collaborations card
       const cvPath = localizePath("/cv", locale);

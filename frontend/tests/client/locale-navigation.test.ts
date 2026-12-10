@@ -60,13 +60,16 @@ describe("client-side localized routing and locale switching", () => {
     );
 
     const langButtons = wrapper.findAll(".lang-switcher .lang-btn");
-    const deButton = langButtons.find((btn) => btn.text().trim() === "Deutsch");
-    const esButton = langButtons.find((btn) => btn.text().trim() === "Español");
-    const enButton = langButtons.find((btn) => btn.text().trim() === "English");
+    const deButton = langButtons.find((btn) => btn.attributes("lang") === "de");
+    const esButton = langButtons.find((btn) => btn.attributes("lang") === "es");
+    const enButton = langButtons.find((btn) => btn.attributes("lang") === "en");
 
     expect(deButton).toBeDefined();
     expect(esButton).toBeDefined();
     expect(enButton).toBeDefined();
+    expect(deButton!.attributes("aria-label")).toBe("Deutsch");
+    expect(esButton!.attributes("aria-label")).toBe("Español");
+    expect(enButton!.attributes("aria-label")).toBe("English");
 
     await deButton!.trigger("click");
     await vi.waitFor(() => {
@@ -115,7 +118,7 @@ describe("client-side localized routing and locale switching", () => {
 
     const esButton = wrapper
       .findAll(".lang-switcher .lang-btn")
-      .find((btn) => btn.text().trim() === "Español");
+      .find((btn) => btn.attributes("lang") === "es");
     await esButton!.trigger("click");
     await vi.waitFor(() => {
       expect(router.currentRoute.value.path).toBe("/es/publications/galapagos-downscaling");

@@ -173,10 +173,11 @@ export const legalDocuments: LegalDocumentsByPage = {
         heading: "4. Cookies, lokaler Speicher und Schriftarten",
         paragraphs: [
           "Diese Website setzt keine Cookies.",
-          "Zur technisch notwendigen Bereitstellung der Benutzeroberfläche nutzt die Website ausschließlich zwei Einträge im lokalen Speicher Ihres Browsers gemäß § 25 Abs. 2 Nr. 2 TDDDG (unbedingt erforderlich für den ausdrücklich gewünschten digitalen Dienst; keine Einwilligung erforderlich):",
+          "Zur technisch notwendigen Bereitstellung der Benutzeroberfläche nutzt die Website ausschließlich drei Einträge im lokalen Speicher Ihres Browsers gemäß § 25 Abs. 2 Nr. 2 TDDDG (unbedingt erforderlich für den ausdrücklich gewünschten digitalen Dienst; keine Einwilligung erforderlich):",
         ],
         items: [
           "localStorage (Schlüssel „locale“): Speichert lokal in Ihrem Browser die von Ihnen gewählte Anzeigesprache (en, de oder es), damit diese bei weiteren Seitenaufrufen erhalten bleibt. Es findet keine Übertragung an einen Server statt.",
+          "localStorage (Schlüssel „theme“): Speichert lokal in Ihrem Browser das von Ihnen gewählte Farbschema (hell oder dunkel), damit Ihre Anzeigeeinstellung bei weiteren Seitenaufrufen ohne Darstellungswechsel erhalten bleibt. Es findet keine Übertragung an einen Server statt.",
           "sessionStorage (Schlüssel „route-chunk-reload“): Temporärer, sitzungsbezogener technischer Marker, um nach einer Aktualisierung der Website im Falle einer veralteten Skriptdatei genau einmalig neu zu laden und Endlosschleifen zu vermeiden. Der Eintrag wird automatisch beim Navigieren oder Schließen des Browser-Tabs gelöscht.",
         ],
         definitions: [

@@ -20,18 +20,13 @@ const { t } = useI18n({ useScope: "global" });
 <template>
   <section id="profiles" class="section-block section-anchor">
     <div class="app-container">
-      <div v-if="props.showHeading" class="section-heading reveal-up" style="--delay: 80ms">
+      <div v-if="props.showHeading" class="section-heading">
         <h2>{{ t("profiles.heading") }}</h2>
         <p class="section-copy">{{ t("profiles.copy") }}</p>
       </div>
 
       <div class="profiles-grid">
-        <article
-          v-for="(profile, index) in props.profiles"
-          :key="profile.label"
-          class="profile-card reveal-up"
-          :style="`--delay: ${120 + index * 70}ms`"
-        >
+        <article v-for="profile in props.profiles" :key="profile.label" class="profile-card">
           <div class="card-header">
             <div class="card-icon">
               <AppIcon :icon="profile.icon" size="20" />
@@ -149,7 +144,7 @@ const { t } = useI18n({ useScope: "global" });
   margin-top: auto;
   padding-top: 0.8rem;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--primary);
   text-decoration: none;
   transition: opacity 0.15s ease;

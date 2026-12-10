@@ -177,10 +177,11 @@ export const legalDocuments: LegalDocumentsByPage = {
         heading: "4. Cookies, Browser Storage, and Web Fonts",
         paragraphs: [
           "This website does not use cookies.",
-          "For strictly necessary technical functionality, the website uses only two entries in your browser's local storage pursuant to § 25 (2) No. 2 TDDDG (strictly necessary to provide the digital service explicitly requested; no consent required):",
+          "For strictly necessary technical functionality, the website uses only three entries in your browser's local storage pursuant to § 25 (2) No. 2 TDDDG (strictly necessary to provide the digital service explicitly requested; no consent required):",
         ],
         items: [
           'localStorage (key "locale"): stores your selected interface language (en, de, or es) locally in your browser so your preference persists across visits. No data is transmitted to a server.',
+          'localStorage (key "theme"): stores your selected colour theme (light or dark) locally in your browser so your display preference persists across visits without flashing. No data is transmitted to a server.',
           'sessionStorage (key "route-chunk-reload"): temporary, session-scoped technical marker used solely to recover once if a browser requests an outdated script bundle after a site update, preventing reload loops. Cleared automatically on navigation or when closing the tab.',
         ],
         definitions: [

@@ -2,10 +2,20 @@ import type { SiteContent } from "@/types/site";
 
 export const messages = {
   lang: { en: "English", de: "Deutsch", es: "Español" },
+  a11y: {
+    skipToContent: "Skip to content",
+    openMenu: "Open navigation menu",
+    closeMenu: "Close navigation menu",
+    languageSwitcher: "Language selection",
+    switchToDark: "Switch to dark theme",
+    switchToLight: "Switch to light theme",
+    scrollToTop: "Scroll to top",
+    footerNavigation: "Footer navigation",
+  },
   nav: {
     overview: "Overview",
     cv: "CV",
-    publications: "Research",
+    publications: "Publications",
     projects: "Projects",
     contact: "Contact",
     consulting: "Consulting",
@@ -14,17 +24,21 @@ export const messages = {
     ariaLabel: "Main navigation",
   },
   hero: {
-    eyebrow: "Climate Science · Regional Modelling · Scientific Software",
+    eyebrow: "BTU Cottbus-Senftenberg · Chair of Atmospheric Processes",
+    viewPublications: "Publications",
     viewProjects: "View Projects",
-    openCv: "Open CV",
-    contactMe: "Contact Me",
+    openCv: "Curriculum Vitae",
+    contactMe: "Contact",
     researchFocus: "Research focus",
-    currentInterests: "What I work on",
+    currentInterests: "Current PostDoc & GArua",
     currentInterestsDetail:
       "At BTU Cottbus-Senftenberg (Chair of Atmospheric Processes) I investigate regional climate dynamics and cross-scale cloud and precipitation processes over the Galápagos Archipelago in DFG FOR 5938 (GArua). Alongside WRF and COSMO-CLM modelling, I build the data pipelines, validation workflows, and web platforms that turn model output into usable climate information, and apply these methods in applied settings as Chief Scientific Officer at Alganize.",
     coreStrengths: "Core toolkit",
     availability: "Open to research collaborations and applied climate projects",
     orcidLabel: "ORCID",
+    btuSpotlightKicker: "Active Research · DFG FOR 5938",
+    btuSpotlightCta: "Chair of Atmospheric Processes",
+    btuSpotlightProjectCta: "Explore research projects",
   },
   impact: {
     kicker: "At a Glance",
@@ -156,6 +170,11 @@ export const messages = {
     ctaButton: "Send an inquiry",
     ctaNonBinding:
       "Note: Initial contact via email is non-binding and does not form a binding contract or consulting agreement.",
+    homeCalloutKicker: "Applied Climate & Advisory",
+    homeCalloutHeading: "Independent scientific consulting",
+    homeCalloutCopy:
+      "Alongside my academic research at BTU Cottbus-Senftenberg, I advise organisations and climate-tech teams on regional climate modelling, data pipelines, scientific software, and HPC/Linux infrastructure, and serve as Chief Scientific Officer at Alganize.",
+    homeCalloutLink: "Explore consulting & applied work",
   },
   contact: {
     kicker: "Contact",
@@ -238,7 +257,6 @@ export const messages = {
 
 export const content: SiteContent = {
   navItems: [
-    { label: "nav.overview", to: "/" },
     { label: "nav.publications", to: "/publications" },
     { label: "nav.projects", to: "/projects" },
     { label: "nav.cv", to: "/cv" },

@@ -1,13 +1,9 @@
 <script setup lang="ts">
-import CareerSection from "@/components/sections/CareerSection.vue";
-import ContactSection from "@/components/sections/ContactSection.vue";
 import HeroSection from "@/components/sections/HeroSection.vue";
-import ImpactHighlightsSection from "@/components/sections/ImpactHighlightsSection.vue";
-import InfrastructureSection from "@/components/sections/InfrastructureSection.vue";
-import PublicationHighlightsSection from "@/components/sections/PublicationHighlightsSection.vue";
+import HomeClosingSection from "@/components/sections/HomeClosingSection.vue";
 import ProjectsSection from "@/components/sections/ProjectsSection.vue";
-import ResearchCollaborationsSection from "@/components/sections/ResearchCollaborationsSection.vue";
-import ServicesSection from "@/components/sections/ServicesSection.vue";
+import PublicationHighlightsSection from "@/components/sections/PublicationHighlightsSection.vue";
+import ResearchFocusSection from "@/components/sections/ResearchFocusSection.vue";
 import { useSiteContent } from "@/composables/useSiteContent";
 
 const content = useSiteContent();
@@ -16,19 +12,15 @@ const content = useSiteContent();
 <template>
   <HeroSection :profile="content.profile" />
   <div class="section-block--alt">
-    <ImpactHighlightsSection :highlights="content.impactHighlights" />
+    <ResearchFocusSection
+      :pillars="content.services"
+      :spotlight-project="content.projects[0]"
+      :lead-appointment="content.careerStages[0]"
+    />
   </div>
-  <ProjectsSection :projects="content.projects.slice(0, 3)" show-view-all />
+  <PublicationHighlightsSection :insights="content.publicationInsights.slice(0, 4)" />
   <div class="section-block--alt">
-    <CareerSection :stages="content.careerStages.slice(0, 3)" show-view-all />
+    <ProjectsSection :projects="content.projects.slice(0, 4)" show-view-all />
   </div>
-  <InfrastructureSection :items="content.infrastructure" />
-  <div class="section-block--alt">
-    <ResearchCollaborationsSection :collaborations="content.researchCollaborations" />
-  </div>
-  <ServicesSection :services="content.services.slice(0, 3)" />
-  <div class="section-block--alt">
-    <PublicationHighlightsSection :insights="content.publicationInsights.slice(0, 4)" />
-  </div>
-  <ContactSection :profile="content.profile" :links="content.contactLinks" />
+  <HomeClosingSection :profile="content.profile" />
 </template>

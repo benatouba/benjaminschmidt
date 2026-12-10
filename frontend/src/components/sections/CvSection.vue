@@ -40,7 +40,7 @@ const printCv = () => {
 <template>
   <section id="cv" class="section-block section-anchor">
     <div class="app-container">
-      <div v-if="props.showHeading" class="section-heading reveal-up" style="--delay: 40ms">
+      <div v-if="props.showHeading" class="section-heading">
         <div class="cv-heading-row">
           <div class="cv-heading-copy">
             <p class="kicker">{{ t("cv.kicker") }}</p>
@@ -54,7 +54,7 @@ const printCv = () => {
         </div>
       </div>
 
-      <div class="cv-summary-card reveal-up" style="--delay: 100ms">
+      <div class="cv-summary-card">
         <div>
           <p class="summary-kicker">{{ t("cv.profileTitle") }}</p>
           <h2 class="summary-name">{{ profile.name }}</h2>
@@ -83,7 +83,7 @@ const printCv = () => {
         </div>
       </div>
 
-      <div class="highlights-strip reveal-up" style="--delay: 140ms">
+      <div class="highlights-strip">
         <article
           v-for="item in props.highlights"
           :key="`${item.value}-${item.label}`"
@@ -95,7 +95,7 @@ const printCv = () => {
       </div>
 
       <div class="cv-grid">
-        <div class="cv-main reveal-up" style="--delay: 180ms">
+        <div class="cv-main">
           <div class="cv-card" data-cv-section="appointments">
             <h2 class="card-title">{{ t("cv.professionalAppointments") }}</h2>
             <div class="appointments-stack">
@@ -134,7 +134,7 @@ const printCv = () => {
           </div>
         </div>
 
-        <div class="cv-side reveal-up" style="--delay: 220ms">
+        <div class="cv-side">
           <div class="cv-card" data-cv-section="honors">
             <h2 class="card-title">{{ t("cv.awardsAndHonors") }}</h2>
             <div class="list-stack compact">
@@ -183,7 +183,11 @@ const printCv = () => {
             </div>
           </div>
 
-          <div id="cv-research-collaborations" class="cv-card" data-cv-section="research-collaborations">
+          <div
+            id="cv-research-collaborations"
+            class="cv-card"
+            data-cv-section="research-collaborations"
+          >
             <h2 class="card-title">{{ t("cv.researchCollaborations") }}</h2>
             <div class="collaboration-list">
               <article

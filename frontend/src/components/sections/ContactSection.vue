@@ -29,7 +29,7 @@ const isExternalLink = (href?: string): boolean => {
 <template>
   <section id="contact" class="section-block section-anchor">
     <div class="app-container">
-      <div class="contact-shell reveal-up" style="--delay: 80ms">
+      <div class="contact-shell">
         <div class="contact-main">
           <template v-if="props.showHeading">
             <p class="kicker">{{ t("contact.kicker") }}</p>
@@ -172,7 +172,11 @@ const isExternalLink = (href?: string): boolean => {
 
 .primary-cta {
   color: #ffffff;
-  background: var(--primary);
+  background: var(--btn-primary-bg);
+}
+
+.primary-cta:hover {
+  background: var(--btn-primary-hover);
 }
 
 .secondary-cta {

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 
+import profilePhotoSmall from "@/assets/cv-profile-pro-256.webp";
+import profilePhoto from "@/assets/cv-profile-pro-384.webp";
 import AppIcon from "@/components/ui/AppIcon.vue";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
-import profilePhoto from "@/assets/cv-profile-pro-384.webp";
-import profilePhotoSmall from "@/assets/cv-profile-pro-256.webp";
 
 import type { ProfileInfo } from "@/types/site";
 
@@ -15,21 +15,26 @@ const props = defineProps<{
 const { t } = useI18n({ useScope: "global" });
 const { localizedPath } = useLocalizedPath();
 
-const quickLinks = [
+const academicLinks = [
+  {
+    label: "ORCID",
+    href: "https://orcid.org/0000-0002-9669-3360",
+    icon: "mdi-account-badge-outline",
+  },
+  {
+    label: "Google Scholar",
+    href: "https://scholar.google.de/citations?hl=de&user=cRAeTxYAAAAJ",
+    icon: "mdi-school-outline",
+  },
   {
     label: "GitHub",
-    href: "https://github.com/benatouba",
+    href: "https://github.com/benatouba/",
     icon: "mdi-github",
   },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/dr-benjamin-schmidt/",
     icon: "mdi-linkedin",
-  },
-  {
-    label: "ORCID",
-    href: "https://orcid.org/0000-0002-9669-3360",
-    icon: "mdi-account-badge-outline",
   },
 ];
 
@@ -39,38 +44,30 @@ const profilePhotoSrcset = `${profilePhotoSmall} 256w, ${profilePhoto} 384w`;
 <template>
   <section id="about" class="section-anchor hero-section">
     <div class="app-container hero-grid">
-      <div class="hero-copy reveal-up" style="--delay: 60ms">
+      <div class="hero-copy">
         <p class="eyebrow">{{ t("hero.eyebrow") }}</p>
         <h1 class="hero-title">{{ props.profile.name }}</h1>
         <p class="hero-headline">{{ props.profile.headline }}</p>
         <p class="hero-summary">{{ props.profile.summary }}</p>
 
-        <div class="hero-meta">
-          <span class="meta-chip">
-            <AppIcon icon="mdi-map-marker-outline" size="15" />
-            {{ props.profile.location }}
-          </span>
-          <span class="meta-chip emphasis">
-            <AppIcon icon="mdi-briefcase-check-outline" size="15" />
-            {{ t("hero.availability") }}
-          </span>
-        </div>
-
         <div class="hero-actions">
-          <RouterLink :to="localizedPath('/projects')" class="btn btn--primary">
-            {{ t("hero.viewProjects") }}
-          </RouterLink>
-          <RouterLink :to="localizedPath('/cv')" class="btn btn--outlined">
+          <RouterLink :to="localizedPath('/cv')" class="btn btn--primary">
+            <AppIcon icon="mdi-file-account-outline" size="17" />
             {{ t("hero.openCv") }}
           </RouterLink>
-          <a :href="`mailto:${props.profile.email}`" class="btn btn--text">
+          <RouterLink :to="localizedPath('/publications')" class="btn btn--outlined">
+            <AppIcon icon="mdi-file-document-outline" size="17" />
+            {{ t("hero.viewPublications") }}
+          </RouterLink>
+          <RouterLink :to="localizedPath('/contact')" class="btn btn--text">
             {{ t("hero.contactMe") }}
-          </a>
+            <AppIcon icon="mdi-arrow-right" size="15" />
+          </RouterLink>
         </div>
 
         <div class="profile-links">
           <a
-            v-for="link in quickLinks"
+            v-for="link in academicLinks"
             :key="link.label"
             :href="link.href"
             class="profile-link-chip"
@@ -78,265 +75,266 @@ const profilePhotoSrcset = `${profilePhotoSmall} 256w, ${profilePhoto} 384w`;
             rel="noopener noreferrer"
           >
             <AppIcon :icon="link.icon" size="15" />
-            {{ link.label }}
+            <span>{{ link.label }}</span>
           </a>
         </div>
       </div>
 
-      <div class="hero-proof reveal-up" style="--delay: 140ms">
-        <div class="proof-header">
-          <div class="photo-wrap">
-            <img
-              :src="profilePhoto"
-              :srcset="profilePhotoSrcset"
-              sizes="(max-width: 980px) 180px, 240px"
-              :alt="props.profile.name"
-              width="384"
-              height="384"
-              fetchpriority="high"
-              decoding="async"
-              class="profile-photo"
-            />
-          </div>
-
-          <div class="focus-card">
-            <p class="focus-kicker">{{ t("hero.researchFocus") }}</p>
-            <h2 class="focus-title">{{ t("hero.currentInterests") }}</h2>
-            <p class="focus-copy">{{ t("hero.currentInterestsDetail") }}</p>
-          </div>
+      <aside class="hero-portrait-card" :aria-label="props.profile.name">
+        <div class="photo-frame">
+          <img
+            :src="profilePhoto"
+            :srcset="profilePhotoSrcset"
+            sizes="(max-width: 980px) 180px, 240px"
+            :alt="props.profile.name"
+            width="384"
+            height="384"
+            fetchpriority="high"
+            decoding="async"
+            class="profile-photo"
+          />
         </div>
 
-        <div class="strengths-card">
-          <p class="strengths-heading">{{ t("hero.coreStrengths") }}</p>
-          <div class="strengths-grid">
-            <span v-for="skill in props.profile.skills" :key="skill" class="strength-chip">
+        <div class="portrait-meta">
+          <p class="portrait-location">
+            <AppIcon icon="mdi-map-marker-outline" size="15" />
+            <span>{{ props.profile.location }}</span>
+          </p>
+          <p class="portrait-availability">{{ t("hero.availability") }}</p>
+        </div>
+
+        <div class="toolkit-block">
+          <p class="toolkit-heading">{{ t("hero.coreStrengths") }}</p>
+          <div class="toolkit-chips">
+            <span v-for="skill in props.profile.skills.slice(0, 8)" :key="skill" class="skill-chip">
               {{ skill }}
             </span>
           </div>
         </div>
-      </div>
+      </aside>
     </div>
   </section>
 </template>
 
 <style scoped>
 .hero-section {
-  padding-block: clamp(2rem, 5vw, 4rem) clamp(1.6rem, 4vw, 3rem);
+  padding-block: clamp(2.4rem, 5vw, 4.2rem) clamp(2.2rem, 4.5vw, 3.6rem);
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.95fr);
-  gap: clamp(1rem, 2vw, 1.5rem);
-  max-width: min(1440px, 98vw);
-  margin-inline: auto;
-  padding-inline: clamp(0.6rem, 1.4vw, 1.2rem);
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.78fr);
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: center;
 }
 
 .hero-copy {
-  align-self: center;
   min-width: 0;
 }
 
 .eyebrow {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--primary);
 }
 
 .hero-title {
-  margin: 0.8rem 0 0;
+  margin: 0.65rem 0 0;
   font-family: var(--font-display);
-  font-size: clamp(2.3rem, 4.6vw, 3.4rem);
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.1rem, 4.2vw, 3.05rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   color: var(--page-text);
   text-wrap: balance;
 }
 
 .hero-headline {
-  margin: 0.8rem 0 0;
-  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  margin: 0.7rem 0 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.24rem);
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.4;
   color: var(--primary);
 }
 
 .hero-summary {
   margin: 1rem 0 0;
-  max-width: 58ch;
-  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  max-width: 60ch;
+  font-size: 1rem;
   line-height: 1.75;
   color: var(--page-text-muted);
-}
-
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: 1.25rem;
-}
-
-.meta-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.7rem;
-  font-size: 0.82rem;
-  color: var(--page-text-muted);
-  background: var(--chip-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-}
-
-.meta-chip.emphasis {
-  color: var(--page-text);
-  border-color: var(--primary-border);
-  background: var(--primary-muted);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.4rem;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
 }
 
 .profile-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 1rem;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border-color);
 }
 
 .profile-link-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.65rem;
-  font-size: 0.78rem;
-  font-weight: 500;
+  gap: 0.38rem;
+  padding: 0.36rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--page-text-muted);
   text-decoration: none;
-  background: var(--chip-bg);
+  background: var(--surface);
   border: 1px solid var(--border-color);
   border-radius: 999px;
   transition:
     color 0.15s ease,
     border-color 0.15s ease,
-    background 0.15s ease;
+    background-color 0.15s ease;
 }
 
 .profile-link-chip:hover {
-  color: var(--page-text);
+  color: var(--primary);
   border-color: var(--primary-border);
   background: var(--primary-muted);
 }
 
-.hero-proof {
+.hero-portrait-card {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: clamp(1rem, 2vw, 1.4rem);
-  border: 1px solid var(--border-color);
-  border-radius: 18px;
+  gap: 1.1rem;
+  padding: 1.35rem;
   background: var(--surface);
-  box-shadow: 0 10px 30px var(--shadow-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px var(--shadow-color);
 }
 
-.proof-header {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 1rem;
-  align-items: center;
-}
-
-.photo-wrap {
+.photo-frame {
   display: flex;
   justify-content: center;
 }
 
 .profile-photo {
-  width: clamp(144px, 18vw, 198px);
-  height: clamp(144px, 18vw, 198px);
+  width: min(210px, 100%);
+  height: auto;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 22px;
-  border: 1px solid var(--primary-border);
-  box-shadow: 0 18px 34px var(--shadow-color);
-}
-
-.focus-card,
-.strengths-card {
-  padding: 1rem;
-  border: 1px solid var(--border-color);
   border-radius: 14px;
-  background: var(--surface-muted);
+  border: 1px solid var(--border-color);
+  display: block;
 }
 
-.focus-kicker,
-.strengths-heading {
+.portrait-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.portrait-location {
   margin: 0;
-  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  color: var(--page-text);
+}
+
+.portrait-location .app-icon {
+  color: var(--primary);
+}
+
+.portrait-availability {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--page-text-muted);
+}
+
+.toolkit-block {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.toolkit-heading {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--primary);
 }
 
-.focus-title {
-  margin: 0.45rem 0 0;
-  font-size: 1.15rem;
-  font-weight: 650;
-  color: var(--page-text);
-}
-
-.focus-copy {
-  margin: 0.65rem 0 0;
-  font-size: 0.92rem;
-  line-height: 1.65;
-  color: var(--page-text-muted);
-}
-
-.strengths-grid {
+.toolkit-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 0.8rem;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
 }
 
-.strength-chip {
+.skill-chip {
   display: inline-flex;
   align-items: center;
-  padding: 0.28rem 0.6rem;
-  font-size: 0.78rem;
-  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 600;
   color: var(--page-text-muted);
   background: var(--chip-bg);
   border: 1px solid var(--border-color);
   border-radius: 999px;
 }
 
-@media (width <= 1080px) {
+@media (width <= 860px) {
   .hero-grid {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
   }
 
-  .proof-header {
-    grid-template-columns: 1fr;
+  .hero-portrait-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem 1.25rem;
   }
 
-  .photo-wrap {
-    justify-content: flex-start;
+  .photo-frame {
+    grid-row: span 2;
+  }
+
+  .profile-photo {
+    width: 152px;
+  }
+
+  .portrait-meta {
+    padding-top: 0;
+    border-top: none;
   }
 }
 
-@media (width <= 720px) {
+@media (width <= 560px) {
+  .hero-portrait-card {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-frame {
+    justify-content: flex-start;
+  }
+
   .profile-photo {
-    width: 132px;
-    height: 132px;
+    width: 136px;
   }
 }
 </style>

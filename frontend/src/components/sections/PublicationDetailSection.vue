@@ -25,7 +25,7 @@ const showDoiLink = computed(() =>
 <template>
   <section id="publication-detail" class="section-block section-anchor">
     <div class="app-container">
-      <div class="detail-hero reveal-up" style="--delay: 40ms">
+      <div class="detail-hero">
         <RouterLink :to="localizedPath('/publications')" class="back-link">
           <AppIcon icon="mdi-arrow-left" size="16" />
           {{ t("publicationDetail.backToPublications") }}
@@ -66,7 +66,7 @@ const showDoiLink = computed(() =>
       </div>
 
       <div class="detail-grid">
-        <article class="detail-card reveal-up" style="--delay: 100ms">
+        <article class="detail-card">
           <h2 class="card-kicker">{{ t("publicationDetail.mainFindings") }}</h2>
           <ul class="detail-list">
             <li v-for="finding in insight.findings" :key="finding">
@@ -75,12 +75,12 @@ const showDoiLink = computed(() =>
           </ul>
         </article>
 
-        <article class="detail-card reveal-up" style="--delay: 140ms">
+        <article class="detail-card">
           <h2 class="card-kicker">{{ t("publicationDetail.whyItMatters") }}</h2>
           <p class="detail-copy">{{ insight.whyItMatters }}</p>
         </article>
 
-        <article class="detail-card reveal-up" style="--delay: 180ms">
+        <article class="detail-card">
           <h2 class="card-kicker">
             {{ t("publicationDetail.takeaway") }}
           </h2>
@@ -88,7 +88,7 @@ const showDoiLink = computed(() =>
         </article>
       </div>
 
-      <div v-if="insight.metrics.length" class="metrics-card reveal-up" style="--delay: 220ms">
+      <div v-if="insight.metrics.length" class="metrics-card">
         <h2 class="card-kicker">{{ t("publicationDetail.keyMetrics") }}</h2>
         <div class="metrics-grid">
           <span v-for="metric in insight.metrics" :key="metric" class="metric-chip">{{
@@ -183,7 +183,11 @@ const showDoiLink = computed(() =>
 
 .primary-link {
   color: #ffffff;
-  background: var(--primary);
+  background: var(--btn-primary-bg);
+}
+
+.primary-link:hover {
+  background: var(--btn-primary-hover);
 }
 
 .secondary-link {

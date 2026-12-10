@@ -74,13 +74,13 @@ const kindLabel = (kind: "All" | PublicationKind) => {
 <template>
   <section id="publications" class="section-block section-anchor">
     <div class="app-container">
-      <div v-if="props.showHeading" class="section-heading reveal-up" style="--delay: 40ms">
+      <div v-if="props.showHeading" class="section-heading">
         <p class="kicker">{{ t("publications.kicker") }}</p>
         <h2>{{ t("publications.heading") }}</h2>
         <p class="section-copy">{{ t("publications.copy") }}</p>
       </div>
 
-      <div v-if="insights.length" class="filter-bar reveal-up" style="--delay: 100ms">
+      <div v-if="insights.length" class="filter-bar">
         <button
           v-for="kind in writingKinds"
           :key="kind"
@@ -94,12 +94,7 @@ const kindLabel = (kind: "All" | PublicationKind) => {
       </div>
 
       <div v-if="filteredEntries.length" class="publications-grid">
-        <article
-          v-for="(entry, index) in filteredEntries"
-          :key="entry.slug"
-          class="publication-card reveal-up"
-          :style="`--delay: ${160 + index * 50}ms`"
-        >
+        <article v-for="entry in filteredEntries" :key="entry.slug" class="publication-card">
           <div class="card-header">
             <div class="card-icon">
               <AppIcon icon="mdi-file-document-outline" size="18" />
@@ -145,7 +140,7 @@ const kindLabel = (kind: "All" | PublicationKind) => {
         </article>
       </div>
 
-      <div v-else class="empty-state reveal-up" style="--delay: 160ms">
+      <div v-else class="empty-state">
         <p>{{ t("publications.empty") }}</p>
       </div>
     </div>
