@@ -85,7 +85,7 @@ const profilePhotoSrcset = `${profilePhotoSmall} 256w, ${profilePhoto} 384w`;
           <img
             :src="profilePhoto"
             :srcset="profilePhotoSrcset"
-            sizes="(max-width: 980px) 180px, 240px"
+            sizes="(max-width: 560px) 136px, (max-width: 860px) 152px, 210px"
             :alt="props.profile.name"
             width="384"
             height="384"

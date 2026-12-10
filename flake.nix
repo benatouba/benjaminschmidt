@@ -54,6 +54,9 @@
             "frontend:build".exec = "pnpm build";
             "frontend:build".cwd = "./frontend";
 
+            "frontend:test".exec = "pnpm test";
+            "frontend:test".cwd = "./frontend";
+
             "frontend:lint-ts".exec = "pnpm run lint:oxlint";
             "frontend:lint-ts".cwd = "./frontend";
 
@@ -85,7 +88,7 @@
             uv --version
             echo "LSPs in PATH: vtsls, vue-language-server, vscode-json-language-server"
             echo "Run: devenv up (frontend dev server)"
-            echo "Run: devenv tasks run frontend:lint | frontend:format"
+            echo "Run: devenv tasks run frontend:build | frontend:test | frontend:lint | frontend:format"
             echo "pnpm wrapper active: commands run in ./frontend"
           '';
         };

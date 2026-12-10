@@ -32,6 +32,7 @@ function tuneResourceHints(): Plugin {
       for (const fontPattern of [
         /^assets\/source-sans-3-latin-400-normal-[\w-]+\.woff2$/,
         /^assets\/source-sans-3-latin-600-normal-[\w-]+\.woff2$/,
+        /^assets\/source-sans-3-latin-700-normal-[\w-]+\.woff2$/,
         /^assets\/merriweather-latin-700-normal-[\w-]+\.woff2$/,
       ]) {
         const font = find(fontPattern);
