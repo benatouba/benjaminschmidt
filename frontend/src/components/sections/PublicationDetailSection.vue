@@ -3,6 +3,7 @@ import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
+import { useLocalizedPath } from "@/composables/useLocalizedPath";
 import type { PublicationInsight } from "@/types/site";
 
 const props = defineProps<{
@@ -10,6 +11,7 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n({ useScope: "global" });
+const { localizedPath } = useLocalizedPath();
 
 const publishedYear = computed(() => props.insight.published.slice(0, 4));
 const doiHref = computed(() =>
@@ -27,7 +29,7 @@ const showDoiLink = computed(() =>
   <section id="publication-detail" class="section-block section-anchor">
     <div class="app-container">
       <div class="detail-hero reveal-up" style="--delay: 40ms">
-        <RouterLink to="/publications" class="back-link">
+        <RouterLink :to="localizedPath('/publications')" class="back-link">
           <AppIcon icon="mdi-arrow-left" size="16" />
           {{ t("publicationDetail.backToPublications") }}
         </RouterLink>

@@ -4,10 +4,12 @@ import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
+import { useLocalizedPath } from "@/composables/useLocalizedPath";
 import { useSiteContent } from "@/composables/useSiteContent";
 import type { NavigationItem } from "@/types/site";
 
 const { t } = useI18n({ useScope: "global" });
+const { localizedPath } = useLocalizedPath();
 const content = useSiteContent();
 const router = useRouter();
 
@@ -42,7 +44,7 @@ const onFooterNavClick = (event: MouseEvent, item: NavigationItem) => {
   }
 
   event.preventDefault();
-  void router.push(item.to);
+  void router.push(localizedPath(item.to));
 };
 </script>
 
@@ -63,7 +65,7 @@ const onFooterNavClick = (event: MouseEvent, item: NavigationItem) => {
           <a
             v-for="item in content.navItems"
             :key="item.to"
-            :href="item.to"
+            :href="item.external ? item.to : localizedPath(item.to)"
             :target="item.external ? '_blank' : undefined"
             :rel="item.external ? 'noreferrer noopener' : undefined"
             class="footer-nav-link"
@@ -92,7 +94,7 @@ const onFooterNavClick = (event: MouseEvent, item: NavigationItem) => {
             <RouterLink
               v-for="item in legalNavItems"
               :key="item.to"
-              :to="item.to"
+              :to="localizedPath(item.to)"
               class="footer-legal-link"
             >
               {{ t(item.labelKey) }}

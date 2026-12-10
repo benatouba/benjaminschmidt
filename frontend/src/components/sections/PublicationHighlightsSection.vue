@@ -2,6 +2,7 @@
 import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
+import { useLocalizedPath } from "@/composables/useLocalizedPath";
 import type { PublicationInsight } from "@/types/site";
 
 defineProps<{
@@ -9,6 +10,7 @@ defineProps<{
 }>();
 
 const { t } = useI18n({ useScope: "global" });
+const { localizedPath } = useLocalizedPath();
 </script>
 
 <template>
@@ -39,7 +41,7 @@ const { t } = useI18n({ useScope: "global" });
             </li>
           </ul>
 
-          <RouterLink :to="`/publications/${item.slug}`" class="detail-link">
+          <RouterLink :to="localizedPath(`/publications/${item.slug}`)" class="detail-link">
             {{ t("publicationHighlights.openDetail") }}
             <AppIcon icon="mdi-arrow-right" size="16" />
           </RouterLink>
@@ -51,7 +53,7 @@ const { t } = useI18n({ useScope: "global" });
         class="section-footer reveal-up"
         style="--delay: 420ms"
       >
-        <RouterLink to="/publications" class="section-link">
+        <RouterLink :to="localizedPath('/publications')" class="section-link">
           {{ t("publicationHighlights.viewAll") }}
           <AppIcon icon="mdi-arrow-right" size="16" />
         </RouterLink>

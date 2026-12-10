@@ -3,8 +3,9 @@ import { onMounted, onUnmounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
 
-import { preloadSiteContent } from "@/composables/useSiteContent";
-import { setAppLocale } from "@/i18n";
+import { useLocalizedPath } from "@/composables/useLocalizedPath";
+import { normalizeLocaleCode, persistLocalePreference } from "@/i18n";
+import { extractLocaleFromPath, switchLocalePath } from "@/router/localize";
 
 import type { NavigationItem } from "@/types/site";
 
@@ -17,6 +18,7 @@ const props = defineProps<{
 const route = useRoute();
 const router = useRouter();
 const { locale, t } = useI18n({ useScope: "global" });
+const { localizedPath } = useLocalizedPath();
 
 const drawerOpen = ref(false);
 const scrolled = ref(false);
@@ -37,17 +39,29 @@ onUnmounted(() => window.removeEventListener("scroll", onScroll));
 const locales = [{ code: "en" }, { code: "de" }, { code: "es" }] as const;
 
 const setLocale = async (code: string) => {
-  const nextLocale = await setAppLocale(code);
-  await preloadSiteContent(nextLocale);
-  locale.value = nextLocale;
+  const nextLocale = normalizeLocaleCode(code);
+  persistLocalePreference(nextLocale);
+  const targetPath = switchLocalePath(route.path, nextLocale);
+
+  if (targetPath !== route.path) {
+    await router.push(targetPath);
+  } else {
+    locale.value = nextLocale;
+  }
+};
+
+const itemHref = (item: NavigationItem) => {
+  return item.external ? item.to : localizedPath(item.to);
 };
 
 const isActive = (target: string) => {
+  const { basePath } = extractLocaleFromPath(route.path);
+
   if (target === "/") {
-    return route.path === "/";
+    return basePath === "/";
   }
 
-  return route.path.startsWith(target);
+  return basePath === target || basePath.startsWith(`${target}/`);
 };
 
 const onNavClick = (event: MouseEvent, item: NavigationItem) => {
@@ -56,7 +70,7 @@ const onNavClick = (event: MouseEvent, item: NavigationItem) => {
   }
 
   event.preventDefault();
-  void router.push(item.to);
+  void router.push(localizedPath(item.to));
 };
 
 const onMobileNavClick = (event: MouseEvent, item: NavigationItem) => {
@@ -78,7 +92,11 @@ watch(
 
     <div :class="['top-bar', { scrolled }]">
       <div class="header-container">
-        <a class="identity-link" href="/" @click.prevent="$router.push('/')">
+        <a
+          class="identity-link"
+          :href="localizedPath('/')"
+          @click.prevent="router.push(localizedPath('/'))"
+        >
           <div class="identity">
             <img
               class="brand-mark"
@@ -95,7 +113,7 @@ watch(
           <a
             v-for="item in props.navItems"
             :key="item.to"
-            :href="item.to"
+            :href="itemHref(item)"
             :target="item.external ? '_blank' : undefined"
             :rel="item.external ? 'noreferrer noopener' : undefined"
             :class="['nav-link', { active: isActive(item.to) }]"
@@ -164,7 +182,7 @@ watch(
           <a
             v-for="item in props.navItems"
             :key="item.to"
-            :href="item.to"
+            :href="itemHref(item)"
             :target="item.external ? '_blank' : undefined"
             :rel="item.external ? 'noreferrer noopener' : undefined"
             :class="['mobile-nav-link', { active: isActive(item.to) }]"

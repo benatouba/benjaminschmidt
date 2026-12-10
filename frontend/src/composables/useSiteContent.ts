@@ -1,7 +1,7 @@
-import { computed, shallowRef, watch } from "vue";
+import { computed, shallowReactive, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { initialLocale, normalizeLocaleCode } from "@/i18n";
+import { normalizeLocaleCode } from "@/i18n";
 
 import type { AppLocale } from "@/i18n";
 import type { SiteContent } from "@/types/site";
@@ -12,9 +12,8 @@ const localeContentLoaders: Record<AppLocale, () => Promise<{ content: SiteConte
   es: () => import("@/i18n/locales/es"),
 };
 
-const localeContentCache = new Map<AppLocale, SiteContent>();
+const localeContentMap = shallowReactive<Partial<Record<AppLocale, SiteContent>>>({});
 const pendingLoads = new Map<AppLocale, Promise<SiteContent>>();
-const activeContent = shallowRef<SiteContent | null>(null);
 
 const EMPTY_CONTENT: SiteContent = {
   navItems: [],
@@ -44,7 +43,7 @@ const EMPTY_CONTENT: SiteContent = {
 
 const loadLocaleContent = async (value: string | null | undefined): Promise<SiteContent> => {
   const locale = normalizeLocaleCode(value);
-  const cached = localeContentCache.get(locale);
+  const cached = localeContentMap[locale];
 
   if (cached) {
     return cached;
@@ -57,7 +56,7 @@ const loadLocaleContent = async (value: string | null | undefined): Promise<Site
   }
 
   const load = localeContentLoaders[locale]().then((module) => {
-    localeContentCache.set(locale, module.content);
+    localeContentMap[locale] = module.content;
     pendingLoads.delete(locale);
     return module.content;
   });
@@ -66,31 +65,32 @@ const loadLocaleContent = async (value: string | null | undefined): Promise<Site
   return load;
 };
 
-export const preloadSiteContent = async (value: string | null | undefined): Promise<void> => {
-  activeContent.value = await loadLocaleContent(value);
+export const preloadSiteContent = async (
+  value: string | null | undefined,
+): Promise<SiteContent> => {
+  return loadLocaleContent(value);
 };
 
-void preloadSiteContent(initialLocale);
+export const getLoadedSiteContent = (locale: AppLocale): SiteContent | undefined => {
+  return localeContentMap[locale];
+};
 
 export function useSiteContent() {
   const { locale } = useI18n({ useScope: "global" });
 
-  const syncActiveContent = async (value: string) => {
-    const targetLocale = normalizeLocaleCode(value);
-    const content = await loadLocaleContent(targetLocale);
-
-    if (normalizeLocaleCode(locale.value) === targetLocale) {
-      activeContent.value = content;
-    }
-  };
-
   watch(
     locale,
     (value) => {
-      void syncActiveContent(value);
+      const targetLocale = normalizeLocaleCode(value);
+      if (!localeContentMap[targetLocale]) {
+        void loadLocaleContent(targetLocale);
+      }
     },
     { immediate: true },
   );
 
-  return computed(() => activeContent.value ?? EMPTY_CONTENT);
+  return computed(() => {
+    const activeLocale = normalizeLocaleCode(locale.value);
+    return localeContentMap[activeLocale] ?? EMPTY_CONTENT;
+  });
 }

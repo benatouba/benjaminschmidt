@@ -2,6 +2,7 @@
 import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
+import { useLocalizedPath } from "@/composables/useLocalizedPath";
 import type { CareerStage } from "@/types/site";
 
 const props = withDefaults(
@@ -17,6 +18,7 @@ const props = withDefaults(
 );
 
 const { t } = useI18n({ useScope: "global" });
+const { localizedPath } = useLocalizedPath();
 </script>
 
 <template>
@@ -63,7 +65,7 @@ const { t } = useI18n({ useScope: "global" });
       </div>
 
       <div v-if="props.showViewAll" class="section-footer reveal-up" style="--delay: 260ms">
-        <RouterLink to="/career" class="section-link">
+        <RouterLink :to="localizedPath('/career')" class="section-link">
           {{ t("career.viewAll") }}
           <AppIcon icon="mdi-arrow-right" size="16" />
         </RouterLink>
