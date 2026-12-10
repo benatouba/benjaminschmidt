@@ -16,7 +16,7 @@ export type RouteKey =
   | "projects"
   | "profiles"
   | "contact"
-  | "services"
+  | "consulting"
   | "impressum"
   | "privacy"
   | "terms";
@@ -97,11 +97,11 @@ export const BASE_ROUTES: readonly BaseRouteDefinition[] = [
     priority: "0.7",
   },
   {
-    routeKey: "services",
-    basePath: "/services",
-    component: () => import("@/pages/services.vue"),
+    routeKey: "consulting",
+    basePath: "/consulting",
+    component: () => import("@/pages/consulting.vue"),
     changefreq: "monthly",
-    priority: "0.6",
+    priority: "0.8",
   },
   {
     routeKey: "impressum",
@@ -149,6 +149,13 @@ export const createLocalizedRoutes = (): RouteRecordRaw[] => {
         meta: meta as unknown as Record<string, unknown>,
       });
     }
+  }
+
+  for (const locale of SUPPORTED_LOCALES) {
+    routes.push({
+      path: localizePath("/services", locale),
+      redirect: localizePath("/consulting", locale),
+    });
   }
 
   routes.push({

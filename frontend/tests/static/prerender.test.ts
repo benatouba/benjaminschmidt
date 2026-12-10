@@ -25,7 +25,7 @@ const STATIC_BASE_PATHS = [
   "/projects",
   "/profiles",
   "/contact",
-  "/services",
+  "/consulting",
   "/impressum",
   "/privacy",
   "/terms",

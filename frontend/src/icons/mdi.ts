@@ -25,6 +25,7 @@ import {
   mdiSchoolOutline,
   mdiServerNetwork,
   mdiStarFourPoints,
+  mdiWeatherPartlyCloudy,
   mdiWeb,
 } from "@mdi/js";
 
@@ -54,6 +55,7 @@ export const mdiIconPathByName: Record<string, string> = {
   "mdi-school-outline": mdiSchoolOutline,
   "mdi-server-network": mdiServerNetwork,
   "mdi-star-four-points": mdiStarFourPoints,
+  "mdi-weather-partly-cloudy": mdiWeatherPartlyCloudy,
   "mdi-web": mdiWeb,
 };
 

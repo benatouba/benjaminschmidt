@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
@@ -17,6 +18,8 @@ const props = withDefaults(
   },
 );
 
+const cardHeadingTag = computed(() => (props.showHeading ? "h3" : "h2"));
+
 const { t } = useI18n({ useScope: "global" });
 const { localizedPath } = useLocalizedPath();
 
@@ -30,11 +33,7 @@ const projectStatusColor = (status: ResearchProject["status"]) => {
 <template>
   <section id="projects" class="section-block section-anchor">
     <div class="app-container">
-      <div
-        v-if="props.showHeading"
-        class="section-heading reveal-up"
-        style="--delay: 40ms"
-      >
+      <div v-if="props.showHeading" class="section-heading reveal-up" style="--delay: 40ms">
         <p class="kicker">{{ t("projects.kicker") }}</p>
         <h2>{{ t("projects.heading") }}</h2>
         <p class="section-copy">{{ t("projects.copy") }}</p>
@@ -50,7 +49,7 @@ const projectStatusColor = (status: ResearchProject["status"]) => {
           <div class="card-top">
             <div>
               <p class="project-timeframe">{{ project.timeframe }}</p>
-              <h3 class="project-title">{{ project.name }}</h3>
+              <component :is="cardHeadingTag" class="project-title">{{ project.name }}</component>
               <p v-if="project.role" class="project-role">{{ project.role }}</p>
             </div>
             <span
@@ -64,11 +63,7 @@ const projectStatusColor = (status: ResearchProject["status"]) => {
           <p class="project-summary">{{ project.summary }}</p>
 
           <div v-if="project.stack.length" class="stack-badges-wrap">
-            <span
-              v-for="item in project.stack"
-              :key="`${project.name}-${item}`"
-              class="stack-chip"
-            >
+            <span v-for="item in project.stack" :key="`${project.name}-${item}`" class="stack-chip">
               {{ item }}
             </span>
           </div>
@@ -86,7 +81,7 @@ const projectStatusColor = (status: ResearchProject["status"]) => {
             v-if="project.link"
             :href="project.link"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             class="project-link"
           >
             {{ t("projects.viewProject") }}
@@ -158,7 +153,7 @@ const projectStatusColor = (status: ResearchProject["status"]) => {
 .project-title {
   margin: 0.35rem 0 0;
   font-size: 1.1rem;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.35;
   color: var(--page-text);
 }
