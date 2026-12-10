@@ -2,6 +2,7 @@
 import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
+import { useLocalizedPath } from "@/composables/useLocalizedPath";
 import profilePhoto from "@/assets/cv-profile-pro-384.webp";
 import profilePhotoSmall from "@/assets/cv-profile-pro-256.webp";
 
@@ -12,6 +13,7 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n({ useScope: "global" });
+const { localizedPath } = useLocalizedPath();
 
 const quickLinks = [
   {
@@ -55,10 +57,10 @@ const profilePhotoSrcset = `${profilePhotoSmall} 256w, ${profilePhoto} 384w`;
         </div>
 
         <div class="hero-actions">
-          <RouterLink to="/projects" class="btn btn--primary">
+          <RouterLink :to="localizedPath('/projects')" class="btn btn--primary">
             {{ t("hero.viewProjects") }}
           </RouterLink>
-          <RouterLink to="/cv" class="btn btn--outlined">
+          <RouterLink :to="localizedPath('/cv')" class="btn btn--outlined">
             {{ t("hero.openCv") }}
           </RouterLink>
           <a :href="`mailto:${props.profile.email}`" class="btn btn--text">

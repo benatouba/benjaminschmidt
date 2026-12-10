@@ -2,6 +2,7 @@
 import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
+import { useLocalizedPath } from "@/composables/useLocalizedPath";
 import type { ContactLink, ProfileInfo } from "@/types/site";
 
 const props = withDefaults(
@@ -16,6 +17,7 @@ const props = withDefaults(
 );
 
 const { t } = useI18n({ useScope: "global" });
+const { localizedPath } = useLocalizedPath();
 </script>
 
 <template>
@@ -37,7 +39,7 @@ const { t } = useI18n({ useScope: "global" });
               <AppIcon icon="mdi-email-outline" size="18" />
               {{ t("contact.primaryCta") }}
             </a>
-            <RouterLink to="/cv" class="secondary-cta">
+            <RouterLink :to="localizedPath('/cv')" class="secondary-cta">
               <AppIcon icon="mdi-file-account-outline" size="18" />
               {{ t("contact.secondaryCta") }}
             </RouterLink>

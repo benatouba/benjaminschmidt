@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
+import { useRoute, useRouter } from "vue-router";
 
-import { preloadSiteContent } from "@/composables/useSiteContent";
 import AppIcon from "@/components/ui/AppIcon.vue";
-import { setAppLocale } from "@/i18n";
+import { useLocalizedPath } from "@/composables/useLocalizedPath";
+import { persistLocalePreference } from "@/i18n";
+import { switchLocalePath } from "@/router/localize";
 
 import type { LegalDocument, LegalPageKey } from "@/data/legal/types";
 
@@ -12,7 +14,10 @@ defineProps<{
   activePage: LegalPageKey;
 }>();
 
-const { locale, t } = useI18n({ useScope: "global" });
+const { t } = useI18n({ useScope: "global" });
+const { localizedPath } = useLocalizedPath();
+const route = useRoute();
+const router = useRouter();
 
 const legalPages = [
   { key: "impressum", to: "/impressum", labelKey: "footer.legal.impressum" },
@@ -21,9 +26,8 @@ const legalPages = [
 ] as const satisfies readonly { key: LegalPageKey; to: string; labelKey: string }[];
 
 const switchToGerman = async () => {
-  const nextLocale = await setAppLocale("de");
-  await preloadSiteContent(nextLocale);
-  locale.value = nextLocale;
+  persistLocalePreference("de");
+  await router.push(switchLocalePath(route.path, "de"));
 };
 </script>
 
@@ -96,7 +100,7 @@ const switchToGerman = async () => {
         <RouterLink
           v-for="page in legalPages"
           :key="page.key"
-          :to="page.to"
+          :to="localizedPath(page.to)"
           :class="['legal-cross-link', { active: page.key === activePage }]"
           :aria-current="page.key === activePage ? 'page' : undefined"
         >

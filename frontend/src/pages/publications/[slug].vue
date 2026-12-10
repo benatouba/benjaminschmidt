@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, watchEffect } from "vue";
+import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { useI18n } from "vue-i18n";
 
 import PageSectionShell from "@/components/layout/PageSectionShell.vue";
 import PublicationDetailSection from "@/components/sections/PublicationDetailSection.vue";
 import AppIcon from "@/components/ui/AppIcon.vue";
+import { useLocalizedPath } from "@/composables/useLocalizedPath";
 import { useSiteContent } from "@/composables/useSiteContent";
 
 const route = useRoute() as ReturnType<typeof useRoute> & {
@@ -14,6 +15,7 @@ const route = useRoute() as ReturnType<typeof useRoute> & {
   };
 };
 const { t } = useI18n({ useScope: "global" });
+const { localizedPath } = useLocalizedPath();
 const content = useSiteContent();
 
 const slug = computed(() =>
@@ -48,10 +50,6 @@ const pageCopy = computed(() => {
 
   return t("pages.publications.copy");
 });
-
-watchEffect(() => {
-  document.title = `${pageTitle.value} | Dr. Benjamin Schmidt`;
-});
 </script>
 
 <template>
@@ -64,7 +62,7 @@ watchEffect(() => {
     <section v-else class="missing-entry">
       <div class="missing-card">
         <p class="missing-copy">{{ t("pages.publications.notFoundCopy") }}</p>
-        <RouterLink to="/publications" class="missing-link">
+        <RouterLink :to="localizedPath('/publications')" class="missing-link">
           <AppIcon icon="mdi-arrow-left" size="16" />
           {{ t("publicationDetail.backToPublications") }}
         </RouterLink>

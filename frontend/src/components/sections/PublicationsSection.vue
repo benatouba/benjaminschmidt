@@ -3,6 +3,7 @@ import { computed, ref, watchEffect } from "vue";
 import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
+import { useLocalizedPath } from "@/composables/useLocalizedPath";
 import type { PublicationInsight, PublicationKind } from "@/types/site";
 
 const props = defineProps<{
@@ -10,6 +11,7 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n({ useScope: "global" });
+const { localizedPath } = useLocalizedPath();
 
 const kindFilter = ref<"All" | PublicationKind>("All");
 
@@ -139,7 +141,7 @@ const kindLabel = (kind: "All" | PublicationKind) => {
           </div>
 
           <RouterLink
-            :to="`/publications/${entry.slug}`"
+            :to="localizedPath(`/publications/${entry.slug}`)"
             class="publication-link"
           >
             {{ t("publications.read") }}

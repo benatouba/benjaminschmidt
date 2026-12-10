@@ -2,6 +2,7 @@
 import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
+import { useLocalizedPath } from "@/composables/useLocalizedPath";
 import type { ResearchProject } from "@/types/site";
 
 const props = withDefaults(
@@ -17,6 +18,7 @@ const props = withDefaults(
 );
 
 const { t } = useI18n({ useScope: "global" });
+const { localizedPath } = useLocalizedPath();
 
 const projectStatusColor = (status: ResearchProject["status"]) => {
   if (status === "Active") return "var(--primary)";
@@ -94,7 +96,7 @@ const projectStatusColor = (status: ResearchProject["status"]) => {
       </div>
 
       <div v-if="props.showViewAll" class="section-footer reveal-up" style="--delay: 380ms">
-        <RouterLink to="/projects" class="section-link">
+        <RouterLink :to="localizedPath('/projects')" class="section-link">
           {{ t("projects.viewAll") }}
           <AppIcon icon="mdi-arrow-right" size="16" />
         </RouterLink>
