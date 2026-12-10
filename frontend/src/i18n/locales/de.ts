@@ -158,6 +158,12 @@ export const messages = {
     location: "Berlin, Deutschland",
     builtWith: "Erstellt mit Vue 3 und TypeScript.",
     tagline: "Klimawissenschaftler | Regionale Klimamodellierung, Downscaling und wissenschaftliche Datensysteme",
+    legalAriaLabel: "Rechtliche Hinweise",
+    legal: {
+      impressum: "Impressum",
+      privacy: "Datenschutz",
+      terms: "Nutzungsbedingungen",
+    },
   },
   pages: {
     cv: {
@@ -211,6 +217,24 @@ export const messages = {
       metaTitle: "Forschungsschwerpunkte",
       copy:
         "Regionale Klimamodellierung, Klimadaten-Engineering und wissenschaftliche Software: die drei Stränge, die mein Forschungsprofil prägen.",
+    },
+    impressum: {
+      title: "Impressum",
+      kicker: "Anbieterkennzeichnung",
+      metaTitle: "Impressum",
+      copy: "Pflichtangaben gemäß § 5 DDG sowie Verantwortlichkeit nach § 18 Abs. 2 MStV.",
+    },
+    privacy: {
+      title: "Datenschutzerklärung",
+      kicker: "Datenschutz",
+      metaTitle: "Datenschutz",
+      copy: "Informationen zur Verarbeitung personenbezogener Daten auf dieser Website gemäß DSGVO und TDDDG.",
+    },
+    terms: {
+      title: "Nutzungsbedingungen",
+      kicker: "Rechtliches",
+      metaTitle: "Nutzungsbedingungen",
+      copy: "Hinweise und Bedingungen zur Nutzung dieses persönlichen Portfolio- und Lebenslaufangebots.",
     },
   },
 };

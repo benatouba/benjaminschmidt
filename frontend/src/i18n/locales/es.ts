@@ -158,6 +158,12 @@ export const messages = {
     location: "Berlín, Alemania",
     builtWith: "Creado con Vue 3 y TypeScript.",
     tagline: "Científico del clima | Modelización climática regional, downscaling y sistemas de datos científicos",
+    legalAriaLabel: "Información legal",
+    legal: {
+      impressum: "Aviso legal (Impressum)",
+      privacy: "Política de privacidad",
+      terms: "Condiciones de uso",
+    },
   },
   pages: {
     cv: {
@@ -211,6 +217,24 @@ export const messages = {
       metaTitle: "Líneas de investigación",
       copy:
         "Modelización climática regional, ingeniería de datos climáticos y software científico: las tres líneas que definen mi perfil investigador.",
+    },
+    impressum: {
+      title: "Aviso legal (Impressum)",
+      kicker: "Información legal",
+      metaTitle: "Aviso legal",
+      copy: "Datos identificativos obligatorios del titular conforme al § 5 DDG y § 18 Abs. 2 MStV.",
+    },
+    privacy: {
+      title: "Política de privacidad",
+      kicker: "Protección de datos",
+      metaTitle: "Política de privacidad",
+      copy: "Información sobre el tratamiento de datos personales en este sitio web conforme al RGPD (DSGVO) y la TDDDG.",
+    },
+    terms: {
+      title: "Condiciones de uso",
+      kicker: "Legal",
+      metaTitle: "Condiciones de uso",
+      copy: "Condiciones que regulan el acceso y uso de este sitio web personal de portafolio y currículum vítae.",
     },
   },
 };

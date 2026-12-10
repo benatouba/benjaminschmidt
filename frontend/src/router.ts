@@ -23,6 +23,9 @@ const routeTitleKeys: Record<string, string> = {
   "/profiles": "pages.profiles.metaTitle",
   "/contact": "pages.contact.metaTitle",
   "/services": "pages.services.metaTitle",
+  "/impressum": "pages.impressum.metaTitle",
+  "/privacy": "pages.privacy.metaTitle",
+  "/terms": "pages.terms.metaTitle",
 };
 
 const upsertLinkTag = (selector: string, attrs: Record<string, string>) => {

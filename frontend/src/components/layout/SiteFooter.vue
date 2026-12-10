@@ -30,6 +30,12 @@ const socialLinks = computed(() => {
     }));
 });
 
+const legalNavItems = [
+  { to: "/impressum", labelKey: "footer.legal.impressum" },
+  { to: "/privacy", labelKey: "footer.legal.privacy" },
+  { to: "/terms", labelKey: "footer.legal.terms" },
+] as const;
+
 const onFooterNavClick = (event: MouseEvent, item: NavigationItem) => {
   if (item.external) {
     return;
@@ -81,7 +87,20 @@ const onFooterNavClick = (event: MouseEvent, item: NavigationItem) => {
           </a>
         </div>
 
-        <p class="footer-built">{{ t("footer.builtWith") }}</p>
+        <div class="footer-bottom">
+          <nav class="footer-legal" :aria-label="t('footer.legalAriaLabel')">
+            <RouterLink
+              v-for="item in legalNavItems"
+              :key="item.to"
+              :to="item.to"
+              class="footer-legal-link"
+            >
+              {{ t(item.labelKey) }}
+            </RouterLink>
+          </nav>
+
+          <p class="footer-built">{{ t("footer.builtWith") }}</p>
+        </div>
       </div>
     </div>
   </footer>
@@ -181,9 +200,39 @@ const onFooterNavClick = (event: MouseEvent, item: NavigationItem) => {
   background: var(--primary-muted);
 }
 
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.9rem;
+}
+
+.footer-legal-link {
+  font-size: 0.78rem;
+  color: var(--page-text-muted);
+  text-decoration: none;
+  padding: 0.15rem 0.25rem;
+  border-radius: 4px;
+  transition: color 0.15s ease;
+}
+
+.footer-legal-link:hover,
+.footer-legal-link.router-link-active {
+  color: var(--primary);
+}
+
 .footer-built {
   margin: 0;
-  width: 100%;
   text-align: center;
   font-size: 0.7rem;
   color: var(--page-text-muted);
@@ -193,6 +242,14 @@ const onFooterNavClick = (event: MouseEvent, item: NavigationItem) => {
   .footer-grid {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+  }
+
+  .footer-legal {
+    justify-content: flex-start;
   }
 
   .footer-built {

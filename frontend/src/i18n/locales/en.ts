@@ -158,6 +158,12 @@ export const messages = {
     location: "Berlin, Germany",
     builtWith: "Built with Vue 3 and TypeScript.",
     tagline: "Climate Scientist | Regional Climate Modelling, Downscaling, and Scientific Data Systems",
+    legalAriaLabel: "Legal information",
+    legal: {
+      impressum: "Impressum",
+      privacy: "Privacy Policy",
+      terms: "Terms of Use",
+    },
   },
   pages: {
     cv: {
@@ -211,6 +217,24 @@ export const messages = {
       metaTitle: "Research Focus",
       copy:
         "Regional climate modelling, climate data engineering, and scientific software: the three strands that define my research profile.",
+    },
+    impressum: {
+      title: "Impressum",
+      kicker: "Legal Notice",
+      metaTitle: "Impressum",
+      copy: "Mandatory provider identification and legal information pursuant to § 5 DDG and § 18 (2) MStV.",
+    },
+    privacy: {
+      title: "Privacy Policy",
+      kicker: "Data Protection",
+      metaTitle: "Privacy Policy",
+      copy: "Information on how personal data is processed on this website in accordance with the GDPR (DSGVO) and TDDDG.",
+    },
+    terms: {
+      title: "Terms of Use",
+      kicker: "Legal",
+      metaTitle: "Terms of Use",
+      copy: "Conditions governing the use of this personal portfolio and curriculum vitae website.",
     },
   },
 };

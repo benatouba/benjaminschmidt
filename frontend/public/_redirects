@@ -13,6 +13,15 @@
 /profiles/  /profiles  301
 /contact/  /contact  301
 /services/  /services  301
+/impressum/  /impressum  301
+/privacy/  /privacy  301
+/terms/  /terms  301
+
+# German legal URL aliases
+/datenschutz  /privacy  301
+/datenschutz/  /privacy  301
+/nutzungsbedingungen  /terms  301
+/nutzungsbedingungen/  /terms  301
 
 # Removed pages
 /spotlights  /  301
