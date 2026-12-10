@@ -111,7 +111,3 @@ export const buildProfilePageJsonLd = (input: ProfilePageSchemaInput): Record<st
     },
   };
 };
-
-export const serializeJsonLd = (data: Record<string, unknown>): string => {
-  return JSON.stringify(data).replaceAll("<", "\\u003c");
-};

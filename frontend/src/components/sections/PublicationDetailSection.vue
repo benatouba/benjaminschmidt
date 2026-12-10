@@ -13,15 +13,12 @@ const props = defineProps<{
 const { t } = useI18n({ useScope: "global" });
 const { localizedPath } = useLocalizedPath();
 
-const publishedYear = computed(() => props.insight.published.slice(0, 4));
 const doiHref = computed(() =>
   props.insight.doi ? `https://doi.org/${props.insight.doi}` : undefined,
 );
 const publicationHref = computed(() => props.insight.link ?? doiHref.value);
 const showDoiLink = computed(() =>
-  Boolean(
-    props.insight.link && doiHref.value && props.insight.link !== doiHref.value,
-  ),
+  Boolean(props.insight.link && doiHref.value && props.insight.link !== doiHref.value),
 );
 </script>
 
@@ -33,12 +30,17 @@ const showDoiLink = computed(() =>
           <AppIcon icon="mdi-arrow-left" size="16" />
           {{ t("publicationDetail.backToPublications") }}
         </RouterLink>
-        <p class="detail-meta">{{ insight.outlet }} · {{ publishedYear }}</p>
-        <h2 class="detail-title">{{ insight.title }}</h2>
+        <p class="detail-meta">
+          <span>{{ insight.outlet }}</span>
+          <span aria-hidden="true"> · </span>
+          <time :datetime="insight.published">{{ insight.published }}</time>
+        </p>
         <p v-if="insight.authors" class="detail-authors">
           {{ insight.authors }}
         </p>
-        <p class="detail-lead">{{ insight.oneLiner }}</p>
+        <div v-if="insight.doi" class="detail-badges">
+          <span class="doi-badge">{{ t("publications.doi") }} {{ insight.doi }}</span>
+        </div>
         <p class="detail-summary">{{ insight.summary }}</p>
 
         <div class="detail-links">
@@ -46,7 +48,7 @@ const showDoiLink = computed(() =>
             v-if="publicationHref"
             :href="publicationHref"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             class="primary-link"
           >
             {{ t("publicationDetail.openSource") }}
@@ -55,7 +57,7 @@ const showDoiLink = computed(() =>
             v-if="showDoiLink && doiHref"
             :href="doiHref"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             class="secondary-link"
           >
             {{ t("publicationDetail.openDoi") }}
@@ -65,7 +67,7 @@ const showDoiLink = computed(() =>
 
       <div class="detail-grid">
         <article class="detail-card reveal-up" style="--delay: 100ms">
-          <p class="card-kicker">{{ t("publicationDetail.mainFindings") }}</p>
+          <h2 class="card-kicker">{{ t("publicationDetail.mainFindings") }}</h2>
           <ul class="detail-list">
             <li v-for="finding in insight.findings" :key="finding">
               {{ finding }}
@@ -74,31 +76,24 @@ const showDoiLink = computed(() =>
         </article>
 
         <article class="detail-card reveal-up" style="--delay: 140ms">
-          <p class="card-kicker">{{ t("publicationDetail.whyItMatters") }}</p>
+          <h2 class="card-kicker">{{ t("publicationDetail.whyItMatters") }}</h2>
           <p class="detail-copy">{{ insight.whyItMatters }}</p>
         </article>
 
         <article class="detail-card reveal-up" style="--delay: 180ms">
-          <p class="card-kicker">
+          <h2 class="card-kicker">
             {{ t("publicationDetail.takeaway") }}
-          </p>
+          </h2>
           <p class="detail-copy">{{ insight.takeaway }}</p>
         </article>
       </div>
 
-      <div
-        v-if="insight.metrics.length"
-        class="metrics-card reveal-up"
-        style="--delay: 220ms"
-      >
-        <p class="card-kicker">{{ t("publicationDetail.keyMetrics") }}</p>
+      <div v-if="insight.metrics.length" class="metrics-card reveal-up" style="--delay: 220ms">
+        <h2 class="card-kicker">{{ t("publicationDetail.keyMetrics") }}</h2>
         <div class="metrics-grid">
-          <span
-            v-for="metric in insight.metrics"
-            :key="metric"
-            class="metric-chip"
-            >{{ metric }}</span
-          >
+          <span v-for="metric in insight.metrics" :key="metric" class="metric-chip">{{
+            metric
+          }}</span>
         </div>
       </div>
     </div>
@@ -118,6 +113,7 @@ const showDoiLink = computed(() =>
 .detail-meta,
 .card-kicker {
   margin: 0;
+  font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -136,15 +132,6 @@ const showDoiLink = computed(() =>
   text-decoration: none;
 }
 
-.detail-title {
-  margin: 0.6rem 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
-  line-height: 1.28;
-  letter-spacing: -0.01em;
-  color: var(--page-text);
-}
-
 .detail-authors {
   margin: 0.55rem 0 0;
   font-size: 0.86rem;
@@ -152,11 +139,20 @@ const showDoiLink = computed(() =>
   color: var(--page-text-muted);
 }
 
-.detail-lead {
-  margin: 0.8rem 0 0;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--page-text);
+.detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.doi-badge {
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  color: var(--page-text-muted);
+  background: var(--chip-bg);
+  border: 1px solid var(--border-color);
 }
 
 .detail-summary,
@@ -231,7 +227,7 @@ const showDoiLink = computed(() =>
   background: var(--chip-bg);
   color: var(--page-text);
   font-size: 0.82rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 @media (width <= 920px) {

@@ -41,7 +41,7 @@ const pageTitle = computed(() => {
 
 const pageCopy = computed(() => {
   if (insight.value) {
-    return insight.value.takeaway;
+    return insight.value.oneLiner;
   }
 
   if (hasRequestedSlug.value) {
@@ -53,11 +53,7 @@ const pageCopy = computed(() => {
 </script>
 
 <template>
-  <PageSectionShell
-    :title="pageTitle"
-    :kicker="t('pages.publications.kicker')"
-    :copy="pageCopy"
-  >
+  <PageSectionShell :title="pageTitle" :kicker="t('pages.publications.kicker')" :copy="pageCopy">
     <PublicationDetailSection v-if="insight" :insight="insight" />
     <section v-else class="missing-entry">
       <div class="missing-card">
