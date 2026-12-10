@@ -8,6 +8,7 @@ export const messages = {
     publications: "Research",
     projects: "Projects",
     contact: "Contact",
+    consulting: "Consulting",
     services: "Research Focus",
     garden: "Garden",
     ariaLabel: "Main navigation",
@@ -30,10 +31,10 @@ export const messages = {
     heading: "Research grounded in models, validated against observations",
     copy: "My work spans the full arc of regional climate science: configuring and running mesoscale models on HPC systems, validating the output against station and satellite observations, and building the data infrastructure that makes the results accessible to other scientists and decision makers.",
   },
-  clients: {
-    kicker: "Collaborations",
-    heading: "Institutions and partners I have worked with",
-    copy: "My research and applied work has been carried out with and for universities, research institutes, and mission-driven organisations across climate science and environmental data.",
+  collaborations: {
+    kicker: "Research Collaborations",
+    heading: "Academic institutions and research partners",
+    copy: "My scientific research, doctoral work, and university teaching have been carried out with German universities and climate research institutes.",
   },
   infrastructure: {
     kicker: "Research Computing",
@@ -66,7 +67,6 @@ export const messages = {
     education: "Education",
     awardsAndHonors: "Academic distinctions",
     certifications: "Certifications",
-    selectedClients: "Collaborations",
     researchCollaborations: "Research Collaborations",
   },
   career: {
@@ -134,6 +134,29 @@ export const messages = {
     heading: "Areas of expertise",
     copy: "Three closely connected strands run through my work: regional climate modelling, the engineering of climate data, and the scientific software that makes both usable.",
   },
+  consulting: {
+    offeringsKicker: "Advisory Capabilities",
+    offeringsHeading: "Independent scientific consulting and applied climate engineering",
+    offeringsCopy:
+      "Alongside my academic research at BTU Cottbus-Senftenberg, I support organisations, startups, and mission-driven teams on climate-data analysis, scientific software systems, and research-computing infrastructure.",
+    showcaseKicker: "Applied Leadership Showcase",
+    showcaseHeading: "Scientific leadership in applied climate and soil intelligence",
+    showcaseCopy:
+      "Translating environmental measurements and climate datasets into reproducible scoring, recommendations, and operational reporting.",
+    showcaseOutcomes: "Key deliverables",
+    showcaseVisit: "Visit Alganize",
+    clientsKicker: "Consulting Clients",
+    clientsHeading: "Selected commercial and applied engagements",
+    clientsCopy:
+      "Commercial startups and mission-driven initiatives engaged through independent scientific consulting and applied leadership, separate from academic research collaborations.",
+    ctaKicker: "Project Inquiry",
+    ctaHeading: "Discuss a consulting or applied climate project",
+    ctaCopy:
+      "Send a brief outline of your scientific question, dataset, software goal, or infrastructure challenge to explore scope and availability.",
+    ctaButton: "Send an inquiry",
+    ctaNonBinding:
+      "Note: Initial contact via email is non-binding and does not form a binding contract or consulting agreement.",
+  },
   contact: {
     kicker: "Contact",
     heading: "Interested in collaboration or applied climate expertise?",
@@ -175,10 +198,10 @@ export const messages = {
         "The requested research summary does not exist in this locale or has not been added yet. Return to the research overview to browse the available summaries.",
     },
     projects: {
-      title: "Projects",
-      kicker: "Research Software and Data Systems",
+      title: "Research Projects",
+      kicker: "Research Software, Modelling, and HPC",
       metaTitle: "Projects",
-      copy: "Research software, climate data infrastructure, and geospatial platforms I designed and built.",
+      copy: "Academic climate-modelling initiatives, research software, climate data infrastructure, and HPC workflows I build and lead.",
     },
     contact: {
       title: "Contact",
@@ -186,11 +209,11 @@ export const messages = {
       metaTitle: "Contact",
       copy: "For research collaborations, climate data and modelling questions, or applied projects, email is the best way to reach me.",
     },
-    services: {
-      title: "Research Focus",
-      kicker: "Areas of Expertise",
-      metaTitle: "Research Focus",
-      copy: "Regional climate modelling, climate data engineering, and scientific software: the three strands that define my research profile.",
+    consulting: {
+      title: "Consulting",
+      kicker: "Applied Climate Science & Engineering",
+      metaTitle: "Consulting",
+      copy: "Independent scientific consulting in regional climate modelling, climate-data pipelines, scientific software platforms, and HPC/Linux research infrastructure.",
     },
     impressum: {
       title: "Impressum",
@@ -219,6 +242,7 @@ export const content: SiteContent = {
     { label: "nav.publications", to: "/publications" },
     { label: "nav.projects", to: "/projects" },
     { label: "nav.cv", to: "/cv" },
+    { label: "nav.consulting", to: "/consulting" },
     { label: "nav.contact", to: "/contact" },
     { label: "nav.garden", to: "https://garden.benrlschmidt.de", external: true },
   ],
@@ -535,6 +559,21 @@ export const content: SiteContent = {
   ],
   projects: [
     {
+      name: "GArua: Cross-Scale Galápagos Cloud & Precipitation Processes (DFG FOR 5938, Subproject A2)",
+      role: "Postdoctoral Researcher, BTU Cottbus-Senftenberg (Chair of Atmospheric Processes)",
+      status: "Active",
+      timeframe: "10/2026 – present",
+      summary:
+        "Investigating cross-scale cloud and precipitation mechanisms over the Galápagos Archipelago using high-resolution WRF simulations within DFG Research Unit FOR 5938 (GArua), subproject A2.",
+      stack: ["WRF", "Python", "xarray", "NetCDF", "CDO", "HPC"],
+      outcomes: [
+        "High-resolution WRF modelling of cross-scale cloud and precipitation processes over the Galápagos",
+        "Process diagnostics linking synoptic circulation, trade winds, terrain, and highland moisture",
+        "Systematic evaluation against island station observations and satellite cloud products",
+      ],
+      link: "https://www.b-tu.de/fg-meteorologie/",
+    },
+    {
       name: "DARWIN Climate Data Engineering",
       role: "Lead developer for model-data processing and analysis tooling",
       status: "Completed",
@@ -593,21 +632,6 @@ export const content: SiteContent = {
         "Live environmental monitoring views and open data APIs",
       ],
       link: "https://uco.berlin/",
-    },
-    {
-      name: "Alganize Climate and Soil Intelligence",
-      role: "Chief Scientific Officer; scientific and technical lead",
-      status: "Active",
-      timeframe: "2024 – present",
-      summary:
-        "Applied climate- and soil-intelligence platform: sample lifecycles, health scoring, care recommendations, reporting, and multilingual workflows that turn environmental measurements into operational decisions.",
-      stack: ["Vue 3", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
-      outcomes: [
-        "Scientifically grounded scoring and recommendation workflows",
-        "Reporting pipelines from raw station and soil data to client documents",
-        "Scientific quality standards across product and analytics",
-      ],
-      link: "https://status.alganize.de",
     },
   ],
   education: [
@@ -741,7 +765,12 @@ export const content: SiteContent = {
         "Job orchestration, InfiniBand networking, and storage throughput tuning for long-running WRF simulations and their post-processing chains.",
     },
   ],
-  selectedClients: [
+  researchCollaborations: [
+    {
+      name: "Brandenburg University of Technology Cottbus-Senftenberg",
+      note: "Postdoctoral research at the Chair of Atmospheric Processes on cross-scale Galápagos cloud and precipitation processes (DFG FOR 5938 GArua).",
+      url: "https://www.b-tu.de/fg-meteorologie/",
+    },
     {
       name: "Technical University of Berlin",
       note: "Doctoral research, research software, and data infrastructure at the Chair of Climatology.",
@@ -754,28 +783,53 @@ export const content: SiteContent = {
       name: "Potsdam Institute for Climate Impact Research (PIK)",
       note: "Counterfactual climate data methods for the ISIMIP impact-attribution community.",
     },
+  ],
+  consultingOfferings: [
+    {
+      title: "Regional climate modelling & climate-data advisory",
+      icon: "mdi-weather-partly-cloudy",
+      scope: "Modelling & Validation",
+      description:
+        "Experiment design, WRF and COSMO-CLM downscaling review, bias and uncertainty evaluation against station and satellite records, and decision-ready climate diagnostics.",
+    },
+    {
+      title: "Scientific software, data pipelines & portals",
+      icon: "mdi-database-cog-outline",
+      scope: "Data Engineering & Web Platforms",
+      description:
+        "Reproducible Python, xarray, and netCDF processing pipelines alongside geospatial PostGIS, FastAPI, and Vue 3 portals that make environmental datasets accessible to teams and clients.",
+    },
+    {
+      title: "HPC & Linux research-computing infrastructure",
+      icon: "mdi-server-network",
+      scope: "Systems & Storage",
+      description:
+        "Certified BeeGFS parallel storage consulting, Linux administration with Ansible, SaltStack, and NixOS, and throughput tuning for compute- and storage-intensive simulation workflows.",
+    },
+  ],
+  consultingShowcase: {
+    name: "Alganize Climate and Soil Intelligence",
+    role: "Chief Scientific Officer; scientific and technical lead",
+    timeframe: "02/2024 – present",
+    summary:
+      "Applied climate- and soil-intelligence platform: sample lifecycles, health scoring, care recommendations, reporting, and multilingual workflows that turn environmental measurements into operational decisions.",
+    stack: ["Vue 3", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
+    outcomes: [
+      "Scientifically grounded scoring and recommendation workflows",
+      "Reporting pipelines from raw station and soil data to client documents",
+      "Scientific quality standards across product and analytics",
+    ],
+    link: "https://alganize.de",
+  },
+  consultingClients: [
+    {
+      name: "Alganize GmbH",
+      note: "Chief Scientific Officer leading scientific strategy, climate- and soil-intelligence scoring, and automated reporting pipelines.",
+      url: "https://alganize.de",
+    },
     {
       name: "farm-food-climate",
       note: "Applied climate and data analysis in a stakeholder-driven sustainability context.",
-    },
-  ],
-  researchCollaborations: [
-    {
-      name: "Brandenburg University of Technology Cottbus-Senftenberg (BTU)",
-      note: "Postdoctoral research on regional atmospheric processes and Galápagos cloud and precipitation dynamics (DFG FOR 5938 GArua) at the Chair of Atmospheric Processes.",
-      url: "https://www.b-tu.de/fg-meteorologie/",
-    },
-    {
-      name: "Technical University of Berlin",
-      note: "Doctoral research, regional dynamical downscaling, research software, and climate data infrastructure at the Chair of Climatology.",
-    },
-    {
-      name: "Free University of Berlin",
-      note: "University teaching and quantitative geoscience courses in Earth observation, statistics with R, and scientific programming.",
-    },
-    {
-      name: "Potsdam Institute for Climate Impact Research (PIK)",
-      note: "Counterfactual climate data methods (ATTRICI / ISI-CFACT) for the ISIMIP impact-attribution community.",
     },
   ],
   contactLinks: [

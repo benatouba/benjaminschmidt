@@ -37,8 +37,18 @@ const EMPTY_CONTENT: SiteContent = {
   externalProfiles: [],
   services: [],
   infrastructure: [],
-  selectedClients: [],
   researchCollaborations: [],
+  consultingOfferings: [],
+  consultingShowcase: {
+    name: "",
+    role: "",
+    timeframe: "",
+    summary: "",
+    stack: [],
+    outcomes: [],
+    link: "",
+  },
+  consultingClients: [],
   contactLinks: [],
 };
 

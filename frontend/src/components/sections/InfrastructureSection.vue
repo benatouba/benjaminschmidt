@@ -83,7 +83,7 @@ const { t } = useI18n({ useScope: "global" });
 .infra-title {
   margin: 0.8rem 0 0;
   font-size: 1rem;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--page-text);
 }
 

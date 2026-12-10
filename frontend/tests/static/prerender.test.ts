@@ -23,7 +23,7 @@ const STATIC_BASE_PATHS = [
   "/publications",
   "/projects",
   "/contact",
-  "/services",
+  "/consulting",
   "/impressum",
   "/privacy",
   "/terms",

@@ -183,7 +183,7 @@ const printCv = () => {
             </div>
           </div>
 
-          <div class="cv-card" data-cv-section="research-collaborations">
+          <div id="cv-research-collaborations" class="cv-card" data-cv-section="research-collaborations">
             <h2 class="card-title">{{ t("cv.researchCollaborations") }}</h2>
             <div class="collaboration-list">
               <article

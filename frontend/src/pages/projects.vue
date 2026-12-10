@@ -2,6 +2,7 @@
 import { useI18n } from "vue-i18n";
 
 import PageSectionShell from "@/components/layout/PageSectionShell.vue";
+import InfrastructureSection from "@/components/sections/InfrastructureSection.vue";
 import ProjectsSection from "@/components/sections/ProjectsSection.vue";
 import { useSiteContent } from "@/composables/useSiteContent";
 
@@ -16,11 +17,19 @@ const content = useSiteContent();
     :copy="t('pages.projects.copy')"
   >
     <ProjectsSection :projects="content.projects" :show-heading="false" />
+    <InfrastructureSection :items="content.infrastructure" />
   </PageSectionShell>
 </template>
 
 <style scoped>
-:deep(#projects) {
+:deep(#projects),
+:deep(#infrastructure) {
   scroll-margin-top: 0;
+}
+
+:deep(#infrastructure) {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--border-color);
 }
 </style>

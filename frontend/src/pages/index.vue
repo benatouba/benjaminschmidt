@@ -6,7 +6,7 @@ import ImpactHighlightsSection from "@/components/sections/ImpactHighlightsSecti
 import InfrastructureSection from "@/components/sections/InfrastructureSection.vue";
 import PublicationHighlightsSection from "@/components/sections/PublicationHighlightsSection.vue";
 import ProjectsSection from "@/components/sections/ProjectsSection.vue";
-import SelectedClientsSection from "@/components/sections/SelectedClientsSection.vue";
+import ResearchCollaborationsSection from "@/components/sections/ResearchCollaborationsSection.vue";
 import ServicesSection from "@/components/sections/ServicesSection.vue";
 import { useSiteContent } from "@/composables/useSiteContent";
 
@@ -24,7 +24,7 @@ const content = useSiteContent();
   </div>
   <InfrastructureSection :items="content.infrastructure" />
   <div class="section-block--alt">
-    <SelectedClientsSection :clients="content.selectedClients" />
+    <ResearchCollaborationsSection :collaborations="content.researchCollaborations" />
   </div>
   <ServicesSection :services="content.services.slice(0, 3)" />
   <div class="section-block--alt">
