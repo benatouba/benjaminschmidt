@@ -244,7 +244,7 @@ const switchToGerman = async () => {
 
 .legal-link {
   color: var(--primary);
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -304,7 +304,7 @@ const switchToGerman = async () => {
 .legal-cross-link {
   padding: 0.25rem 0.55rem;
   font-size: 0.82rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--page-text-muted);
   text-decoration: none;
   border-radius: 6px;

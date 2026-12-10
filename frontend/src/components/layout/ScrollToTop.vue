@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
+import { useI18n } from "vue-i18n";
 
+const { t } = useI18n({ useScope: "global" });
 const visible = ref(false);
 let ticking = false;
 
@@ -25,8 +27,9 @@ onUnmounted(() => window.removeEventListener("scroll", onScroll));
   <Transition name="fade-up">
     <button
       v-if="visible"
+      type="button"
       class="scroll-top-btn"
-      aria-label="Scroll to top"
+      :aria-label="t('a11y.scrollToTop')"
       @click="scrollToTop"
     >
       <svg

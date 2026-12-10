@@ -180,10 +180,11 @@ export const legalDocuments: LegalDocumentsByPage = {
         heading: "4. Cookies, almacenamiento del navegador y fuentes web",
         paragraphs: [
           "Este sitio web no utiliza cookies.",
-          "Para el funcionamiento estrictamente necesario de la interfaz, el sitio web utiliza únicamente dos entradas en el almacenamiento local de su navegador conforme al § 25 Abs. 2 Nr. 2 TDDDG (estrictamente necesario para prestar el servicio digital solicitado; no requiere consentimiento):",
+          "Para el funcionamiento estrictamente necesario de la interfaz, el sitio web utiliza únicamente tres entradas en el almacenamiento local de su navegador conforme al § 25 Abs. 2 Nr. 2 TDDDG (estrictamente necesario para prestar el servicio digital solicitado; no requiere consentimiento):",
         ],
         items: [
           "localStorage (clave «locale»): guarda localmente en su navegador el idioma de visualización seleccionado (en, de o es) para mantener su preferencia entre visitas. No se envía ningún dato al servidor.",
+          "localStorage (clave «theme»): guarda localmente en su navegador el tema de color seleccionado (claro u oscuro) para mantener su preferencia visual entre visitas sin parpadeos. No se envía ningún dato al servidor.",
           "sessionStorage (clave «route-chunk-reload»): marcador técnico temporal de sesión que permite recargar una sola vez en caso de que el navegador solicite un archivo de script obsoleto tras una actualización del sitio, evitando bucles de recarga. Se elimina automáticamente al navegar o al cerrar la pestaña.",
         ],
         definitions: [

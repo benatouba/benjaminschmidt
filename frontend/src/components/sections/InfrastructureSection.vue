@@ -14,19 +14,14 @@ const { t } = useI18n({ useScope: "global" });
 <template>
   <section id="infrastructure" class="section-block section-anchor">
     <div class="app-container">
-      <div class="section-heading reveal-up" style="--delay: 40ms">
+      <div class="section-heading">
         <p class="kicker">{{ t("infrastructure.kicker") }}</p>
         <h2>{{ t("infrastructure.heading") }}</h2>
         <p class="section-copy">{{ t("infrastructure.copy") }}</p>
       </div>
 
       <div class="infra-grid">
-        <article
-          v-for="(item, index) in items"
-          :key="item.title"
-          class="infra-card reveal-up"
-          :style="`--delay: ${120 + index * 70}ms`"
-        >
+        <article v-for="item in items" :key="item.title" class="infra-card">
           <div class="card-icon">
             <AppIcon :icon="item.icon" size="20" />
           </div>

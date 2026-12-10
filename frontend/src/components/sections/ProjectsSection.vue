@@ -33,19 +33,14 @@ const projectStatusColor = (status: ResearchProject["status"]) => {
 <template>
   <section id="projects" class="section-block section-anchor">
     <div class="app-container">
-      <div v-if="props.showHeading" class="section-heading reveal-up" style="--delay: 40ms">
+      <div v-if="props.showHeading" class="section-heading">
         <p class="kicker">{{ t("projects.kicker") }}</p>
         <h2>{{ t("projects.heading") }}</h2>
         <p class="section-copy">{{ t("projects.copy") }}</p>
       </div>
 
       <div class="projects-grid">
-        <article
-          v-for="(project, index) in props.projects"
-          :key="project.name"
-          class="project-card reveal-up"
-          :style="`--delay: ${100 + index * 80}ms`"
-        >
+        <article v-for="project in props.projects" :key="project.name" class="project-card">
           <div class="card-top">
             <div>
               <p class="project-timeframe">{{ project.timeframe }}</p>
@@ -90,7 +85,7 @@ const projectStatusColor = (status: ResearchProject["status"]) => {
         </article>
       </div>
 
-      <div v-if="props.showViewAll" class="section-footer reveal-up" style="--delay: 380ms">
+      <div v-if="props.showViewAll" class="section-footer">
         <RouterLink :to="localizedPath('/projects')" class="section-link">
           {{ t("projects.viewAll") }}
           <AppIcon icon="mdi-arrow-right" size="16" />
@@ -120,7 +115,7 @@ const projectStatusColor = (status: ResearchProject["status"]) => {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   align-items: stretch;
 }
@@ -195,7 +190,7 @@ const projectStatusColor = (status: ResearchProject["status"]) => {
   align-items: center;
   padding: 0.24rem 0.55rem;
   font-size: 0.74rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--page-text-muted);
   background: var(--chip-bg);
   border: 1px solid var(--border-color);
@@ -249,9 +244,20 @@ const projectStatusColor = (status: ResearchProject["status"]) => {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--primary);
   text-decoration: none;
+}
+
+.section-link:hover,
+.project-link:hover {
+  text-decoration: underline;
+}
+
+@media (width <= 760px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

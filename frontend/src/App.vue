@@ -12,11 +12,7 @@ const content = useSiteContent();
   <div class="app-shell">
     <PageBackground />
 
-    <SiteHeader
-      :name="content.profile.name"
-      :headline="content.profile.headline"
-      :nav-items="content.navItems"
-    />
+    <SiteHeader :name="content.profile.name" :nav-items="content.navItems" />
 
     <main id="main-content" class="app-main">
       <RouterView v-slot="{ Component, route }">

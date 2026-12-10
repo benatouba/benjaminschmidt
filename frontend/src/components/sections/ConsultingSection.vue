@@ -18,19 +18,14 @@ const { t } = useI18n({ useScope: "global" });
 <template>
   <div id="consulting" class="consulting-stack">
     <section id="consulting-offerings" class="consulting-subsection">
-      <div class="section-heading reveal-up" style="--delay: 40ms">
+      <div class="section-heading">
         <p class="kicker">{{ t("consulting.offeringsKicker") }}</p>
         <h2>{{ t("consulting.offeringsHeading") }}</h2>
         <p class="section-copy">{{ t("consulting.offeringsCopy") }}</p>
       </div>
 
       <div class="offerings-grid">
-        <article
-          v-for="(offering, index) in offerings"
-          :key="offering.title"
-          class="offering-card reveal-up"
-          :style="`--delay: ${100 + index * 70}ms`"
-        >
+        <article v-for="offering in offerings" :key="offering.title" class="offering-card">
           <div class="card-icon">
             <AppIcon :icon="offering.icon" size="22" />
           </div>
@@ -42,13 +37,13 @@ const { t } = useI18n({ useScope: "global" });
     </section>
 
     <section id="consulting-showcase" class="consulting-subsection">
-      <div class="section-heading reveal-up" style="--delay: 40ms">
+      <div class="section-heading">
         <p class="kicker">{{ t("consulting.showcaseKicker") }}</p>
         <h2>{{ t("consulting.showcaseHeading") }}</h2>
         <p class="section-copy">{{ t("consulting.showcaseCopy") }}</p>
       </div>
 
-      <article class="showcase-card reveal-up" style="--delay: 120ms">
+      <article class="showcase-card">
         <div class="showcase-top">
           <div>
             <p class="showcase-timeframe">{{ showcase.timeframe }}</p>
@@ -89,13 +84,13 @@ const { t } = useI18n({ useScope: "global" });
     </section>
 
     <section id="consulting-clients" class="consulting-subsection">
-      <div class="section-heading reveal-up" style="--delay: 40ms">
+      <div class="section-heading">
         <p class="kicker">{{ t("consulting.clientsKicker") }}</p>
         <h2>{{ t("consulting.clientsHeading") }}</h2>
         <p class="section-copy">{{ t("consulting.clientsCopy") }}</p>
       </div>
 
-      <div class="clients-grid reveal-up" style="--delay: 120ms">
+      <div class="clients-grid">
         <article v-for="client in clients" :key="client.name" class="client-card">
           <h3 class="client-name">
             <a
@@ -116,7 +111,7 @@ const { t } = useI18n({ useScope: "global" });
     </section>
 
     <section id="consulting-cta" class="consulting-subsection">
-      <div class="cta-card reveal-up" style="--delay: 80ms">
+      <div class="cta-card">
         <div class="cta-copy-block">
           <p class="kicker">{{ t("consulting.ctaKicker") }}</p>
           <h2 class="cta-heading">{{ t("consulting.ctaHeading") }}</h2>

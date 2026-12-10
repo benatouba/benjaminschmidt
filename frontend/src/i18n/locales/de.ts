@@ -2,10 +2,20 @@ import type { SiteContent } from "@/types/site";
 
 export const messages = {
   lang: { en: "English", de: "Deutsch", es: "Español" },
+  a11y: {
+    skipToContent: "Zum Inhalt springen",
+    openMenu: "Navigationsmenü öffnen",
+    closeMenu: "Navigationsmenü schließen",
+    languageSwitcher: "Sprachauswahl",
+    switchToDark: "Zum Dunkelmodus wechseln",
+    switchToLight: "Zum Hellmodus wechseln",
+    scrollToTop: "Nach oben scrollen",
+    footerNavigation: "Fußzeilennavigation",
+  },
   nav: {
     overview: "Überblick",
     cv: "Lebenslauf",
-    publications: "Forschung",
+    publications: "Publikationen",
     projects: "Projekte",
     contact: "Kontakt",
     consulting: "Beratung",
@@ -14,17 +24,21 @@ export const messages = {
     ariaLabel: "Hauptnavigation",
   },
   hero: {
-    eyebrow: "Klimawissenschaft · Regionale Modellierung · Wissenschaftliche Software",
+    eyebrow: "BTU Cottbus-Senftenberg · Fachgebiet Atmosphärische Prozesse",
+    viewPublications: "Publikationen",
     viewProjects: "Projekte ansehen",
-    openCv: "Lebenslauf öffnen",
-    contactMe: "Kontakt aufnehmen",
+    openCv: "Lebenslauf",
+    contactMe: "Kontakt",
     researchFocus: "Forschungsschwerpunkt",
-    currentInterests: "Woran ich arbeite",
+    currentInterests: "Aktuelle Postdoc-Forschung & GArua",
     currentInterestsDetail:
       "An der BTU Cottbus-Senftenberg (Fachgebiet Atmosphärische Prozesse) untersuche ich regionale Klimadynamik sowie skalenübergreifende Wolken- und Niederschlagsprozesse über dem Galápagos-Archipel in der DFG-Forschungsgruppe FOR 5938 (GArua). Neben der Modellierung mit WRF und COSMO-CLM entwickle ich Datenpipelines, Validierungsworkflows und Webplattformen, die Modellausgaben in nutzbare Klimainformation übersetzen, und wende diese Methoden als Chief Scientific Officer bei Alganize in angewandten Kontexten an.",
     coreStrengths: "Werkzeugkasten",
     availability: "Offen für Forschungskooperationen und angewandte Klimaprojekte",
     orcidLabel: "ORCID",
+    btuSpotlightKicker: "Aktive Forschung · DFG FOR 5938",
+    btuSpotlightCta: "Fachgebiet Atmosphärische Prozesse",
+    btuSpotlightProjectCta: "Forschungsprojekte ansehen",
   },
   impact: {
     kicker: "Auf einen Blick",
@@ -156,6 +170,11 @@ export const messages = {
     ctaButton: "Anfrage per E-Mail senden",
     ctaNonBinding:
       "Hinweis: Eine erste Kontaktaufnahme per E-Mail ist unverbindlich und begründet keinen verbindlichen Vertrag oder Beratungsauftrag.",
+    homeCalloutKicker: "Angewandte Klimawissenschaft & Beratung",
+    homeCalloutHeading: "Unabhängige wissenschaftliche Beratung",
+    homeCalloutCopy:
+      "Neben meiner akademischen Forschung an der BTU Cottbus-Senftenberg berate ich Organisationen und Climate-Tech-Teams zu regionaler Klimamodellierung, Datenpipelines, wissenschaftlicher Software sowie HPC-/Linux-Infrastruktur und leite als Chief Scientific Officer die wissenschaftliche Arbeit bei Alganize.",
+    homeCalloutLink: "Beratung & angewandte Arbeit ansehen",
   },
   contact: {
     kicker: "Kontakt",
@@ -238,7 +257,6 @@ export const messages = {
 
 export const content: SiteContent = {
   navItems: [
-    { label: "nav.overview", to: "/" },
     { label: "nav.publications", to: "/publications" },
     { label: "nav.projects", to: "/projects" },
     { label: "nav.cv", to: "/cv" },
