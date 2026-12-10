@@ -24,11 +24,7 @@ const { localizedPath } = useLocalizedPath();
 <template>
   <section id="career" class="section-block section-anchor">
     <div class="app-container">
-      <div
-        v-if="props.showHeading"
-        class="section-heading reveal-up"
-        style="--delay: 40ms"
-      >
+      <div v-if="props.showHeading" class="section-heading reveal-up" style="--delay: 40ms">
         <p class="kicker">{{ t("career.kicker") }}</p>
         <h2>{{ t("career.heading") }}</h2>
         <p class="section-copy">{{ t("career.copy") }}</p>
@@ -44,13 +40,22 @@ const { localizedPath } = useLocalizedPath();
             <div>
               <p class="period">{{ stage.period }}</p>
               <h3 class="card-title">{{ stage.title }}</h3>
-              <p class="card-institution">{{ stage.institution }}</p>
+              <p class="card-institution">
+                <a
+                  v-if="stage.institutionUrl"
+                  :href="stage.institutionUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="institution-link"
+                >
+                  {{ stage.institution }}
+                </a>
+                <template v-else>{{ stage.institution }}</template>
+              </p>
             </div>
             <div class="card-marker">
               <AppIcon
-                :icon="
-                  index === 0 ? 'mdi-star-four-points' : 'mdi-briefcase-outline'
-                "
+                :icon="index === 0 ? 'mdi-star-four-points' : 'mdi-briefcase-outline'"
                 size="16"
               />
             </div>
@@ -131,6 +136,15 @@ const { localizedPath } = useLocalizedPath();
   margin: 0.22rem 0 0;
   font-size: 0.86rem;
   color: var(--page-text-muted);
+}
+
+.institution-link {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.institution-link:hover {
+  text-decoration: underline;
 }
 
 .card-marker {

@@ -29,7 +29,7 @@ export const legalOperator: LegalOperatorInfo = {
     de: "Deutschland",
     es: "Alemania",
   },
-  email: "benjaminschmidt88@gmail.com",
+  email: "benjamin.schmidt@b-tu.de",
   phoneDisplay: "+49 30 79743197",
   phoneHref: "tel:+493079743197",
   websiteDomain: "benrlschmidt.de",

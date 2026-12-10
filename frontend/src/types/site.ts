@@ -28,6 +28,7 @@ export interface CareerStage {
   period: string;
   title: string;
   institution: string;
+  institutionUrl?: string;
   location?: string;
   description: string;
   focusAreas: string[];
