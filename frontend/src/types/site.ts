@@ -120,9 +120,33 @@ export interface ResearchService {
   ctaHref?: string;
 }
 
-export interface SelectedClient {
+export interface ResearchCollaboration {
   name: string;
   note: string;
+  url?: string;
+}
+
+export interface ConsultingOffering {
+  title: string;
+  icon: string;
+  scope: string;
+  description: string;
+}
+
+export interface ConsultingShowcase {
+  name: string;
+  role: string;
+  timeframe: string;
+  summary: string;
+  stack: string[];
+  outcomes: string[];
+  link: string;
+}
+
+export interface ConsultingClient {
+  name: string;
+  note: string;
+  url?: string;
 }
 
 export interface SiteContent {
@@ -138,6 +162,9 @@ export interface SiteContent {
   externalProfiles: ExternalProfileLink[];
   services: ResearchService[];
   infrastructure: ResearchService[];
-  selectedClients: SelectedClient[];
+  researchCollaborations: ResearchCollaboration[];
+  consultingOfferings: ConsultingOffering[];
+  consultingShowcase: ConsultingShowcase;
+  consultingClients: ConsultingClient[];
   contactLinks: ContactLink[];
 }

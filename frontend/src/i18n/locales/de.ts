@@ -10,6 +10,7 @@ export const messages = {
     projects: "Projekte",
     profiles: "Profile",
     contact: "Kontakt",
+    consulting: "Beratung",
     services: "Forschungsschwerpunkte",
     garden: "Garten",
     ariaLabel: "Hauptnavigation",
@@ -32,10 +33,10 @@ export const messages = {
     heading: "Forschung auf Modellbasis, validiert an Beobachtungen",
     copy: "Meine Arbeit umfasst den gesamten Bogen der regionalen Klimawissenschaft: mesoskalige Modelle auf HPC-Systemen konfigurieren und rechnen, die Ergebnisse an Stations- und Satellitenbeobachtungen validieren und die Dateninfrastruktur aufbauen, die die Resultate für Wissenschaft und Entscheidungsträger nutzbar macht.",
   },
-  clients: {
-    kicker: "Kooperationen",
-    heading: "Institutionen und Partner, mit denen ich gearbeitet habe",
-    copy: "Meine Forschung und angewandte Arbeit entstand mit und für Universitäten, Forschungsinstitute und gemeinwohlorientierte Organisationen in Klimawissenschaft und Umweltdaten.",
+  collaborations: {
+    kicker: "Forschungskooperationen",
+    heading: "Akademische Institutionen und Forschungspartner",
+    copy: "Meine wissenschaftliche Forschung, meine Promotion und meine universitäre Lehre entstanden in Zusammenarbeit mit deutschen Universitäten und Klimaforschungsinstituten.",
   },
   infrastructure: {
     kicker: "Forschungsrechnen",
@@ -68,7 +69,7 @@ export const messages = {
     education: "Ausbildung",
     awardsAndHonors: "Akademische Auszeichnungen",
     certifications: "Zertifizierungen",
-    selectedClients: "Kooperationen",
+    researchCollaborations: "Forschungskooperationen",
   },
   career: {
     kicker: "Werdegang",
@@ -134,6 +135,29 @@ export const messages = {
     heading: "Expertisefelder",
     copy: "Drei eng verbundene Stränge ziehen sich durch meine Arbeit: regionale Klimamodellierung, das Engineering von Klimadaten und die wissenschaftliche Software, die beides nutzbar macht.",
   },
+  consulting: {
+    offeringsKicker: "Beratungsleistungen",
+    offeringsHeading: "Unabhängige wissenschaftliche Beratung und angewandtes Klima-Engineering",
+    offeringsCopy:
+      "Neben meiner akademischen Forschung an der BTU Cottbus-Senftenberg unterstütze ich Organisationen, Startups und gemeinwohlorientierte Teams bei Klimadatenanalysen, wissenschaftlichen Softwaresystemen und Forschungsrechen-Infrastruktur.",
+    showcaseKicker: "Angewandte Leitung",
+    showcaseHeading: "Wissenschaftliche Leitung in angewandter Klima- und Bodenintelligenz",
+    showcaseCopy:
+      "Umweltmessungen und Klimadatensätze in reproduzierbare Bewertungen, Empfehlungen und operatives Reporting überführen.",
+    showcaseOutcomes: "Zentrale Ergebnisse",
+    showcaseVisit: "Alganize besuchen",
+    clientsKicker: "Beratungskunden",
+    clientsHeading: "Ausgewählte kommerzielle und angewandte Mandate",
+    clientsCopy:
+      "Kommerzielle Startups und angewandte Initiativen im Rahmen unabhängiger wissenschaftlicher Beratung und Leitung – klar getrennt von akademischen Forschungskooperationen.",
+    ctaKicker: "Projektanfrage",
+    ctaHeading: "Ein Beratungs- oder angewandtes Klimaprojekt besprechen",
+    ctaCopy:
+      "Schildern Sie kurz Ihre wissenschaftliche Fragestellung, Datengrundlage, Softwareziele oder Infrastruktur-Anforderungen, um Umfang und Verfügbarkeit zu klären.",
+    ctaButton: "Anfrage per E-Mail senden",
+    ctaNonBinding:
+      "Hinweis: Eine erste Kontaktaufnahme per E-Mail ist unverbindlich und begründet keinen verbindlichen Vertrag oder Beratungsauftrag.",
+  },
   contact: {
     kicker: "Kontakt",
     heading: "Interesse an Zusammenarbeit oder angewandter Klimaexpertise?",
@@ -179,10 +203,10 @@ export const messages = {
         "Die angeforderte Forschungszusammenfassung existiert in dieser Sprache nicht oder wurde noch nicht hinzugefügt. Kehren Sie zur Forschungsübersicht zurück, um die verfügbaren Zusammenfassungen zu durchsuchen.",
     },
     projects: {
-      title: "Projekte",
-      kicker: "Forschungssoftware und Datensysteme",
+      title: "Forschungsprojekte",
+      kicker: "Forschungssoftware, Modellierung und HPC",
       metaTitle: "Projekte",
-      copy: "Forschungssoftware, Klimadaten-Infrastruktur und Geoplattformen, die ich entworfen und entwickelt habe.",
+      copy: "Akademische Klimamodellierungsprojekte, Forschungssoftware, Klimadaten-Infrastruktur und HPC-Workflows, die ich entwerfe und leite.",
     },
     profiles: {
       title: "Externe Profile",
@@ -196,11 +220,11 @@ export const messages = {
       metaTitle: "Kontakt",
       copy: "Für Forschungskooperationen, Klimadaten- und Modellierungsfragen oder angewandte Projekte erreichen Sie mich am besten per E-Mail.",
     },
-    services: {
-      title: "Forschungsschwerpunkte",
-      kicker: "Expertisefelder",
-      metaTitle: "Forschungsschwerpunkte",
-      copy: "Regionale Klimamodellierung, Klimadaten-Engineering und wissenschaftliche Software: die drei Stränge, die mein Forschungsprofil prägen.",
+    consulting: {
+      title: "Beratung",
+      kicker: "Angewandte Klimawissenschaft & Engineering",
+      metaTitle: "Beratung",
+      copy: "Unabhängige wissenschaftliche Beratung zu regionaler Klimamodellierung, Klimadaten-Pipelines, wissenschaftlichen Softwareplattformen sowie HPC- und Linux-Forschungsinfrastruktur.",
     },
     impressum: {
       title: "Impressum",
@@ -230,6 +254,7 @@ export const content: SiteContent = {
     { label: "nav.projects", to: "/projects" },
     { label: "nav.career", to: "/career" },
     { label: "nav.cv", to: "/cv" },
+    { label: "nav.consulting", to: "/consulting" },
     { label: "nav.profiles", to: "/profiles" },
     { label: "nav.contact", to: "/contact" },
     { label: "nav.garden", to: "https://garden.benrlschmidt.de", external: true },
@@ -547,6 +572,21 @@ export const content: SiteContent = {
   ],
   projects: [
     {
+      name: "GArua: Skalenübergreifende Wolken- und Niederschlagsprozesse auf Galápagos (DFG FOR 5938, Teilprojekt A2)",
+      role: "Wissenschaftlicher Mitarbeiter (Postdoc), BTU Cottbus-Senftenberg (Fachgebiet Atmosphärische Prozesse)",
+      status: "Active",
+      timeframe: "10/2026 – heute",
+      summary:
+        "Untersuchung skalenübergreifender Wolken- und Niederschlagsmechanismen über dem Galápagos-Archipel mit hochaufgelösten WRF-Simulationen innerhalb der DFG-Forschungsgruppe FOR 5938 (GArua), Teilprojekt A2.",
+      stack: ["WRF", "Python", "xarray", "NetCDF", "CDO", "HPC"],
+      outcomes: [
+        "Hochaufgelöste WRF-Modellierung skalenübergreifender Wolken- und Niederschlagsprozesse über Galápagos",
+        "Prozessdiagnostik zur Kopplung von synoptischer Zirkulation, Passatwinden, Topographie und Hochlandfeuchte",
+        "Systematische Validierung gegen Insel-Stationsbeobachtungen und satellitengestützte Wolkenprodukte",
+      ],
+      link: "https://www.b-tu.de/fg-meteorologie/",
+    },
+    {
       name: "DARWIN Klimadaten-Engineering",
       role: "Leitender Entwickler für Modelldatenverarbeitung und Analysewerkzeuge",
       status: "Completed",
@@ -605,21 +645,6 @@ export const content: SiteContent = {
         "Live-Umweltmonitoring und offene Daten-APIs",
       ],
       link: "https://uco.berlin/",
-    },
-    {
-      name: "Alganize Klima- und Bodenintelligenz",
-      role: "Chief Scientific Officer; wissenschaftliche und technische Leitung",
-      status: "Active",
-      timeframe: "2024 – heute",
-      summary:
-        "Angewandte Klima- und Bodenintelligenz-Plattform: Probenlebenszyklen, Gesundheits-Scoring, Pflegeempfehlungen, Reporting und mehrsprachige Workflows, die Umweltmessungen in operative Entscheidungen übersetzen.",
-      stack: ["Vue 3", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
-      outcomes: [
-        "Wissenschaftlich fundierte Scoring- und Empfehlungsworkflows",
-        "Reporting-Pipelines von Rohdaten aus Station und Boden bis zum Kundendokument",
-        "Wissenschaftliche Qualitätsstandards in Produkt und Analytik",
-      ],
-      link: "https://status.alganize.de",
     },
   ],
   education: [
@@ -745,7 +770,12 @@ export const content: SiteContent = {
         "Job-Orchestrierung, InfiniBand-Netzwerke und Speicherdurchsatz-Tuning für langlaufende WRF-Simulationen und ihre Postprocessing-Ketten.",
     },
   ],
-  selectedClients: [
+  researchCollaborations: [
+    {
+      name: "Brandenburgische Technische Universität Cottbus-Senftenberg",
+      note: "Postdoc-Forschung am Fachgebiet Atmosphärische Prozesse zu skalenübergreifenden Wolken- und Niederschlagsprozessen auf Galápagos (DFG FOR 5938 GArua).",
+      url: "https://www.b-tu.de/fg-meteorologie/",
+    },
     {
       name: "Technische Universität Berlin",
       note: "Promotionsforschung, Forschungssoftware und Dateninfrastruktur am Fachgebiet Klimatologie.",
@@ -757,6 +787,50 @@ export const content: SiteContent = {
     {
       name: "Potsdam-Institut für Klimafolgenforschung (PIK)",
       note: "Methoden für kontrafaktische Klimadaten für die ISIMIP-Impact-Attribution-Community.",
+    },
+  ],
+  consultingOfferings: [
+    {
+      title: "Regionale Klimamodellierung & Klimadaten-Beratung",
+      icon: "mdi-weather-partly-cloudy",
+      scope: "Modellierung & Validierung",
+      description:
+        "Experimentdesign, Bewertung von WRF- und COSMO-CLM-Downscaling, Bias- und Unsicherheitsanalysen gegen Stations- und Satellitendaten sowie belastbare Klimadiagnostik.",
+    },
+    {
+      title: "Wissenschaftliche Software, Datenpipelines & Portale",
+      icon: "mdi-database-cog-outline",
+      scope: "Daten-Engineering & Webplattformen",
+      description:
+        "Reproduzierbare Python-, xarray- und netCDF-Pipelines sowie geowissenschaftliche PostGIS-, FastAPI- und Vue-3-Portale, die Umweltdaten für Teams und Kunden nutzbar machen.",
+    },
+    {
+      title: "HPC- & Linux-Forschungsrechen-Infrastruktur",
+      icon: "mdi-server-network",
+      scope: "Systeme & Speicher",
+      description:
+        "Beratung zu parallelen BeeGFS-Dateisystemen (Certified Engineer), Linux-Administration mit Ansible, SaltStack und NixOS sowie Durchsatzoptimierung für rechenintensive Simulationen.",
+    },
+  ],
+  consultingShowcase: {
+    name: "Alganize Klima- und Bodenintelligenz",
+    role: "Chief Scientific Officer; wissenschaftliche und technische Leitung",
+    timeframe: "02/2024 – heute",
+    summary:
+      "Angewandte Klima- und Bodenintelligenz-Plattform: Probenlebenszyklen, Gesundheits-Scoring, Pflegeempfehlungen, Reporting und mehrsprachige Workflows, die Umweltmessungen in operative Entscheidungen übersetzen.",
+    stack: ["Vue 3", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
+    outcomes: [
+      "Wissenschaftlich fundierte Scoring- und Empfehlungsworkflows",
+      "Reporting-Pipelines von Rohdaten aus Station und Boden bis zum Kundendokument",
+      "Wissenschaftliche Qualitätsstandards in Produkt und Analytik",
+    ],
+    link: "https://alganize.de",
+  },
+  consultingClients: [
+    {
+      name: "Alganize GmbH",
+      note: "Chief Scientific Officer für wissenschaftliche Strategie, Klima- und Bodenintelligenz-Scoring sowie automatisierte Reporting-Pipelines.",
+      url: "https://alganize.de",
     },
     {
       name: "farm-food-climate",

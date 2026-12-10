@@ -12,7 +12,7 @@ import type {
   HonorEntry,
   ImpactHighlight,
   ProfileInfo,
-  SelectedClient,
+  ResearchCollaboration,
 } from "@/types/site";
 
 const props = withDefaults(
@@ -23,7 +23,7 @@ const props = withDefaults(
     education: EducationEntry[];
     honors: HonorEntry[];
     certifications: CertificationEntry[];
-    clients: SelectedClient[];
+    collaborations: ResearchCollaboration[];
     showHeading?: boolean;
   }>(),
   {
@@ -195,12 +195,16 @@ const cvDownload = computed(() => {
             </div>
           </div>
 
-          <div class="cv-card">
-            <h3 class="card-title">{{ t("cv.selectedClients") }}</h3>
+          <div id="cv-research-collaborations" class="cv-card">
+            <h3 class="card-title">{{ t("cv.researchCollaborations") }}</h3>
             <div class="client-list">
-              <article v-for="client in props.clients" :key="client.name" class="client-item">
-                <h4 class="list-title">{{ client.name }}</h4>
-                <p class="list-detail">{{ client.note }}</p>
+              <article
+                v-for="collaboration in props.collaborations"
+                :key="collaboration.name"
+                class="client-item"
+              >
+                <h4 class="list-title">{{ collaboration.name }}</h4>
+                <p class="list-detail">{{ collaboration.note }}</p>
               </article>
             </div>
           </div>
