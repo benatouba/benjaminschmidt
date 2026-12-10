@@ -49,7 +49,7 @@ const buildRouteResourceHints = (
     const heroLarge = findAsset(assets, /^cv-profile-pro-384-[\w-]+\.webp$/);
     if (heroSmall && heroLarge) {
       hints.push(
-        `<link rel="preload" as="image" fetchpriority="high" imagesrcset="/assets/${heroSmall} 256w, /assets/${heroLarge} 384w" imagesizes="(max-width: 980px) 180px, 240px" />`,
+        `<link rel="preload" as="image" fetchpriority="high" imagesrcset="/assets/${heroSmall} 256w, /assets/${heroLarge} 384w" imagesizes="(max-width: 560px) 136px, (max-width: 860px) 152px, 210px" />`,
       );
     }
   }

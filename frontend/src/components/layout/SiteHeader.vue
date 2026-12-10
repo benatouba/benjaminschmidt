@@ -4,6 +4,7 @@ import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
+import BrandMark from "@/components/ui/BrandMark.vue";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
 import { useTheme } from "@/composables/useTheme";
 import { normalizeLocaleCode, persistLocalePreference } from "@/i18n";
@@ -200,14 +201,7 @@ watch(
           @click.prevent="router.push(localizedPath('/'))"
         >
           <div class="identity">
-            <img
-              class="brand-mark"
-              src="/favicon.svg"
-              alt=""
-              aria-hidden="true"
-              width="34"
-              height="34"
-            />
+            <BrandMark :size="34" />
             <span class="name">{{ props.name }}</span>
           </div>
         </a>

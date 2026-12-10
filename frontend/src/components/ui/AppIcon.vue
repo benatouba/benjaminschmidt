@@ -25,16 +25,10 @@ const iconPath = computed(() => {
     return value;
   }
 
-  return (
-    mdiIconPathByName[value] ??
-    mdiIconPathByName[`mdi-${value}`] ??
-    mdiFallbackIconPath
-  );
+  return mdiIconPathByName[value] ?? mdiIconPathByName[`mdi-${value}`] ?? mdiFallbackIconPath;
 });
 
-const iconSize = computed(() =>
-  typeof props.size === "number" ? `${props.size}` : props.size,
-);
+const iconSize = computed(() => (typeof props.size === "number" ? `${props.size}` : props.size));
 </script>
 
 <template>

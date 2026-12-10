@@ -1,20 +1,20 @@
 {
   "name": "Dr. Benjamin Schmidt",
   "short_name": "B. Schmidt",
-  "description": "Research Scientist and Data-Intensive Software Engineer",
+  "description": "Climate Scientist & Postdoctoral Researcher at BTU Cottbus-Senftenberg — Atmospheric Processes, Regional Climate Modelling, and Research Computing",
   "icons": [
     {
-      "src": "/android-chrome-192x192.png?v=20260406-3",
+      "src": "/android-chrome-192x192.png?v=20261210-1",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/android-chrome-512x512.png?v=20260406-3",
+      "src": "/android-chrome-512x512.png?v=20261210-1",
       "sizes": "512x512",
       "type": "image/png"
     }
   ],
-  "theme_color": "#0f172a",
-  "background_color": "#0f172a",
+  "theme_color": "#0d5c7f",
+  "background_color": "#f5f7fa",
   "display": "standalone"
 }
