@@ -22,7 +22,7 @@ export const messages = {
     researchFocus: "Research focus",
     currentInterests: "What I work on",
     currentInterestsDetail:
-      "My research centres on regional climate modelling and dynamical downscaling with WRF and COSMO-CLM, from the Galápagos Archipelago to Central Asia and the Berlin-Brandenburg region. I build the data pipelines, validation workflows, and web platforms that turn model output into usable climate information. As Chief Scientific Officer at Alganize I apply the same methods to climate-intelligence questions in applied settings.",
+      "At BTU Cottbus-Senftenberg (Chair of Atmospheric Processes) I investigate regional climate dynamics and cross-scale cloud and precipitation processes over the Galápagos Archipelago in DFG FOR 5938 (GArua). Alongside WRF and COSMO-CLM modelling, I build the data pipelines, validation workflows, and web platforms that turn model output into usable climate information, and apply these methods in applied settings as Chief Scientific Officer at Alganize.",
     coreStrengths: "Core toolkit",
     availability: "Open to research collaborations and applied climate projects",
     orcidLabel: "ORCID",
@@ -30,26 +30,22 @@ export const messages = {
   impact: {
     kicker: "At a Glance",
     heading: "Research grounded in models, validated against observations",
-    copy:
-      "My work spans the full arc of regional climate science: configuring and running mesoscale models on HPC systems, validating the output against station and satellite observations, and building the data infrastructure that makes the results accessible to other scientists and decision makers.",
+    copy: "My work spans the full arc of regional climate science: configuring and running mesoscale models on HPC systems, validating the output against station and satellite observations, and building the data infrastructure that makes the results accessible to other scientists and decision makers.",
   },
   clients: {
     kicker: "Collaborations",
     heading: "Institutions and partners I have worked with",
-    copy:
-      "My research and applied work has been carried out with and for universities, research institutes, and mission-driven organisations across climate science and environmental data.",
+    copy: "My research and applied work has been carried out with and for universities, research institutes, and mission-driven organisations across climate science and environmental data.",
   },
   infrastructure: {
     kicker: "Research Computing",
     heading: "From HPC model runs to distributed storage",
-    copy:
-      "Regional climate modelling is computationally demanding. I operate the infrastructure my simulations run on: Linux systems, distributed file systems, job orchestration, and the storage and network layers underneath, so long model runs are reliable and reproducible.",
+    copy: "Regional climate modelling is computationally demanding. I operate the infrastructure my simulations run on: Linux systems, distributed file systems, job orchestration, and the storage and network layers underneath, so long model runs are reliable and reproducible.",
   },
   publicationHighlights: {
     kicker: "Selected Research",
     heading: "Peer-reviewed work on regional climate dynamics",
-    copy:
-      "Journal articles and my doctoral dissertation on dynamical downscaling, water balance, precipitation evaluation, and cloud climatology, each validated against independent observations.",
+    copy: "Journal articles and my doctoral dissertation on dynamical downscaling, water balance, precipitation evaluation, and cloud climatology, each validated against independent observations.",
     openDetail: "Open research summary",
     viewAll: "View all research summaries",
   },
@@ -65,8 +61,7 @@ export const messages = {
   cv: {
     kicker: "Curriculum Vitae",
     heading: "CV",
-    copy:
-      "Academic background, appointments, and technical qualifications in regional climate modelling, climate data engineering, and scientific software.",
+    copy: "Academic background, appointments, and technical qualifications in regional climate modelling, climate data engineering, and scientific software.",
     download: "Download CV (PDF)",
     profileTitle: "Profile",
     professionalAppointments: "Appointments",
@@ -78,15 +73,13 @@ export const messages = {
   career: {
     kicker: "Experience",
     heading: "Appointments across research, teaching, and applied climate science",
-    copy:
-      "From mesoscale modelling at Humboldt University and counterfactual climate data at PIK to my doctoral research at TU Berlin and scientific leadership at Alganize, the common thread is rigorous climate analysis and the software that supports it.",
+    copy: "From mesoscale modelling at Humboldt University, counterfactual climate data at PIK, and doctoral research at TU Berlin to postdoctoral research at BTU Cottbus-Senftenberg and scientific leadership at Alganize, the common thread is rigorous climate analysis and the software that supports it.",
     viewAll: "View full experience",
   },
   publications: {
     kicker: "Research",
     heading: "Publications and research summaries",
-    copy:
-      "Peer-reviewed articles and my doctoral dissertation, each with a summary of the question, the methods, the main findings, and why they matter.",
+    copy: "Peer-reviewed articles and my doctoral dissertation, each with a summary of the question, the methods, the main findings, and why they matter.",
     read: "Read research summary",
     doi: "DOI",
     filterAll: "All",
@@ -114,8 +107,7 @@ export const messages = {
   projects: {
     kicker: "Research Software and Data Systems",
     heading: "Platforms and tools built for climate research",
-    copy:
-      "Software I designed and built in the course of my research: geospatial research platforms, standards-based climate data systems, public data portals, and reproducible analysis toolkits.",
+    copy: "Software I designed and built in the course of my research: geospatial research platforms, standards-based climate data systems, public data portals, and reproducible analysis toolkits.",
     stack: "Stack",
     outcomes: "Contributions",
     viewProject: "Open project",
@@ -140,14 +132,12 @@ export const messages = {
   services: {
     kicker: "Research Focus",
     heading: "Areas of expertise",
-    copy:
-      "Three closely connected strands run through my work: regional climate modelling, the engineering of climate data, and the scientific software that makes both usable.",
+    copy: "Three closely connected strands run through my work: regional climate modelling, the engineering of climate data, and the scientific software that makes both usable.",
   },
   contact: {
     kicker: "Contact",
     heading: "Interested in collaboration or applied climate expertise?",
-    copy:
-      "I am happy to discuss research collaborations, climate data and modelling questions, teaching, and applied projects at the intersection of climate science and software.",
+    copy: "I am happy to discuss research collaborations, climate data and modelling questions, teaching, and applied projects at the intersection of climate science and software.",
     primaryCta: "Send an email",
     secondaryCta: "Review my CV",
     openProfile: "Open profile",
@@ -157,7 +147,8 @@ export const messages = {
     copyright: "© {year} Dr. Benjamin Schmidt",
     location: "Berlin, Germany",
     builtWith: "Built with Vue 3 and TypeScript.",
-    tagline: "Climate Scientist | Regional Climate Modelling, Downscaling, and Scientific Data Systems",
+    tagline:
+      "Climate Scientist | Regional Climate Modelling, Downscaling, and Scientific Data Systems",
     legalAriaLabel: "Legal information",
     legal: {
       impressum: "Impressum",
@@ -170,22 +161,19 @@ export const messages = {
       title: "CV",
       kicker: "Curriculum Vitae",
       metaTitle: "CV",
-      copy:
-        "Academic background, appointments, distinctions, and technical qualifications in climate science and research software.",
+      copy: "Academic background, appointments, distinctions, and technical qualifications in climate science and research software.",
     },
     career: {
       title: "Experience",
       kicker: "Research, Teaching, Applied Science",
       metaTitle: "Experience",
-      copy:
-        "A chronological view of my appointments in climate research, university teaching, and applied scientific leadership.",
+      copy: "A chronological view of my appointments in climate research, university teaching, and applied scientific leadership.",
     },
     publications: {
       title: "Research",
       kicker: "Publications and Findings",
       metaTitle: "Research",
-      copy:
-        "Peer-reviewed publications and my doctoral dissertation, with summaries of the questions, methods, and findings behind each.",
+      copy: "Peer-reviewed publications and my doctoral dissertation, with summaries of the questions, methods, and findings behind each.",
       notFoundTitle: "Research summary not found",
       notFoundCopy:
         "The requested research summary does not exist in this locale or has not been added yet. Return to the research overview to browse the available summaries.",
@@ -194,29 +182,25 @@ export const messages = {
       title: "Projects",
       kicker: "Research Software and Data Systems",
       metaTitle: "Projects",
-      copy:
-        "Research software, climate data infrastructure, and geospatial platforms I designed and built.",
+      copy: "Research software, climate data infrastructure, and geospatial platforms I designed and built.",
     },
     profiles: {
       title: "External Profiles",
       kicker: "Public Research Record",
       metaTitle: "Profiles",
-      copy:
-        "Where my publications, code, and professional profile are publicly visible and independently verifiable.",
+      copy: "Where my publications, code, and professional profile are publicly visible and independently verifiable.",
     },
     contact: {
       title: "Contact",
       kicker: "Collaboration and Inquiries",
       metaTitle: "Contact",
-      copy:
-        "For research collaborations, climate data and modelling questions, or applied projects, email is the best way to reach me.",
+      copy: "For research collaborations, climate data and modelling questions, or applied projects, email is the best way to reach me.",
     },
     services: {
       title: "Research Focus",
       kicker: "Areas of Expertise",
       metaTitle: "Research Focus",
-      copy:
-        "Regional climate modelling, climate data engineering, and scientific software: the three strands that define my research profile.",
+      copy: "Regional climate modelling, climate data engineering, and scientific software: the three strands that define my research profile.",
     },
     impressum: {
       title: "Impressum",
@@ -252,14 +236,15 @@ export const content: SiteContent = {
   ],
   profile: {
     name: "Dr. Benjamin Schmidt",
-    headline: "Climate Scientist · Regional Climate Modelling and Dynamical Downscaling",
+    headline:
+      "Postdoctoral Researcher, BTU Cottbus-Senftenberg · Atmospheric Processes & Regional Climate Modelling",
     location: "Berlin, Germany",
     address: "10589 Berlin-Charlottenburg",
     phone: "Please contact via email",
-    email: "b.schmidt@alganize.de",
+    email: "benjamin.schmidt@b-tu.de",
     orcid: "https://orcid.org/0000-0002-9669-3360",
     summary:
-      "I am a climate scientist (Dr. rer. nat., Technical University of Berlin) specialising in regional climate modelling and dynamical downscaling. My research uses WRF and COSMO-CLM to produce high-resolution climate information for observation-sparse and rapidly changing regions, from the Galápagos Archipelago to the Tibetan Plateau and Berlin-Brandenburg. Alongside the science, I build the data pipelines, validation workflows, and web platforms that make climate data usable.",
+      "I am a climate scientist (Dr. rer. nat., Technical University of Berlin) and Postdoctoral Researcher at the Chair of Atmospheric Processes, Brandenburg University of Technology Cottbus-Senftenberg (BTU). My research uses WRF and COSMO-CLM for regional climate modelling and dynamical downscaling across observation-sparse and rapidly changing regions, from the Galápagos Archipelago (DFG FOR 5938 GArua) to the Tibetan Plateau and Berlin-Brandenburg.",
     interests: [
       "Regional climate modelling",
       "Dynamical downscaling",
@@ -313,6 +298,21 @@ export const content: SiteContent = {
   ],
   careerStages: [
     {
+      period: "10/2026 – present",
+      title: "Postdoctoral Researcher",
+      institution:
+        "Brandenburg University of Technology Cottbus-Senftenberg, Chair of Atmospheric Processes",
+      institutionUrl: "https://www.b-tu.de/fg-meteorologie/",
+      location: "Cottbus",
+      description:
+        "Postdoctoral research in regional atmospheric modelling and dynamical downscaling, investigating cross-scale cloud and precipitation processes over the Galápagos Archipelago within the DFG Research Unit FOR 5938 (GArua).",
+      focusAreas: [
+        "GArua (DFG FOR 5938, subproject A2): cross-scale cloud and precipitation mechanisms over the Galápagos Archipelago using WRF",
+        "High-resolution atmospheric modelling, process diagnostics, and validation against station and satellite observations",
+        "Reproducible research-software workflows and HPC simulation pipelines",
+      ],
+    },
+    {
       period: "02/2024 – present",
       title: "Chief Scientific Officer",
       institution: "Alganize GmbH",
@@ -323,6 +323,18 @@ export const content: SiteContent = {
         "Define scientific and data strategy for climate-intelligence products",
         "Design analysis, scoring, and reporting workflows from station and soil data",
         "Translate climate and earth-observation results for non-specialist partners",
+      ],
+    },
+    {
+      period: "2019 – present",
+      title: "Independent Scientific Consultant",
+      institution: "Research and applied-climate clients",
+      location: "Berlin",
+      description:
+        "Selected consulting engagements in climate data analysis, scientific software, and research communication for universities and mission-driven organisations.",
+      focusAreas: [
+        "Climate data analysis, scientific software, and science communication",
+        "Engagements for universities and mission-driven organisations",
       ],
     },
     {
@@ -340,28 +352,16 @@ export const content: SiteContent = {
       ],
     },
     {
-      period: "10/2019 – present",
+      period: "10/2019 – 12/2025",
       title: "Lecturer",
       institution: "Free University of Berlin and Technical University of Berlin",
       location: "Berlin",
       description:
-        "Design and teach quantitative courses for geoscience students, from introductory statistics to hands-on remote sensing and scientific programming.",
+        "Designed and taught quantitative courses for geoscience students, from introductory statistics to hands-on remote sensing and scientific programming.",
       focusAreas: [
         "Earth observation with R, statistics with R, and scientific programming",
         "Climatology, urban atmosphere, and remote sensing data analysis",
         "Supervision and mentoring of students with mixed technical backgrounds",
-      ],
-    },
-    {
-      period: "2019 – present",
-      title: "Independent Scientific Consultant",
-      institution: "Research and applied-climate clients",
-      location: "Berlin",
-      description:
-        "Selected consulting engagements in climate data analysis, scientific software, and research communication for universities and mission-driven organisations.",
-      focusAreas: [
-        "Climate data analysis, scientific software, and science communication",
-        "Engagements for universities and mission-driven organisations",
       ],
     },
     {
@@ -414,12 +414,18 @@ export const content: SiteContent = {
         "The Galápagos are a global biodiversity reference site with almost no long-term climate observations. A validated high-resolution dataset gives ecologists, hydrologists, and planners a reliable basis for local climate assessments.",
       takeaway:
         "WRF v4.3.3 dynamical downscaling of ERA5 to 2 km, evaluated systematically against island station observations across variables, seasons, and elevation bands.",
-      metrics: ["2 km spatial resolution", "2-hour output interval", "WRF v4.3.3", "Validated against station observations"],
+      metrics: [
+        "2 km spatial resolution",
+        "2-hour output interval",
+        "WRF v4.3.3",
+        "Validated against station observations",
+      ],
       link: "https://doi.org/10.1002/joc.8924",
     },
     {
       slug: "gar-trend-analysis",
-      title: "Regional Dynamical Downscaling and Analysis of Water Balance Across Different Regions and Time Scales",
+      title:
+        "Regional Dynamical Downscaling and Analysis of Water Balance Across Different Regions and Time Scales",
       outlet: "Doctoral dissertation, Technical University of Berlin",
       published: "2025-04-01",
       kind: "Thesis",
@@ -438,7 +444,12 @@ export const content: SiteContent = {
         "Separating signal from noise in short, highly variable records is one of the central methodological problems of regional climate science. The dissertation shows how high-resolution downscaling and careful statistics make that separation defensible.",
       takeaway:
         "Multi-region WRF downscaling combined with water-balance closure analysis and trend statistics on the ~4 km GAR grid.",
-      metrics: ["Magna cum laude", "~4 km GAR grid", "No significant near-surface trends", "Tropospheric warming signal identified"],
+      metrics: [
+        "Magna cum laude",
+        "~4 km GAR grid",
+        "No significant near-surface trends",
+        "Tropospheric warming signal identified",
+      ],
       link: "https://depositonce.tu-berlin.de/items/0547b9c5-ea16-4003-af03-fa67e19018d6",
     },
     {
@@ -464,7 +475,12 @@ export const content: SiteContent = {
         "Long, consistent, high-resolution precipitation records are the backbone of urban water management and climate adaptation planning. Honest benchmarking shows both what improved and where limits remain.",
       takeaway:
         "Systematic physics-sensitivity experiments and 30-year validation against station observations, with transparent bias and error statistics.",
-      metrics: ["30 years of validation", "94% lower annual median bias vs ERA5", "55% lower annual RMSD vs CER v1", "44-year dataset span"],
+      metrics: [
+        "30 years of validation",
+        "94% lower annual median bias vs ERA5",
+        "55% lower annual RMSD vs CER v1",
+        "44-year dataset span",
+      ],
       link: "https://doi.org/10.1127/metz/2024/1233",
     },
     {
@@ -491,7 +507,11 @@ export const content: SiteContent = {
         "Cloud and fog water are a critical moisture source for the Galápagos highlands. Understanding where and when clouds form underpins both ecological research and the validation of regional climate models such as GAR.",
       takeaway:
         "Terrain-aware analysis of the full MODIS cloud mask archive, linking observed spatial patterns to physical climate drivers.",
-      metrics: ["MODIS cloud mask archive", "Distinct regimes above ~900 m", "El Niño 2015 vs La Niña 2007 contrasts"],
+      metrics: [
+        "MODIS cloud mask archive",
+        "Distinct regimes above ~900 m",
+        "El Niño 2015 vs La Niña 2007 contrasts",
+      ],
       link: "https://doi.org/10.3390/atmos14081225",
     },
     {
@@ -500,7 +520,8 @@ export const content: SiteContent = {
       outlet: "Journal of Geophysical Research: Atmospheres",
       published: "2021-08-27",
       kind: "Journal",
-      authors: "Wang, X., Schmidt, B., Otto, M., Ehlers, T. A., Mutz, S. G., Botsyun, S., Scherer, D.",
+      authors:
+        "Wang, X., Schmidt, B., Otto, M., Ehlers, T. A., Mutz, S. G., Botsyun, S., Scherer, D.",
       summary:
         "Regional climate-modelling study of how large-scale circulation and topography control basin-scale water balance under Mid-Pliocene warm-climate conditions.",
       tags: ["Water balance", "Paleoclimate", "Regional climate modelling"],
@@ -516,7 +537,11 @@ export const content: SiteContent = {
         "The Mid-Pliocene, with CO₂ concentrations near today's (~400 ppm), is a key analogue for future climate. Understanding its regional hydrology constrains how arid Central Asia may respond to sustained warming.",
       takeaway:
         "WRF downscaling of ECHAM5 Mid-Pliocene and pre-industrial simulations with explicit atmospheric moisture-budget analysis.",
-      metrics: ["Mid-Pliocene ~400 ppm CO₂ analogue", "WRF downscaling of ECHAM5", "Basin-scale moisture-budget closure"],
+      metrics: [
+        "Mid-Pliocene ~400 ppm CO₂ analogue",
+        "WRF downscaling of ECHAM5",
+        "Basin-scale moisture-budget closure",
+      ],
       link: "https://doi.org/10.1029/2020JD033965",
     },
   ],
@@ -671,6 +696,14 @@ export const content: SiteContent = {
       description: "Professional profile and appointments.",
       category: "Professional",
     },
+    {
+      label: "BTU Chair of Atmospheric Processes",
+      href: "https://www.b-tu.de/fg-meteorologie/",
+      icon: "mdi-web",
+      description:
+        "Institutional chair page at Brandenburg University of Technology Cottbus-Senftenberg.",
+      category: "Academic",
+    },
   ],
   services: [
     {
@@ -733,7 +766,7 @@ export const content: SiteContent = {
   contactLinks: [
     {
       label: "Email",
-      href: "mailto:b.schmidt@alganize.de",
+      href: "mailto:benjamin.schmidt@b-tu.de",
       icon: "mdi-email-outline",
       sublabel: "Direct contact for collaborations and inquiries",
     },
@@ -760,6 +793,12 @@ export const content: SiteContent = {
       href: "https://www.linkedin.com/in/dr-benjamin-schmidt/",
       icon: "mdi-linkedin",
       sublabel: "Professional profile",
+    },
+    {
+      label: "BTU Chair of Atmospheric Processes",
+      href: "https://www.b-tu.de/fg-meteorologie/",
+      icon: "mdi-web",
+      sublabel: "Brandenburg University of Technology Cottbus-Senftenberg",
     },
   ],
 };

@@ -121,7 +121,17 @@ const cvDownload = computed(() => {
                     <p class="appointment-period">{{ item.period }}</p>
                     <h4 class="appointment-role">{{ item.title }}</h4>
                     <p class="appointment-info">
-                      {{ item.institution }}<template v-if="item.location"> · {{ item.location }}</template>
+                      <a
+                        v-if="item.institutionUrl"
+                        :href="item.institutionUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="institution-link"
+                      >
+                        {{ item.institution }}
+                      </a>
+                      <template v-else>{{ item.institution }}</template
+                      ><template v-if="item.location"> · {{ item.location }}</template>
                     </p>
                   </div>
                 </div>
@@ -280,9 +290,14 @@ const cvDownload = computed(() => {
   color: var(--page-text-muted);
 }
 
-.contact-link {
+.contact-link,
+.institution-link {
   color: var(--primary);
   text-decoration: none;
+}
+
+.institution-link:hover {
+  text-decoration: underline;
 }
 
 .highlights-strip {

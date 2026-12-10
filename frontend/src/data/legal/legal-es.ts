@@ -41,7 +41,7 @@ export const legalDocuments: LegalDocumentsByPage = {
         heading: "Información conforme al § 5 DDG (Ley alemana de servicios digitales)",
         addressLines: formatOperatorAddressLines("es"),
         paragraphs: [
-          `Este sitio web (${legalOperator.websiteDomain}) es un portafolio académico y profesional personal y currículum vítae operado a título personal por ${legalOperator.name}. No es operado por Alganize GmbH.`,
+          `Este sitio web (${legalOperator.websiteDomain}) es un perfil académico y profesional personal y currículum vítae operado a título personal por ${legalOperator.name}. No es un sitio web oficial ni es operado por la Universidad Técnica de Brandeburgo Cottbus-Senftenberg (BTU Cottbus-Senftenberg) ni por Alganize GmbH.`,
         ],
       },
       {
@@ -217,7 +217,7 @@ export const legalDocuments: LegalDocumentsByPage = {
         id: "external-links",
         heading: "6. Enlaces externos",
         paragraphs: [
-          "Este sitio web contiene hipervínculos sencillos hacia sitios web y plataformas externas (entre otros, ORCID, Google Scholar, GitHub, LinkedIn, páginas DOI y editoriales académicas, sitios de proyectos de investigación y garden.benrlschmidt.de). No se integran complementos, iframes ni scripts de seguimiento de terceros.",
+          "Este sitio web contiene hipervínculos sencillos hacia sitios web y plataformas externas (entre otros, ORCID, Google Scholar, GitHub, LinkedIn, b-tu.de, páginas DOI y editoriales académicas, sitios de proyectos de investigación y garden.benrlschmidt.de). No se integran complementos, iframes ni scripts de seguimiento de terceros.",
           "La mera visita a este sitio web no transmite datos a dichos terceros. Solo al hacer clic activamente en un enlace externo abandonará este sitio web y pasará a aplicarse la política de privacidad del proveedor correspondiente.",
         ],
       },

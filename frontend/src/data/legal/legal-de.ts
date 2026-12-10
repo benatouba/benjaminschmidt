@@ -35,7 +35,7 @@ export const legalDocuments: LegalDocumentsByPage = {
         heading: "Angaben gemäß § 5 DDG",
         addressLines: formatOperatorAddressLines("de"),
         paragraphs: [
-          `Diese Website (${legalOperator.websiteDomain}) ist ein persönliches, wissenschaftliches und berufliches Portfolio- und Lebenslaufangebot von ${legalOperator.name} als Privatperson und wird nicht von der Alganize GmbH betrieben.`,
+          `Diese Website (${legalOperator.websiteDomain}) ist ein persönliches, wissenschaftliches und berufliches Profil- und Lebenslaufangebot, das privat von ${legalOperator.name} betrieben wird. Sie ist weder eine offizielle Website der Brandenburgischen Technischen Universität Cottbus-Senftenberg (BTU Cottbus-Senftenberg) noch der Alganize GmbH und wird von keiner dieser Einrichtungen betrieben.`,
         ],
       },
       {
@@ -210,7 +210,7 @@ export const legalDocuments: LegalDocumentsByPage = {
         id: "external-links",
         heading: "6. Externe Links",
         paragraphs: [
-          "Diese Website enthält einfache Hyperlinks zu externen Angeboten (u. a. ORCID, Google Scholar, GitHub, LinkedIn, DOI-/Verlagsseiten wissenschaftlicher Publikationen, Projektwebsites sowie garden.benrlschmidt.de). Es sind keine externen Plugins, Iframes oder Tracking-Skripte eingebettet.",
+          "Diese Website enthält einfache Hyperlinks zu externen Angeboten (u. a. ORCID, Google Scholar, GitHub, LinkedIn, b-tu.de, DOI-/Verlagsseiten wissenschaftlicher Publikationen, Projektwebsites sowie garden.benrlschmidt.de). Es sind keine externen Plugins, Iframes oder Tracking-Skripte eingebettet.",
           "Durch den bloßen Besuch dieser Website werden keine Daten an diese Drittanbieter übertragen. Erst wenn Sie einen externen Link aktiv anklicken, verlassen Sie diese Website; ab diesem Zeitpunkt gilt die Datenschutzerklärung des jeweiligen Betreibers.",
         ],
       },

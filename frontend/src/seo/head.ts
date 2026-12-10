@@ -5,6 +5,7 @@ import {
   buildAlternateLinks,
   buildCanonicalUrl,
 } from "@/router/localize";
+import { buildProfilePageJsonLd, serializeJsonLd } from "@/seo/profileSchema";
 
 import type { AppLocale, AppMessages } from "@/i18n";
 import type { AlternateLink } from "@/router/localize";
@@ -44,6 +45,7 @@ export interface ResolvedHead {
   ogAlternateLocales: string[];
   siteName: string;
   ogImage: string;
+  profileJsonLd: string;
 }
 
 const escapeHtml = (value: string): string => {
@@ -98,6 +100,13 @@ export const resolveRouteHead = (input: ResolveRouteHeadInput): ResolvedHead => 
     ogAlternateLocales,
     siteName: SITE_NAME,
     ogImage: OG_IMAGE_URL,
+    profileJsonLd: serializeJsonLd(
+      buildProfilePageJsonLd({
+        locale,
+        canonicalUrl: canonical,
+        content,
+      }),
+    ),
   };
 };
 
@@ -126,6 +135,7 @@ export const renderHeadTags = (head: ResolvedHead): string => {
     `<meta name="twitter:title" content="${escapeHtml(head.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(head.description)}" />`,
     `<meta name="twitter:image" content="${escapeHtml(head.ogImage)}" />`,
+    `<script type="application/ld+json" data-schema="profile">${head.profileJsonLd}</script>`,
   ];
 
   return tags.join("\n    ");
@@ -198,4 +208,15 @@ export const applyHeadToDocument = (head: ResolvedHead): void => {
   upsertMetaTag("name", "twitter:title", head.title);
   upsertMetaTag("name", "twitter:description", head.description);
   upsertMetaTag("name", "twitter:image", head.ogImage);
+
+  let profileScript = document.head.querySelector<HTMLScriptElement>(
+    'script[type="application/ld+json"][data-schema="profile"]',
+  );
+  if (!profileScript) {
+    profileScript = document.createElement("script");
+    profileScript.setAttribute("type", "application/ld+json");
+    profileScript.setAttribute("data-schema", "profile");
+    document.head.appendChild(profileScript);
+  }
+  profileScript.textContent = head.profileJsonLd;
 };
