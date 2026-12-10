@@ -6,9 +6,17 @@ import AppIcon from "@/components/ui/AppIcon.vue";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
 import type { PublicationInsight, PublicationKind } from "@/types/site";
 
-const props = defineProps<{
-  insights: PublicationInsight[];
-}>();
+const props = withDefaults(
+  defineProps<{
+    insights: PublicationInsight[];
+    showHeading?: boolean;
+  }>(),
+  {
+    showHeading: false,
+  },
+);
+
+const cardHeadingTag = computed(() => (props.showHeading ? "h3" : "h2"));
 
 const { t } = useI18n({ useScope: "global" });
 const { localizedPath } = useLocalizedPath();
@@ -30,22 +38,15 @@ const preferredKinds: PublicationKind[] = [
 
 const writingKinds = computed<Array<"All" | PublicationKind>>(() => [
   "All",
-  ...preferredKinds.filter((kind) =>
-    props.insights.some((entry) => entry.kind === kind),
-  ),
+  ...preferredKinds.filter((kind) => props.insights.some((entry) => entry.kind === kind)),
 ]);
 
 const filteredEntries = computed(() =>
-  props.insights.filter(
-    (entry) => kindFilter.value === "All" || entry.kind === kindFilter.value,
-  ),
+  props.insights.filter((entry) => kindFilter.value === "All" || entry.kind === kindFilter.value),
 );
 
 watchEffect(() => {
-  if (
-    kindFilter.value !== "All" &&
-    !writingKinds.value.includes(kindFilter.value)
-  ) {
+  if (kindFilter.value !== "All" && !writingKinds.value.includes(kindFilter.value)) {
     kindFilter.value = "All";
   }
 });
@@ -73,20 +74,18 @@ const kindLabel = (kind: "All" | PublicationKind) => {
 <template>
   <section id="publications" class="section-block section-anchor">
     <div class="app-container">
-      <div class="section-heading reveal-up" style="--delay: 40ms">
+      <div v-if="props.showHeading" class="section-heading reveal-up" style="--delay: 40ms">
         <p class="kicker">{{ t("publications.kicker") }}</p>
         <h2>{{ t("publications.heading") }}</h2>
         <p class="section-copy">{{ t("publications.copy") }}</p>
       </div>
 
-      <div
-        v-if="insights.length"
-        class="filter-bar reveal-up"
-        style="--delay: 100ms"
-      >
+      <div v-if="insights.length" class="filter-bar reveal-up" style="--delay: 100ms">
         <button
           v-for="kind in writingKinds"
           :key="kind"
+          type="button"
+          :aria-pressed="kindFilter === kind"
           :class="['filter-btn', { active: kindFilter === kind }]"
           @click="kindFilter = kind"
         >
@@ -109,7 +108,9 @@ const kindLabel = (kind: "All" | PublicationKind) => {
               <p class="publication-venue">
                 {{ entry.outlet }} · {{ entry.published.slice(0, 4) }}
               </p>
-              <h3 class="publication-title">{{ entry.title }}</h3>
+              <component :is="cardHeadingTag" class="publication-title">
+                {{ entry.title }}
+              </component>
               <p v-if="entry.authors" class="publication-authors">
                 {{ entry.authors }}
               </p>
@@ -132,18 +133,12 @@ const kindLabel = (kind: "All" | PublicationKind) => {
           </ul>
 
           <div class="metrics-wrap">
-            <span
-              v-for="metric in entry.metrics.slice(0, 3)"
-              :key="metric"
-              class="metric-chip"
-              >{{ metric }}</span
-            >
+            <span v-for="metric in entry.metrics.slice(0, 3)" :key="metric" class="metric-chip">{{
+              metric
+            }}</span>
           </div>
 
-          <RouterLink
-            :to="localizedPath(`/publications/${entry.slug}`)"
-            class="publication-link"
-          >
+          <RouterLink :to="localizedPath(`/publications/${entry.slug}`)" class="publication-link">
             {{ t("publications.read") }}
             <AppIcon icon="mdi-arrow-right" size="16" />
           </RouterLink>
@@ -185,7 +180,7 @@ const kindLabel = (kind: "All" | PublicationKind) => {
 .filter-btn {
   padding: 0.4rem 0.875rem;
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--page-text-muted);
   background: transparent;
   border: 1px solid var(--border-color);
@@ -248,7 +243,7 @@ const kindLabel = (kind: "All" | PublicationKind) => {
 .publication-title {
   margin: 0.35rem 0 0;
   font-size: 1rem;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.45;
   color: var(--page-text);
 }
