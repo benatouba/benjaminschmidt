@@ -57,7 +57,7 @@ onUnmounted(() => window.removeEventListener("scroll", onScroll));
   width: 44px;
   height: 44px;
   color: var(--page-text);
-  background: rgba(49, 50, 68, 0.86);
+  background: var(--surface);
   border: 1px solid var(--border-color);
   border-radius: 12px;
   backdrop-filter: blur(8px);
@@ -68,8 +68,8 @@ onUnmounted(() => window.removeEventListener("scroll", onScroll));
 }
 
 .scroll-top-btn:hover {
-  background: rgba(69, 71, 90, 0.95);
-  border-color: rgba(250, 179, 135, 0.52);
+  background: var(--surface-elevated);
+  border-color: var(--primary-border);
 }
 
 .fade-up-enter-active,

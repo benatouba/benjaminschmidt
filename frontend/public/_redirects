@@ -9,11 +9,14 @@
 /career/  /career  301
 /publications/  /publications  301
 /publications/:slug/  /publications/:slug  301
-/spotlights/  /spotlights  301
 /projects/  /projects  301
 /profiles/  /profiles  301
 /contact/  /contact  301
 /services/  /services  301
+
+# Removed pages
+/spotlights  /  301
+/spotlights/  /  301
 
 # SPA fallback - serve index.html for all client-side routes
 /*  /index.html  200

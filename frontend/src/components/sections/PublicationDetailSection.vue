@@ -25,7 +25,7 @@ const showDoiLink = computed(() =>
 
 <template>
   <section id="publication-detail" class="section-block section-anchor">
-    <v-container fluid>
+    <div class="app-container">
       <div class="detail-hero reveal-up" style="--delay: 40ms">
         <RouterLink to="/publications" class="back-link">
           <AppIcon icon="mdi-arrow-left" size="16" />
@@ -78,9 +78,9 @@ const showDoiLink = computed(() =>
 
         <article class="detail-card reveal-up" style="--delay: 180ms">
           <p class="card-kicker">
-            {{ t("publicationDetail.recruiterTakeaway") }}
+            {{ t("publicationDetail.takeaway") }}
           </p>
-          <p class="detail-copy">{{ insight.recruiterTakeaway }}</p>
+          <p class="detail-copy">{{ insight.takeaway }}</p>
         </article>
       </div>
 
@@ -99,7 +99,7 @@ const showDoiLink = computed(() =>
           >
         </div>
       </div>
-    </v-container>
+    </div>
   </section>
 </template>
 
@@ -110,7 +110,7 @@ const showDoiLink = computed(() =>
   padding: 1.2rem;
   border: 1px solid var(--border-color);
   border-radius: 14px;
-  background: rgba(49, 50, 68, 0.56);
+  background: var(--surface);
 }
 
 .detail-meta,
@@ -136,9 +136,10 @@ const showDoiLink = computed(() =>
 
 .detail-title {
   margin: 0.6rem 0 0;
-  font-size: clamp(1.7rem, 3vw, 2.35rem);
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
   color: var(--page-text);
 }
 
@@ -183,13 +184,13 @@ const showDoiLink = computed(() =>
 }
 
 .primary-link {
-  color: #1e1e2e;
+  color: #ffffff;
   background: var(--primary);
 }
 
 .secondary-link {
   color: var(--page-text);
-  background: rgba(166, 173, 200, 0.12);
+  background: var(--chip-bg);
   border: 1px solid var(--border-color);
 }
 
@@ -225,7 +226,7 @@ const showDoiLink = computed(() =>
   padding: 0.45rem 0.75rem;
   border-radius: 999px;
   border: 1px solid var(--border-color);
-  background: rgba(166, 173, 200, 0.12);
+  background: var(--chip-bg);
   color: var(--page-text);
   font-size: 0.82rem;
   font-weight: 500;

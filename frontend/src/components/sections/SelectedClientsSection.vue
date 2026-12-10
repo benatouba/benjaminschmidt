@@ -12,7 +12,7 @@ const { t } = useI18n({ useScope: "global" });
 
 <template>
   <section id="clients" class="section-block section-anchor">
-    <v-container fluid>
+    <div class="app-container">
       <div class="section-heading reveal-up" style="--delay: 40ms">
         <p class="kicker">{{ t("clients.kicker") }}</p>
         <h2>{{ t("clients.heading") }}</h2>
@@ -29,7 +29,7 @@ const { t } = useI18n({ useScope: "global" });
           <p class="client-note">{{ client.note }}</p>
         </article>
       </div>
-    </v-container>
+    </div>
   </section>
 </template>
 
@@ -61,7 +61,7 @@ const { t } = useI18n({ useScope: "global" });
   padding: 1rem;
   border: 1px solid var(--border-color);
   border-radius: 14px;
-  background: rgba(49, 50, 68, 0.56);
+  background: var(--surface);
 }
 
 .client-name {

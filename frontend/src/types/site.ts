@@ -28,6 +28,7 @@ export interface CareerStage {
   period: string;
   title: string;
   institution: string;
+  location?: string;
   description: string;
   focusAreas: string[];
 }
@@ -44,18 +45,6 @@ export type PublicationKind =
   | "Editorial"
   | "Review";
 
-export interface PublicationItem {
-  title: string;
-  venue: string;
-  year: number;
-  kind: "Journal" | "Conference" | "Preprint" | "Book Chapter" | "Thesis" | "Technical Report";
-  authors?: string;
-  summary: string;
-  tags: string[];
-  link?: string;
-  doi?: string;
-}
-
 export interface PublicationInsight {
   slug: string;
   title: string;
@@ -70,7 +59,7 @@ export interface PublicationInsight {
   oneLiner: string;
   findings: string[];
   whyItMatters: string;
-  recruiterTakeaway: string;
+  takeaway: string;
   metrics: string[];
 }
 
@@ -92,31 +81,6 @@ export interface ContactLink {
   sublabel: string;
 }
 
-export interface SkillBadge {
-  label: string;
-  image: string;
-  href?: string;
-  width?: number;
-  height?: number;
-}
-
-export interface GitHubStatCard {
-  title: string;
-  image: string;
-  href?: string;
-  width?: number;
-  height?: number;
-}
-
-export interface CvAppointment {
-  period: string;
-  role: string;
-  institution: string;
-  location: string;
-  summary: string;
-  highlights: string[];
-}
-
 export interface EducationEntry {
   period: string;
   degree: string;
@@ -136,32 +100,6 @@ export interface CertificationEntry {
   title: string;
   issuer: string;
   description: string;
-}
-
-export interface ArticleHistoryItem {
-  title: string;
-  outlet: string;
-  published: string;
-  kind: "Article" | "Interview" | "Editorial" | "Review" | "Thesis" | "Technical Report";
-  authors?: string;
-  summary: string;
-  tags: string[];
-  link?: string;
-  doi?: string;
-}
-
-export interface BlogPost {
-  slug: string;
-  title: string;
-  date: string;
-  readMinutes: number;
-  summary: string;
-  tags: string[];
-  href?: string;
-  relatedArticles?: {
-    title: string;
-    href?: string;
-  }[];
 }
 
 export interface ExternalProfileLink {
@@ -191,17 +129,11 @@ export interface SiteContent {
   profile: ProfileInfo;
   impactHighlights: ImpactHighlight[];
   careerStages: CareerStage[];
-  publications: PublicationItem[];
   publicationInsights: PublicationInsight[];
   projects: ResearchProject[];
-  skillBadges?: SkillBadge[];
-  githubStats?: GitHubStatCard[];
-  cvAppointments: CvAppointment[];
   education: EducationEntry[];
   honors: HonorEntry[];
   certifications: CertificationEntry[];
-  articleHistory: ArticleHistoryItem[];
-  blogPosts: BlogPost[];
   externalProfiles: ExternalProfileLink[];
   services: ResearchService[];
   infrastructure: ResearchService[];

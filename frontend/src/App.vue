@@ -9,7 +9,7 @@ const content = useSiteContent();
 </script>
 
 <template>
-  <v-app>
+  <div class="app-shell">
     <PageBackground />
 
     <SiteHeader
@@ -18,7 +18,7 @@ const content = useSiteContent();
       :nav-items="content.navItems"
     />
 
-    <v-main id="main-content">
+    <main id="main-content" class="app-main">
       <RouterView v-slot="{ Component, route }">
         <Transition name="page-fade" mode="out-in">
           <div :key="route.fullPath">
@@ -26,9 +26,22 @@ const content = useSiteContent();
           </div>
         </Transition>
       </RouterView>
-    </v-main>
+    </main>
 
     <SiteFooter />
     <ScrollToTop />
-  </v-app>
+  </div>
 </template>
+
+<style scoped>
+.app-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.app-main {
+  flex: 1 0 auto;
+}
+</style>

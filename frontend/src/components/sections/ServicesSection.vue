@@ -19,7 +19,7 @@ const { t } = useI18n({ useScope: "global" });
 
 <template>
   <section id="services" class="section-block section-anchor">
-    <v-container fluid>
+    <div class="app-container">
       <div
         v-if="props.showHeading"
         class="section-heading reveal-up"
@@ -44,7 +44,7 @@ const { t } = useI18n({ useScope: "global" });
           <p class="service-description">{{ service.description }}</p>
         </article>
       </div>
-    </v-container>
+    </div>
   </section>
 </template>
 
@@ -76,7 +76,7 @@ const { t } = useI18n({ useScope: "global" });
   padding: 1.25rem;
   border: 1px solid var(--border-color);
   border-radius: 14px;
-  background: rgba(49, 50, 68, 0.56);
+  background: var(--surface);
 }
 
 .card-icon {

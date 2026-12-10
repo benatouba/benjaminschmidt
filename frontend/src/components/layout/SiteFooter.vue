@@ -42,7 +42,7 @@ const onFooterNavClick = (event: MouseEvent, item: NavigationItem) => {
 
 <template>
   <footer class="footer">
-    <v-container fluid>
+    <div class="app-container">
       <div class="footer-grid">
         <div class="footer-brand">
           <p class="footer-name">{{ t("footer.copyright", { year }) }}</p>
@@ -83,7 +83,7 @@ const onFooterNavClick = (event: MouseEvent, item: NavigationItem) => {
 
         <p class="footer-built">{{ t("footer.builtWith") }}</p>
       </div>
-    </v-container>
+    </div>
   </footer>
 </template>
 
@@ -91,7 +91,7 @@ const onFooterNavClick = (event: MouseEvent, item: NavigationItem) => {
 .footer {
   border-top: 1px solid var(--border-color);
   padding-block: 2rem 2.5rem;
-  background: rgba(30, 30, 46, 0.56);
+  background: var(--surface-muted);
 }
 
 .footer-grid {
@@ -166,7 +166,7 @@ const onFooterNavClick = (event: MouseEvent, item: NavigationItem) => {
   height: 36px;
   border-radius: 8px;
   color: var(--page-text-muted);
-  background: rgba(166, 173, 200, 0.12);
+  background: var(--chip-bg);
   border: 1px solid var(--border-color);
   text-decoration: none;
   transition:
@@ -177,8 +177,8 @@ const onFooterNavClick = (event: MouseEvent, item: NavigationItem) => {
 
 .footer-link:hover {
   color: var(--primary);
-  border-color: rgba(250, 179, 135, 0.52);
-  background: rgba(250, 179, 135, 0.12);
+  border-color: var(--primary-border);
+  background: var(--primary-muted);
 }
 
 .footer-built {
@@ -186,7 +186,7 @@ const onFooterNavClick = (event: MouseEvent, item: NavigationItem) => {
   width: 100%;
   text-align: center;
   font-size: 0.7rem;
-  color: rgba(166, 173, 200, 0.55);
+  color: var(--page-text-muted);
 }
 
 @media (width <= 600px) {

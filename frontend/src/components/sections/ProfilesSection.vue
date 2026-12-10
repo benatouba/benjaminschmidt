@@ -13,7 +13,7 @@ const { t } = useI18n({ useScope: "global" });
 
 <template>
   <section id="profiles" class="section-block section-anchor">
-    <v-container fluid>
+    <div class="app-container">
       <div class="profiles-grid">
         <article
           v-for="(profile, index) in props.profiles"
@@ -50,7 +50,7 @@ const { t } = useI18n({ useScope: "global" });
           </span>
         </article>
       </div>
-    </v-container>
+    </div>
   </section>
 </template>
 
@@ -67,7 +67,7 @@ const { t } = useI18n({ useScope: "global" });
   flex-direction: column;
   padding: 1.2rem;
   height: 100%;
-  background: rgba(49, 50, 68, 0.56);
+  background: var(--surface);
   border: 1px solid var(--border-color);
   border-radius: 12px;
   transition:
@@ -76,7 +76,7 @@ const { t } = useI18n({ useScope: "global" });
 }
 
 .profile-card:hover {
-  border-color: rgba(250, 179, 135, 0.52);
+  border-color: var(--primary-border);
   transform: translateY(-2px);
 }
 

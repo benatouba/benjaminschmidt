@@ -8,7 +8,7 @@ defineProps<{
 
 <template>
   <section id="page-section-header" class="section-block section-anchor">
-    <v-container class="section-shell" fluid>
+    <div class="app-container section-shell">
       <div class="section-heading reveal-up" style="--delay: 40ms">
         <p v-if="kicker" class="kicker">{{ kicker }}</p>
         <h1 class="page-title">{{ title }}</h1>
@@ -18,7 +18,7 @@ defineProps<{
       <div class="content-slot reveal-up" style="--delay: 120ms">
         <slot></slot>
       </div>
-    </v-container>
+    </div>
   </section>
 </template>
 
@@ -43,9 +43,11 @@ defineProps<{
 
 .page-title {
   margin: 0.3rem 0 0;
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.45rem);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
   color: var(--page-text);
 }
 

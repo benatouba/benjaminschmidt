@@ -14,13 +14,13 @@ const content = useSiteContent();
 </script>
 
 <template>
-  <HeroSection :profile="content.profile" :highlights="content.impactHighlights" />
+  <HeroSection :profile="content.profile" />
   <div class="section-block--alt">
     <ImpactHighlightsSection :highlights="content.impactHighlights" />
   </div>
-  <ProjectsSection :projects="content.projects" />
+  <ProjectsSection :projects="content.projects.slice(0, 3)" show-view-all />
   <div class="section-block--alt">
-    <CareerSection :stages="content.careerStages" />
+    <CareerSection :stages="content.careerStages.slice(0, 3)" show-view-all />
   </div>
   <InfrastructureSection :items="content.infrastructure" />
   <div class="section-block--alt">

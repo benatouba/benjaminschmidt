@@ -9,7 +9,7 @@ const content = useSiteContent();
   <CvSection
     :profile="content.profile"
     :highlights="content.impactHighlights"
-    :appointments="content.cvAppointments"
+    :appointments="content.careerStages"
     :education="content.education"
     :honors="content.honors"
     :certifications="content.certifications"

@@ -70,7 +70,7 @@ const kindLabel = (kind: "All" | PublicationKind) => {
 
 <template>
   <section id="publications" class="section-block section-anchor">
-    <v-container fluid>
+    <div class="app-container">
       <div class="section-heading reveal-up" style="--delay: 40ms">
         <p class="kicker">{{ t("publications.kicker") }}</p>
         <h2>{{ t("publications.heading") }}</h2>
@@ -151,7 +151,7 @@ const kindLabel = (kind: "All" | PublicationKind) => {
       <div v-else class="empty-state reveal-up" style="--delay: 160ms">
         <p>{{ t("publications.empty") }}</p>
       </div>
-    </v-container>
+    </div>
   </section>
 </template>
 
@@ -194,7 +194,7 @@ const kindLabel = (kind: "All" | PublicationKind) => {
 .filter-btn.active {
   color: var(--primary);
   background: var(--primary-muted);
-  border-color: rgba(250, 179, 135, 0.52);
+  border-color: var(--primary-border);
 }
 
 .publications-grid {
@@ -209,7 +209,7 @@ const kindLabel = (kind: "All" | PublicationKind) => {
   padding: 1.2rem;
   border: 1px solid var(--border-color);
   border-radius: 12px;
-  background: rgba(49, 50, 68, 0.56);
+  background: var(--surface);
 }
 
 .card-header {
@@ -281,7 +281,7 @@ const kindLabel = (kind: "All" | PublicationKind) => {
 .doi-badge,
 .metric-chip {
   color: var(--page-text-muted);
-  background: rgba(166, 173, 200, 0.12);
+  background: var(--chip-bg);
   border: 1px solid var(--border-color);
 }
 
@@ -323,7 +323,7 @@ const kindLabel = (kind: "All" | PublicationKind) => {
   padding: 1.1rem 1.15rem;
   border: 1px solid var(--border-color);
   border-radius: 12px;
-  background: rgba(49, 50, 68, 0.56);
+  background: var(--surface);
 }
 
 .empty-state p {

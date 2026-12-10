@@ -8,9 +8,11 @@ const props = withDefaults(
   defineProps<{
     stages: CareerStage[];
     showHeading?: boolean;
+    showViewAll?: boolean;
   }>(),
   {
     showHeading: true,
+    showViewAll: false,
   },
 );
 
@@ -19,7 +21,7 @@ const { t } = useI18n({ useScope: "global" });
 
 <template>
   <section id="career" class="section-block section-anchor">
-    <v-container fluid>
+    <div class="app-container">
       <div
         v-if="props.showHeading"
         class="section-heading reveal-up"
@@ -59,7 +61,14 @@ const { t } = useI18n({ useScope: "global" });
           </ul>
         </article>
       </div>
-    </v-container>
+
+      <div v-if="props.showViewAll" class="section-footer reveal-up" style="--delay: 260ms">
+        <RouterLink to="/career" class="section-link">
+          {{ t("career.viewAll") }}
+          <AppIcon icon="mdi-arrow-right" size="16" />
+        </RouterLink>
+      </div>
+    </div>
   </section>
 </template>
 
@@ -90,7 +99,7 @@ const { t } = useI18n({ useScope: "global" });
   padding: 1.15rem 1.2rem;
   border: 1px solid var(--border-color);
   border-radius: 14px;
-  background: rgba(49, 50, 68, 0.56);
+  background: var(--surface);
 }
 
 .timeline-top {
@@ -146,5 +155,21 @@ const { t } = useI18n({ useScope: "global" });
   font-size: 0.84rem;
   line-height: 1.7;
   color: var(--page-text-muted);
+}
+
+.section-footer {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 1rem;
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
 }
 </style>

@@ -11,7 +11,7 @@
   pointer-events: none;
   z-index: -1;
   overflow: hidden;
-  background: #1e1e2e;
+  background: var(--page-background);
 }
 
 .noise {

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { resolveKnownTechBadge } from "@/data/techBadges";
 import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
@@ -9,9 +8,11 @@ const props = withDefaults(
   defineProps<{
     projects: ResearchProject[];
     showHeading?: boolean;
+    showViewAll?: boolean;
   }>(),
   {
     showHeading: true,
+    showViewAll: false,
   },
 );
 
@@ -19,27 +20,14 @@ const { t } = useI18n({ useScope: "global" });
 
 const projectStatusColor = (status: ResearchProject["status"]) => {
   if (status === "Active") return "var(--primary)";
-  if (status === "Planning") return "#f9e2af";
+  if (status === "Planning") return "var(--accent)";
   return "var(--page-text-muted)";
 };
-
-const projectTechBadges = (project: ResearchProject) =>
-  project.stack
-    .map((item) => {
-      const badge = resolveKnownTechBadge(item);
-      if (!badge) return null;
-
-      return {
-        key: `${project.name}-${item}`,
-        ...badge,
-      };
-    })
-    .filter((badge): badge is NonNullable<typeof badge> => badge !== null);
 </script>
 
 <template>
   <section id="projects" class="section-block section-anchor">
-    <v-container fluid>
+    <div class="app-container">
       <div
         v-if="props.showHeading"
         class="section-heading reveal-up"
@@ -73,28 +61,14 @@ const projectTechBadges = (project: ResearchProject) =>
 
           <p class="project-summary">{{ project.summary }}</p>
 
-          <div
-            v-if="projectTechBadges(project).length"
-            class="stack-badges-wrap"
-          >
-            <a
-              v-for="badge in projectTechBadges(project)"
-              :key="badge.key"
-              :href="badge.href"
-              :target="badge.href ? '_blank' : undefined"
-              :rel="badge.href ? 'noreferrer' : undefined"
-              class="stack-badge-link"
+          <div v-if="project.stack.length" class="stack-badges-wrap">
+            <span
+              v-for="item in project.stack"
+              :key="`${project.name}-${item}`"
+              class="stack-chip"
             >
-              <img
-                :src="badge.image"
-                :alt="badge.label"
-                :width="badge.width ?? 80"
-                :height="badge.height ?? 20"
-                loading="lazy"
-                decoding="async"
-                class="stack-badge"
-              />
-            </a>
+              {{ item }}
+            </span>
           </div>
 
           <div class="outcomes-panel">
@@ -118,7 +92,14 @@ const projectTechBadges = (project: ResearchProject) =>
           </a>
         </article>
       </div>
-    </v-container>
+
+      <div v-if="props.showViewAll" class="section-footer reveal-up" style="--delay: 380ms">
+        <RouterLink to="/projects" class="section-link">
+          {{ t("projects.viewAll") }}
+          <AppIcon icon="mdi-arrow-right" size="16" />
+        </RouterLink>
+      </div>
+    </div>
   </section>
 </template>
 
@@ -151,7 +132,7 @@ const projectTechBadges = (project: ResearchProject) =>
   display: flex;
   flex-direction: column;
   padding: 1.25rem;
-  background: rgba(49, 50, 68, 0.56);
+  background: var(--surface);
   border: 1px solid var(--border-color);
   border-radius: 14px;
 }
@@ -212,22 +193,23 @@ const projectTechBadges = (project: ResearchProject) =>
   margin-top: 0.9rem;
 }
 
-.stack-badge-link {
+.stack-chip {
   display: inline-flex;
   align-items: center;
-}
-
-.stack-badge {
-  display: block;
-  width: auto;
-  height: 20px;
+  padding: 0.24rem 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--page-text-muted);
+  background: var(--chip-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
 }
 
 .outcomes-panel {
   margin-top: 1rem;
   padding: 0.95rem 1rem;
   border-radius: 12px;
-  background: rgba(30, 30, 46, 0.45);
+  background: var(--surface-muted);
   border: 1px solid var(--border-color);
 }
 
@@ -255,6 +237,22 @@ const projectTechBadges = (project: ResearchProject) =>
   margin-top: auto;
   padding-top: 1rem;
   font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.section-footer {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 1rem;
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--primary);
   text-decoration: none;

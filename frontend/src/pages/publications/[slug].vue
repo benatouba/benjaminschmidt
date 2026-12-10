@@ -39,7 +39,7 @@ const pageTitle = computed(() => {
 
 const pageCopy = computed(() => {
   if (insight.value) {
-    return insight.value.recruiterTakeaway;
+    return insight.value.takeaway;
   }
 
   if (hasRequestedSlug.value) {
@@ -82,7 +82,7 @@ watchEffect(() => {
   padding: 1.2rem;
   border: 1px solid var(--border-color);
   border-radius: 14px;
-  background: rgba(49, 50, 68, 0.56);
+  background: var(--surface);
 }
 
 .missing-copy {

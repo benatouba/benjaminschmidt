@@ -20,7 +20,7 @@ const { t } = useI18n({ useScope: "global" });
 
 <template>
   <section id="contact" class="section-block section-anchor">
-    <v-container fluid>
+    <div class="app-container">
       <div class="contact-shell reveal-up" style="--delay: 80ms">
         <div class="contact-main">
           <template v-if="props.showHeading">
@@ -70,7 +70,7 @@ const { t } = useI18n({ useScope: "global" });
           </a>
         </div>
       </div>
-    </v-container>
+    </div>
   </section>
 </template>
 
@@ -80,7 +80,7 @@ const { t } = useI18n({ useScope: "global" });
   grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
   gap: 1rem;
   padding: clamp(1.2rem, 2.5vw, 1.8rem);
-  background: rgba(49, 50, 68, 0.62);
+  background: var(--surface);
   border: 1px solid var(--border-color);
   border-radius: 18px;
 }
@@ -134,14 +134,14 @@ const { t } = useI18n({ useScope: "global" });
 }
 
 .primary-cta {
-  color: #1e1e2e;
+  color: #ffffff;
   background: var(--primary);
 }
 
 .secondary-cta {
   color: var(--page-text);
   border: 1px solid var(--border-color);
-  background: rgba(166, 173, 200, 0.12);
+  background: var(--chip-bg);
 }
 
 .links-panel {
@@ -151,7 +151,7 @@ const { t } = useI18n({ useScope: "global" });
   padding: 0.85rem;
   border: 1px solid var(--border-color);
   border-radius: 14px;
-  background: rgba(30, 30, 46, 0.45);
+  background: var(--surface-muted);
 }
 
 .link-item {
@@ -164,7 +164,7 @@ const { t } = useI18n({ useScope: "global" });
 }
 
 .link-item:hover {
-  background: rgba(166, 173, 200, 0.12);
+  background: var(--chip-bg);
 }
 
 .link-icon {
@@ -174,7 +174,7 @@ const { t } = useI18n({ useScope: "global" });
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: rgba(166, 173, 200, 0.14);
+  background: var(--chip-bg);
   color: var(--page-text-muted);
 }
 

@@ -6,8 +6,8 @@ import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
 import type {
+  CareerStage,
   CertificationEntry,
-  CvAppointment,
   EducationEntry,
   HonorEntry,
   ImpactHighlight,
@@ -19,7 +19,7 @@ const props = withDefaults(
   defineProps<{
     profile: ProfileInfo;
     highlights: ImpactHighlight[];
-    appointments: CvAppointment[];
+    appointments: CareerStage[];
     education: EducationEntry[];
     honors: HonorEntry[];
     certifications: CertificationEntry[];
@@ -45,30 +45,23 @@ const cvDownload = computed(() => {
 
 <template>
   <section id="cv" class="section-block section-anchor">
-    <v-container fluid>
+    <div class="app-container">
       <div v-if="props.showHeading" class="section-heading reveal-up" style="--delay: 40ms">
-        <v-row
-          ><v-col cols="10" md="9" lg="8">
+        <div class="cv-heading-row">
+          <div class="cv-heading-copy">
             <p class="kicker">{{ t("cv.kicker") }}</p>
             <h2>{{ t("cv.heading") }}</h2>
             <p class="section-copy">{{ t("cv.copy") }}</p>
-          </v-col>
-          <v-spacer />
-          <v-col>
-            <v-btn
-              :href="cvDownload.href"
-              :download="cvDownload.filename"
-              color="primary"
-              size="large"
-              class="cv-download-btn"
-            >
-              <template #prepend>
-                <AppIcon icon="mdi-download" size="18" />
-              </template>
-              {{ t("cv.download") }}
-            </v-btn>
-          </v-col>
-        </v-row>
+          </div>
+          <a
+            :href="cvDownload.href"
+            :download="cvDownload.filename"
+            class="btn btn--primary cv-download-btn"
+          >
+            <AppIcon icon="mdi-download" size="18" />
+            {{ t("cv.download") }}
+          </a>
+        </div>
       </div>
 
       <div class="cv-summary-card reveal-up" style="--delay: 100ms">
@@ -120,19 +113,21 @@ const cvDownload = computed(() => {
             <div class="appointments-stack">
               <article
                 v-for="item in props.appointments"
-                :key="`${item.period}-${item.role}`"
+                :key="`${item.period}-${item.title}`"
                 class="appointment-item"
               >
                 <div class="appointment-top">
                   <div>
                     <p class="appointment-period">{{ item.period }}</p>
-                    <h4 class="appointment-role">{{ item.role }}</h4>
-                    <p class="appointment-info">{{ item.institution }} · {{ item.location }}</p>
+                    <h4 class="appointment-role">{{ item.title }}</h4>
+                    <p class="appointment-info">
+                      {{ item.institution }}<template v-if="item.location"> · {{ item.location }}</template>
+                    </p>
                   </div>
                 </div>
-                <p class="appointment-summary">{{ item.summary }}</p>
+                <p class="appointment-summary">{{ item.description }}</p>
                 <ul class="appointment-highlights">
-                  <li v-for="highlight in item.highlights" :key="highlight">
+                  <li v-for="highlight in item.focusAreas" :key="highlight">
                     {{ highlight }}
                   </li>
                 </ul>
@@ -201,7 +196,7 @@ const cvDownload = computed(() => {
           </div>
         </div>
       </div>
-    </v-container>
+    </div>
   </section>
 </template>
 
@@ -230,9 +225,20 @@ const cvDownload = computed(() => {
   margin-top: 0.9rem;
 }
 
+.cv-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.cv-heading-copy {
+  max-width: 68ch;
+}
+
 .cv-download-btn {
-  text-transform: none;
-  letter-spacing: 0;
+  flex-shrink: 0;
   font-weight: 650;
   box-shadow: 0 10px 22px color-mix(in srgb, var(--primary) 25%, transparent);
 }
@@ -242,7 +248,7 @@ const cvDownload = computed(() => {
 .highlight-pill {
   border: 1px solid var(--border-color);
   border-radius: 14px;
-  background: rgba(49, 50, 68, 0.56);
+  background: var(--surface);
 }
 
 .cv-summary-card {
@@ -340,7 +346,7 @@ const cvDownload = computed(() => {
   padding: 0.95rem 1rem;
   border: 1px solid var(--border-color);
   border-radius: 12px;
-  background: rgba(30, 30, 46, 0.45);
+  background: var(--surface-muted);
 }
 
 .appointment-period {

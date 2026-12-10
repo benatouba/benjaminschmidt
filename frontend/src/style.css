@@ -1,14 +1,22 @@
 :root {
   --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-  --page-text: #cdd6f4;
-  --page-text-muted: #a6adc8;
-  --page-background: #1e1e2e;
-  --surface: #313244;
-  --surface-elevated: #45475a;
-  --border-color: rgba(166, 173, 200, 0.18);
-  --primary: #fab387;
-  --primary-muted: rgba(250, 179, 135, 0.12);
+  --font-display: "Merriweather", "Georgia", "Times New Roman", serif;
+  --page-text: #1c2b3a;
+  --page-text-muted: #46586a;
+  --page-background: #f5f7fa;
+  --surface: #ffffff;
+  --surface-elevated: #eaeef4;
+  --surface-muted: #f1f4f8;
+  --border-color: rgba(28, 43, 58, 0.14);
+  --primary: #0d5c7f;
+  --primary-strong: #0a4a67;
+  --primary-muted: rgba(13, 92, 127, 0.08);
+  --primary-border: rgba(13, 92, 127, 0.38);
+  --chip-bg: rgba(28, 43, 58, 0.05);
+  --accent: #8a5a10;
+  --header-bg: rgba(250, 251, 253, 0.92);
+  --shadow-color: rgba(16, 42, 67, 0.12);
+  --scrim: rgba(16, 42, 67, 0.4);
 }
 
 * {
@@ -52,7 +60,7 @@ a {
 
 ::selection {
   background: var(--primary);
-  color: var(--page-background);
+  color: #ffffff;
 }
 
 .reveal-up {
@@ -77,6 +85,12 @@ a {
 
 /* ── Shared section layout ─────────────────────────────── */
 
+.app-container {
+  width: 100%;
+  margin-inline: auto;
+  padding: 16px;
+}
+
 .section-anchor {
   scroll-margin-top: 110px;
 }
@@ -85,10 +99,62 @@ a {
   padding-block: clamp(0.95rem, 2.8vw, 1.85rem);
 }
 
-.section-block > .v-container {
+.section-block > .app-container {
   max-width: min(1440px, 98vw);
   margin-inline: auto;
   padding-inline: clamp(0.6rem, 1.4vw, 1.2rem);
+}
+
+/* ── Buttons ─────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.15rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.btn--primary {
+  color: #ffffff;
+  background: var(--primary);
+}
+
+.btn--primary:hover {
+  background: var(--primary-strong);
+}
+
+.btn--outlined {
+  color: var(--primary);
+  border-color: var(--primary-border);
+  background: transparent;
+}
+
+.btn--outlined:hover {
+  background: var(--primary-muted);
+}
+
+.btn--text {
+  color: var(--page-text-muted);
+  background: transparent;
+}
+
+.btn--text:hover {
+  color: var(--page-text);
+  background: var(--chip-bg);
 }
 
 .section-heading {
@@ -97,9 +163,11 @@ a {
 
 .section-heading h2 {
   margin: 0;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
   color: var(--page-text);
 }
 
@@ -153,7 +221,7 @@ a {
 /* ── Alternating section backgrounds ─────────────────── */
 
 .section-block--alt {
-  background: rgba(30, 30, 46, 0.4);
+  background: var(--surface-muted);
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
 }

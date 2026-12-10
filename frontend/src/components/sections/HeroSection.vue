@@ -1,16 +1,14 @@
 <script setup lang="ts">
-import { resolveTechBadge } from "@/data/techBadges";
 import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
 import profilePhoto from "@/assets/cv-profile-pro-384.webp";
 import profilePhotoSmall from "@/assets/cv-profile-pro-256.webp";
 
-import type { ImpactHighlight, ProfileInfo } from "@/types/site";
+import type { ProfileInfo } from "@/types/site";
 
 const props = defineProps<{
   profile: ProfileInfo;
-  highlights: ImpactHighlight[];
 }>();
 
 const { t } = useI18n({ useScope: "global" });
@@ -33,17 +31,12 @@ const quickLinks = [
   },
 ];
 
-const featuredHighlights = props.highlights.slice(0, 3);
 const profilePhotoSrcset = `${profilePhotoSmall} 256w, ${profilePhoto} 384w`;
-const coreStackBadges = props.profile.skills.map((skill) => ({
-  key: skill,
-  ...resolveTechBadge(skill),
-}));
 </script>
 
 <template>
   <section id="about" class="section-anchor hero-section">
-    <v-container class="hero-grid" fluid>
+    <div class="app-container hero-grid">
       <div class="hero-copy reveal-up" style="--delay: 60ms">
         <p class="eyebrow">{{ t("hero.eyebrow") }}</p>
         <h1 class="hero-title">{{ props.profile.name }}</h1>
@@ -62,19 +55,15 @@ const coreStackBadges = props.profile.skills.map((skill) => ({
         </div>
 
         <div class="hero-actions">
-          <v-btn to="/projects" color="primary" class="action-btn primary-btn">
+          <RouterLink to="/projects" class="btn btn--primary">
             {{ t("hero.viewProjects") }}
-          </v-btn>
-          <v-btn to="/cv" variant="outlined" class="action-btn">
+          </RouterLink>
+          <RouterLink to="/cv" class="btn btn--outlined">
             {{ t("hero.openCv") }}
-          </v-btn>
-          <v-btn
-            :href="`mailto:${props.profile.email}`"
-            variant="text"
-            class="action-btn text-btn"
-          >
+          </RouterLink>
+          <a :href="`mailto:${props.profile.email}`" class="btn btn--text">
             {{ t("hero.contactMe") }}
-          </v-btn>
+          </a>
         </div>
 
         <div class="profile-links">
@@ -115,43 +104,16 @@ const coreStackBadges = props.profile.skills.map((skill) => ({
           </div>
         </div>
 
-        <div class="highlights-grid">
-          <article
-            v-for="item in featuredHighlights"
-            :key="`${item.value}-${item.label}`"
-            class="highlight-card"
-          >
-            <AppIcon :icon="item.icon" size="18" class="highlight-icon" />
-            <p class="highlight-value">{{ item.value }}</p>
-            <p class="highlight-label">{{ item.label }}</p>
-          </article>
-        </div>
-
         <div class="strengths-card">
           <p class="strengths-heading">{{ t("hero.coreStrengths") }}</p>
           <div class="strengths-grid">
-            <a
-              v-for="badge in coreStackBadges"
-              :key="badge.key"
-              :href="badge.href"
-              :target="badge.href ? '_blank' : undefined"
-              :rel="badge.href ? 'noreferrer' : undefined"
-              class="strength-badge-link"
-            >
-              <img
-                :src="badge.image"
-                :alt="badge.label"
-                :width="badge.width ?? 80"
-                :height="badge.height ?? 20"
-                loading="lazy"
-                decoding="async"
-                class="strength-badge"
-              />
-            </a>
+            <span v-for="skill in props.profile.skills" :key="skill" class="strength-chip">
+              {{ skill }}
+            </span>
           </div>
         </div>
       </div>
-    </v-container>
+    </div>
   </section>
 </template>
 
@@ -185,9 +147,10 @@ const coreStackBadges = props.profile.skills.map((skill) => ({
 
 .hero-title {
   margin: 0.8rem 0 0;
-  font-size: clamp(2.8rem, 6vw, 4.4rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 4.6vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   color: var(--page-text);
   text-wrap: balance;
 }
@@ -197,7 +160,7 @@ const coreStackBadges = props.profile.skills.map((skill) => ({
   font-size: clamp(1.1rem, 2vw, 1.45rem);
   font-weight: 600;
   line-height: 1.35;
-  color: #f5e0dc;
+  color: var(--primary);
 }
 
 .hero-summary {
@@ -222,15 +185,15 @@ const coreStackBadges = props.profile.skills.map((skill) => ({
   padding: 0.45rem 0.7rem;
   font-size: 0.82rem;
   color: var(--page-text-muted);
-  background: rgba(166, 173, 200, 0.12);
+  background: var(--chip-bg);
   border: 1px solid var(--border-color);
   border-radius: 999px;
 }
 
 .meta-chip.emphasis {
   color: var(--page-text);
-  border-color: rgba(250, 179, 135, 0.42);
-  background: rgba(250, 179, 135, 0.12);
+  border-color: var(--primary-border);
+  background: var(--primary-muted);
 }
 
 .hero-actions {
@@ -238,20 +201,6 @@ const coreStackBadges = props.profile.skills.map((skill) => ({
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.4rem;
-}
-
-.action-btn {
-  text-transform: none;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
-.primary-btn {
-  color: #1e1e2e !important;
-}
-
-.text-btn {
-  color: var(--page-text-muted) !important;
 }
 
 .profile-links {
@@ -270,7 +219,7 @@ const coreStackBadges = props.profile.skills.map((skill) => ({
   font-weight: 500;
   color: var(--page-text-muted);
   text-decoration: none;
-  background: rgba(166, 173, 200, 0.12);
+  background: var(--chip-bg);
   border: 1px solid var(--border-color);
   border-radius: 999px;
   transition:
@@ -281,8 +230,8 @@ const coreStackBadges = props.profile.skills.map((skill) => ({
 
 .profile-link-chip:hover {
   color: var(--page-text);
-  border-color: rgba(250, 179, 135, 0.52);
-  background: rgba(250, 179, 135, 0.12);
+  border-color: var(--primary-border);
+  background: var(--primary-muted);
 }
 
 .hero-proof {
@@ -292,8 +241,8 @@ const coreStackBadges = props.profile.skills.map((skill) => ({
   padding: clamp(1rem, 2vw, 1.4rem);
   border: 1px solid var(--border-color);
   border-radius: 18px;
-  background: rgba(49, 50, 68, 0.64);
-  backdrop-filter: blur(10px);
+  background: var(--surface);
+  box-shadow: 0 10px 30px var(--shadow-color);
 }
 
 .proof-header {
@@ -313,8 +262,8 @@ const coreStackBadges = props.profile.skills.map((skill) => ({
   height: clamp(144px, 18vw, 198px);
   object-fit: cover;
   border-radius: 22px;
-  border: 1px solid rgba(250, 179, 135, 0.45);
-  box-shadow: 0 18px 34px rgba(17, 17, 27, 0.48);
+  border: 1px solid var(--primary-border);
+  box-shadow: 0 18px 34px var(--shadow-color);
 }
 
 .focus-card,
@@ -322,7 +271,7 @@ const coreStackBadges = props.profile.skills.map((skill) => ({
   padding: 1rem;
   border: 1px solid var(--border-color);
   border-radius: 14px;
-  background: rgba(30, 30, 46, 0.5);
+  background: var(--surface-muted);
 }
 
 .focus-kicker,
@@ -349,37 +298,6 @@ const coreStackBadges = props.profile.skills.map((skill) => ({
   color: var(--page-text-muted);
 }
 
-.highlights-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.highlight-card {
-  padding: 0.9rem;
-  border: 1px solid var(--border-color);
-  border-radius: 14px;
-  background: rgba(30, 30, 46, 0.42);
-}
-
-.highlight-icon {
-  color: var(--primary);
-}
-
-.highlight-value {
-  margin: 0.55rem 0 0;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--page-text);
-}
-
-.highlight-label {
-  margin: 0.22rem 0 0;
-  font-size: 0.82rem;
-  line-height: 1.45;
-  color: var(--page-text-muted);
-}
-
 .strengths-grid {
   display: flex;
   flex-wrap: wrap;
@@ -387,15 +305,16 @@ const coreStackBadges = props.profile.skills.map((skill) => ({
   margin-top: 0.8rem;
 }
 
-.strength-badge-link {
+.strength-chip {
   display: inline-flex;
   align-items: center;
-}
-
-.strength-badge {
-  display: block;
-  width: auto;
-  height: 20px;
+  padding: 0.28rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--page-text-muted);
+  background: var(--chip-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
 }
 
 @media (width <= 1080px) {
@@ -413,10 +332,6 @@ const coreStackBadges = props.profile.skills.map((skill) => ({
 }
 
 @media (width <= 720px) {
-  .highlights-grid {
-    grid-template-columns: 1fr;
-  }
-
   .profile-photo {
     width: 132px;
     height: 132px;

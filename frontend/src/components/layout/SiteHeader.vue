@@ -219,13 +219,13 @@ watch(
 .top-bar {
   min-height: 80px;
   border-bottom: 1px solid var(--border-color);
-  background: rgba(30, 30, 46, 0.86) !important;
+  background: var(--header-bg) !important;
   backdrop-filter: blur(12px) saturate(180%);
   transition: box-shadow 0.2s ease;
 }
 
 .top-bar.scrolled {
-  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 12px var(--shadow-color);
 }
 
 .header-container {
@@ -312,7 +312,7 @@ watch(
 
 .nav-link:hover {
   color: var(--page-text);
-  background: rgba(166, 173, 200, 0.14);
+  background: var(--chip-bg);
 }
 
 .nav-link.active {
@@ -324,7 +324,7 @@ watch(
   display: flex;
   gap: 0.125rem;
   padding: 0.2rem;
-  background: rgba(166, 173, 200, 0.14);
+  background: var(--chip-bg);
   border-radius: 6px;
 }
 
@@ -365,7 +365,7 @@ watch(
 }
 
 .menu-toggle:hover {
-  background: rgba(166, 173, 200, 0.14);
+  background: var(--chip-bg);
 }
 
 /* ── Mobile drawer ─────────────────────────── */
@@ -375,7 +375,7 @@ watch(
   inset: 0;
   top: 72px;
   z-index: 19;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--scrim);
   backdrop-filter: blur(4px);
 }
 
@@ -389,7 +389,7 @@ watch(
   flex-direction: column;
   gap: 0.25rem;
   padding: 1rem;
-  background: rgba(30, 30, 46, 0.97);
+  background: var(--surface);
   border-left: 1px solid var(--border-color);
   overflow-y: auto;
 }
@@ -407,7 +407,7 @@ watch(
 
 .mobile-nav-link:hover {
   color: var(--page-text);
-  background: rgba(166, 173, 200, 0.14);
+  background: var(--chip-bg);
 }
 
 .mobile-nav-link.active {
@@ -420,7 +420,7 @@ watch(
   gap: 0.25rem;
   margin-top: 0.75rem;
   padding: 0.25rem;
-  background: rgba(166, 173, 200, 0.14);
+  background: var(--chip-bg);
   border-radius: 6px;
 }
 

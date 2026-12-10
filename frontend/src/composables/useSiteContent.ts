@@ -1,10 +1,6 @@
 import { computed, shallowRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
-import {
-  githubStatCards,
-  skillBadgeCatalog,
-} from "@/data/showcase";
 import { initialLocale, normalizeLocaleCode } from "@/i18n";
 
 import type { AppLocale } from "@/i18n";
@@ -34,15 +30,11 @@ const EMPTY_CONTENT: SiteContent = {
   },
   impactHighlights: [],
   careerStages: [],
-  publications: [],
   publicationInsights: [],
   projects: [],
-  cvAppointments: [],
   education: [],
   honors: [],
   certifications: [],
-  articleHistory: [],
-  blogPosts: [],
   externalProfiles: [],
   services: [],
   infrastructure: [],
@@ -100,13 +92,5 @@ export function useSiteContent() {
     { immediate: true },
   );
 
-  return computed(() => {
-    const base = activeContent.value ?? EMPTY_CONTENT;
-
-    return {
-      ...base,
-      skillBadges: skillBadgeCatalog,
-      githubStats: githubStatCards,
-    };
-  });
+  return computed(() => activeContent.value ?? EMPTY_CONTENT);
 }
