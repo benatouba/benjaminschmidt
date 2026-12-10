@@ -5,10 +5,8 @@ export const messages = {
   nav: {
     overview: "Overview",
     cv: "CV",
-    career: "Experience",
     publications: "Research",
     projects: "Projects",
-    profiles: "Profiles",
     contact: "Contact",
     services: "Research Focus",
     garden: "Garden",
@@ -62,13 +60,14 @@ export const messages = {
     kicker: "Curriculum Vitae",
     heading: "CV",
     copy: "Academic background, appointments, and technical qualifications in regional climate modelling, climate data engineering, and scientific software.",
-    download: "Download CV (PDF)",
+    printPdf: "Print / Save as PDF",
     profileTitle: "Profile",
     professionalAppointments: "Appointments",
     education: "Education",
     awardsAndHonors: "Academic distinctions",
     certifications: "Certifications",
     selectedClients: "Collaborations",
+    researchCollaborations: "Research Collaborations",
   },
   career: {
     kicker: "Experience",
@@ -120,6 +119,7 @@ export const messages = {
   },
   profiles: {
     heading: "External Profiles",
+    copy: "Verified academic, code, institutional, and writing profiles across the web.",
     visitProfile: "Open profile",
     comingSoon: "Coming soon",
     categories: {
@@ -138,6 +138,8 @@ export const messages = {
     kicker: "Contact",
     heading: "Interested in collaboration or applied climate expertise?",
     copy: "I am happy to discuss research collaborations, climate data and modelling questions, teaching, and applied projects at the intersection of climate science and software.",
+    emailLabel: "Public Contact",
+    locationLabel: "Location",
     primaryCta: "Send an email",
     secondaryCta: "Review my CV",
     openProfile: "Open profile",
@@ -163,12 +165,6 @@ export const messages = {
       metaTitle: "CV",
       copy: "Academic background, appointments, distinctions, and technical qualifications in climate science and research software.",
     },
-    career: {
-      title: "Experience",
-      kicker: "Research, Teaching, Applied Science",
-      metaTitle: "Experience",
-      copy: "A chronological view of my appointments in climate research, university teaching, and applied scientific leadership.",
-    },
     publications: {
       title: "Research",
       kicker: "Publications and Findings",
@@ -183,12 +179,6 @@ export const messages = {
       kicker: "Research Software and Data Systems",
       metaTitle: "Projects",
       copy: "Research software, climate data infrastructure, and geospatial platforms I designed and built.",
-    },
-    profiles: {
-      title: "External Profiles",
-      kicker: "Public Research Record",
-      metaTitle: "Profiles",
-      copy: "Where my publications, code, and professional profile are publicly visible and independently verifiable.",
     },
     contact: {
       title: "Contact",
@@ -228,9 +218,7 @@ export const content: SiteContent = {
     { label: "nav.overview", to: "/" },
     { label: "nav.publications", to: "/publications" },
     { label: "nav.projects", to: "/projects" },
-    { label: "nav.career", to: "/career" },
     { label: "nav.cv", to: "/cv" },
-    { label: "nav.profiles", to: "/profiles" },
     { label: "nav.contact", to: "/contact" },
     { label: "nav.garden", to: "https://garden.benrlschmidt.de", external: true },
   ],
@@ -704,6 +692,14 @@ export const content: SiteContent = {
         "Institutional chair page at Brandenburg University of Technology Cottbus-Senftenberg.",
       category: "Academic",
     },
+    {
+      label: "Digital Garden",
+      href: "https://garden.benrlschmidt.de",
+      icon: "mdi-sprout-outline",
+      description:
+        "Public working notes on climate science, scientific computing, NixOS, and research workflows.",
+      category: "Personal",
+    },
   ],
   services: [
     {
@@ -761,6 +757,25 @@ export const content: SiteContent = {
     {
       name: "farm-food-climate",
       note: "Applied climate and data analysis in a stakeholder-driven sustainability context.",
+    },
+  ],
+  researchCollaborations: [
+    {
+      name: "Brandenburg University of Technology Cottbus-Senftenberg (BTU)",
+      note: "Postdoctoral research on regional atmospheric processes and Galápagos cloud and precipitation dynamics (DFG FOR 5938 GArua) at the Chair of Atmospheric Processes.",
+      url: "https://www.b-tu.de/fg-meteorologie/",
+    },
+    {
+      name: "Technical University of Berlin",
+      note: "Doctoral research, regional dynamical downscaling, research software, and climate data infrastructure at the Chair of Climatology.",
+    },
+    {
+      name: "Free University of Berlin",
+      note: "University teaching and quantitative geoscience courses in Earth observation, statistics with R, and scientific programming.",
+    },
+    {
+      name: "Potsdam Institute for Climate Impact Research (PIK)",
+      note: "Counterfactual climate data methods (ATTRICI / ISI-CFACT) for the ISIMIP impact-attribution community.",
     },
   ],
   contactLinks: [

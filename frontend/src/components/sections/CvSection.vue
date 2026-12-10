@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import cvPdfDe from "@/assets/schmidt-benjamin-cv.pdf";
-import cvPdfEn from "@/assets/schmidt-benjamin-cv-en.pdf";
-import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
@@ -12,7 +9,7 @@ import type {
   HonorEntry,
   ImpactHighlight,
   ProfileInfo,
-  SelectedClient,
+  ResearchCollaboration,
 } from "@/types/site";
 
 const props = withDefaults(
@@ -23,7 +20,7 @@ const props = withDefaults(
     education: EducationEntry[];
     honors: HonorEntry[];
     certifications: CertificationEntry[];
-    clients: SelectedClient[];
+    collaborations: ResearchCollaboration[];
     showHeading?: boolean;
   }>(),
   {
@@ -31,16 +28,13 @@ const props = withDefaults(
   },
 );
 
-const { t, locale } = useI18n({ useScope: "global" });
+const { t } = useI18n({ useScope: "global" });
 
-const cvDownload = computed(() => {
-  const isGerman = locale.value === "de";
-
-  return {
-    href: isGerman ? cvPdfDe : cvPdfEn,
-    filename: isGerman ? "schmidt-benjamin-cv.pdf" : "schmidt-benjamin-cv-en.pdf",
-  };
-});
+const printCv = () => {
+  if (typeof window !== "undefined" && typeof window.print === "function") {
+    window.print();
+  }
+};
 </script>
 
 <template>
@@ -50,30 +44,25 @@ const cvDownload = computed(() => {
         <div class="cv-heading-row">
           <div class="cv-heading-copy">
             <p class="kicker">{{ t("cv.kicker") }}</p>
-            <h2>{{ t("cv.heading") }}</h2>
+            <h1 class="cv-page-title">{{ t("cv.heading") }}</h1>
             <p class="section-copy">{{ t("cv.copy") }}</p>
           </div>
-          <a
-            :href="cvDownload.href"
-            :download="cvDownload.filename"
-            class="btn btn--primary cv-download-btn"
-          >
-            <AppIcon icon="mdi-download" size="18" />
-            {{ t("cv.download") }}
-          </a>
+          <button type="button" class="btn btn--primary cv-print-btn" @click="printCv">
+            <AppIcon icon="mdi-printer-outline" size="18" />
+            {{ t("cv.printPdf") }}
+          </button>
         </div>
       </div>
 
       <div class="cv-summary-card reveal-up" style="--delay: 100ms">
         <div>
           <p class="summary-kicker">{{ t("cv.profileTitle") }}</p>
-          <h3 class="summary-name">{{ profile.name }}</h3>
+          <h2 class="summary-name">{{ profile.name }}</h2>
           <p class="summary-headline">{{ profile.headline }}</p>
         </div>
         <div class="summary-contact">
           <a :href="`mailto:${profile.email}`" class="contact-link">{{ profile.email }}</a>
           <span>{{ profile.location }}</span>
-          <!-- orcid badge with text and link -->
           <a
             v-if="profile.orcid"
             :href="profile.orcid"
@@ -83,7 +72,6 @@ const cvDownload = computed(() => {
           >
             ORCID: {{ profile.orcid.split("/").pop() }}
           </a>
-          <!-- github badge with text and link -->
           <a
             href="https://github.com/benatouba"
             target="_blank"
@@ -108,8 +96,8 @@ const cvDownload = computed(() => {
 
       <div class="cv-grid">
         <div class="cv-main reveal-up" style="--delay: 180ms">
-          <div class="cv-card">
-            <h3 class="card-title">{{ t("cv.professionalAppointments") }}</h3>
+          <div class="cv-card" data-cv-section="appointments">
+            <h2 class="card-title">{{ t("cv.professionalAppointments") }}</h2>
             <div class="appointments-stack">
               <article
                 v-for="item in props.appointments"
@@ -119,7 +107,7 @@ const cvDownload = computed(() => {
                 <div class="appointment-top">
                   <div>
                     <p class="appointment-period">{{ item.period }}</p>
-                    <h4 class="appointment-role">{{ item.title }}</h4>
+                    <h3 class="appointment-role">{{ item.title }}</h3>
                     <p class="appointment-info">
                       <a
                         v-if="item.institutionUrl"
@@ -147,45 +135,45 @@ const cvDownload = computed(() => {
         </div>
 
         <div class="cv-side reveal-up" style="--delay: 220ms">
-          <div class="cv-card">
-            <h3 class="card-title">{{ t("cv.awardsAndHonors") }}</h3>
+          <div class="cv-card" data-cv-section="honors">
+            <h2 class="card-title">{{ t("cv.awardsAndHonors") }}</h2>
             <div class="list-stack compact">
               <article
                 v-for="honor in props.honors"
                 :key="`${honor.year}-${honor.title}`"
                 class="list-item"
               >
-                <h4 class="list-title">{{ honor.title }}</h4>
+                <h3 class="list-title">{{ honor.title }}</h3>
                 <p class="list-subtitle">{{ honor.issuer }} · {{ honor.year }}</p>
                 <p class="list-detail">{{ honor.description }}</p>
               </article>
             </div>
           </div>
 
-          <div class="cv-card">
-            <h3 class="card-title">{{ t("cv.education") }}</h3>
+          <div class="cv-card" data-cv-section="education">
+            <h2 class="card-title">{{ t("cv.education") }}</h2>
             <div class="list-stack">
               <article
                 v-for="entry in props.education"
                 :key="`${entry.period}-${entry.degree}`"
                 class="list-item"
               >
-                <h4 class="list-title">{{ entry.degree }}</h4>
+                <h3 class="list-title">{{ entry.degree }}</h3>
                 <p class="list-subtitle">{{ entry.institution }} · {{ entry.period }}</p>
                 <p class="list-detail">{{ entry.details }}</p>
               </article>
             </div>
           </div>
 
-          <div class="cv-card">
-            <h3 class="card-title">{{ t("cv.certifications") }}</h3>
+          <div class="cv-card" data-cv-section="certifications">
+            <h2 class="card-title">{{ t("cv.certifications") }}</h2>
             <div class="list-stack compact">
               <article
                 v-for="certification in props.certifications"
                 :key="`${certification.year}-${certification.title}`"
                 class="list-item"
               >
-                <h4 class="list-title">{{ certification.title }}</h4>
+                <h3 class="list-title">{{ certification.title }}</h3>
                 <p class="list-subtitle">
                   {{ certification.issuer
                   }}<template v-if="certification.year"> · {{ certification.year }}</template>
@@ -195,12 +183,27 @@ const cvDownload = computed(() => {
             </div>
           </div>
 
-          <div class="cv-card">
-            <h3 class="card-title">{{ t("cv.selectedClients") }}</h3>
-            <div class="client-list">
-              <article v-for="client in props.clients" :key="client.name" class="client-item">
-                <h4 class="list-title">{{ client.name }}</h4>
-                <p class="list-detail">{{ client.note }}</p>
+          <div class="cv-card" data-cv-section="research-collaborations">
+            <h2 class="card-title">{{ t("cv.researchCollaborations") }}</h2>
+            <div class="collaboration-list">
+              <article
+                v-for="collaboration in props.collaborations"
+                :key="collaboration.name"
+                class="collaboration-item"
+              >
+                <h3 class="list-title">
+                  <a
+                    v-if="collaboration.url"
+                    :href="collaboration.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="institution-link"
+                  >
+                    {{ collaboration.name }}
+                  </a>
+                  <template v-else>{{ collaboration.name }}</template>
+                </h3>
+                <p class="list-detail">{{ collaboration.note }}</p>
               </article>
             </div>
           </div>
@@ -219,6 +222,16 @@ const cvDownload = computed(() => {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--primary);
+}
+
+.cv-page-title {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--page-text);
 }
 
 .section-copy {
@@ -247,9 +260,9 @@ const cvDownload = computed(() => {
   max-width: 68ch;
 }
 
-.cv-download-btn {
+.cv-print-btn {
   flex-shrink: 0;
-  font-weight: 650;
+  font-weight: 600;
   box-shadow: 0 10px 22px color-mix(in srgb, var(--primary) 25%, transparent);
 }
 
@@ -345,7 +358,7 @@ const cvDownload = computed(() => {
 .card-title {
   margin: 0 0 0.95rem;
   font-size: 1rem;
-  font-weight: 650;
+  font-weight: 700;
   color: var(--page-text);
 }
 
@@ -377,7 +390,7 @@ const cvDownload = computed(() => {
 .list-title {
   margin: 0.35rem 0 0;
   font-size: 0.98rem;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--page-text);
 }
 
@@ -408,18 +421,18 @@ const cvDownload = computed(() => {
   padding: 0.85rem 0.95rem;
 }
 
-.client-list {
+.collaboration-list {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
-.client-item {
+.collaboration-item {
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--border-color);
 }
 
-.client-item:last-child {
+.collaboration-item:last-child {
   padding-bottom: 0;
   border-bottom: none;
 }
@@ -439,22 +452,95 @@ const cvDownload = computed(() => {
 }
 
 @media print {
+  .cv-print-btn {
+    display: none !important;
+  }
+
+  .section-block {
+    padding-block: 0;
+  }
+
+  .section-heading {
+    margin-bottom: 0.85rem;
+  }
+
+  .cv-page-title {
+    font-size: 1.5rem;
+    color: #111111;
+  }
+
+  .kicker,
+  .summary-kicker,
+  .appointment-period,
+  .contact-link,
+  .institution-link {
+    color: #0d5c7f;
+  }
+
+  .cv-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .cv-main,
+  .cv-side {
+    gap: 0.75rem;
+  }
+
+  .highlights-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
   .cv-summary-card,
   .cv-card,
   .highlight-pill,
   .appointment-item,
   .list-item {
-    background: none;
-    border-color: #d6d6d6;
+    background: #ffffff;
+    border-color: #d0d7de;
+    box-shadow: none;
+    border-radius: 6px;
+  }
+
+  .cv-summary-card,
+  .cv-card {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .highlight-pill,
+  .appointment-item,
+  .list-item {
+    padding: 0.6rem 0.75rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-summary-card,
+  .collaboration-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .card-title {
+    margin-bottom: 0.6rem;
+    border-bottom: 1px solid #d0d7de;
+    padding-bottom: 0.3rem;
+    break-after: avoid;
+    page-break-after: avoid;
   }
 
   .summary-name,
   .card-title,
+  .pill-value,
   .appointment-role,
   .list-title {
-    color: black;
+    color: #111111;
   }
 
+  .section-copy,
   .summary-headline,
   .summary-contact,
   .appointment-info,
@@ -463,7 +549,14 @@ const cvDownload = computed(() => {
   .list-subtitle,
   .list-detail,
   .pill-label {
-    color: #333;
+    color: #333333;
+  }
+
+  .appointment-summary,
+  .appointment-highlights,
+  .list-detail {
+    font-size: 0.82rem;
+    line-height: 1.45;
   }
 }
 </style>

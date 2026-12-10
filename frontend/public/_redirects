@@ -7,6 +7,14 @@
 /datenschutz  /privacy  301
 /nutzungsbedingungen  /terms  301
 
+# Retired routes consolidated into /cv and /contact
+/career       /cv          301
+/de/career    /de/cv       301
+/es/career    /es/cv       301
+/profiles     /contact     301
+/de/profiles  /de/contact  301
+/es/profiles  /es/contact  301
+
 # Removed pages
 /spotlights  /  301
 

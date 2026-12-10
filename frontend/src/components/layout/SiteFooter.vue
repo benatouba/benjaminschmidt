@@ -82,7 +82,7 @@ const onFooterNavClick = (event: MouseEvent, item: NavigationItem) => {
             :href="link.href"
             class="footer-link"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             :aria-label="link.label"
           >
             <AppIcon :icon="link.icon" size="18" />

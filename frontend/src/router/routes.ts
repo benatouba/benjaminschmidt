@@ -10,11 +10,9 @@ import type { AppLocale } from "@/i18n";
 export type RouteKey =
   | "home"
   | "cv"
-  | "career"
   | "publications"
   | "publication-detail"
   | "projects"
-  | "profiles"
   | "contact"
   | "services"
   | "impressum"
@@ -54,13 +52,6 @@ export const BASE_ROUTES: readonly BaseRouteDefinition[] = [
     priority: "0.9",
   },
   {
-    routeKey: "career",
-    basePath: "/career",
-    component: () => import("@/pages/career.vue"),
-    changefreq: "monthly",
-    priority: "0.8",
-  },
-  {
     routeKey: "publications",
     basePath: "/publications",
     component: () => import("@/pages/publications.vue"),
@@ -81,13 +72,6 @@ export const BASE_ROUTES: readonly BaseRouteDefinition[] = [
     component: () => import("@/pages/projects.vue"),
     changefreq: "monthly",
     priority: "0.8",
-  },
-  {
-    routeKey: "profiles",
-    basePath: "/profiles",
-    component: () => import("@/pages/profiles.vue"),
-    changefreq: "monthly",
-    priority: "0.6",
   },
   {
     routeKey: "contact",
@@ -129,6 +113,11 @@ export const BASE_ROUTES: readonly BaseRouteDefinition[] = [
   },
 ];
 
+const RETIRED_ROUTE_REDIRECTS: readonly { fromBasePath: string; toBasePath: string }[] = [
+  { fromBasePath: "/career", toBasePath: "/cv" },
+  { fromBasePath: "/profiles", toBasePath: "/contact" },
+];
+
 export const createLocalizedRoutes = (): RouteRecordRaw[] => {
   const routes: RouteRecordRaw[] = [];
 
@@ -147,6 +136,13 @@ export const createLocalizedRoutes = (): RouteRecordRaw[] => {
         name: `${locale}:${definition.routeKey}`,
         component: definition.component,
         meta: meta as unknown as Record<string, unknown>,
+      });
+    }
+
+    for (const redirectRule of RETIRED_ROUTE_REDIRECTS) {
+      routes.push({
+        path: localizePath(redirectRule.fromBasePath, locale),
+        redirect: localizePath(redirectRule.toBasePath, locale),
       });
     }
   }

@@ -5,10 +5,8 @@ export const messages = {
   nav: {
     overview: "Inicio",
     cv: "CV",
-    career: "Trayectoria",
     publications: "Investigación",
     projects: "Proyectos",
-    profiles: "Perfiles",
     contact: "Contacto",
     services: "Líneas de investigación",
     garden: "Jardín",
@@ -62,13 +60,14 @@ export const messages = {
     kicker: "Curriculum Vitae",
     heading: "CV",
     copy: "Formación académica, cargos y cualificaciones técnicas en modelización climática regional, ingeniería de datos climáticos y software científico.",
-    download: "Descargar CV (PDF)",
+    printPdf: "Imprimir / Guardar como PDF",
     profileTitle: "Perfil",
     professionalAppointments: "Cargos",
     education: "Formación",
     awardsAndHonors: "Distinciones académicas",
     certifications: "Certificaciones",
     selectedClients: "Colaboraciones",
+    researchCollaborations: "Colaboraciones de investigación",
   },
   career: {
     kicker: "Trayectoria",
@@ -120,6 +119,7 @@ export const messages = {
   },
   profiles: {
     heading: "Perfiles externos",
+    copy: "Perfiles académicos, de código, institucionales y notas públicas verificables.",
     visitProfile: "Abrir perfil",
     comingSoon: "Próximamente",
     categories: {
@@ -138,6 +138,8 @@ export const messages = {
     kicker: "Contacto",
     heading: "¿Interesado en colaborar o en experiencia climática aplicada?",
     copy: "Estaré encantado de conversar sobre colaboraciones de investigación, cuestiones de datos y modelización climática, docencia y proyectos aplicados en la intersección entre ciencia del clima y software.",
+    emailLabel: "Contacto público",
+    locationLabel: "Ubicación",
     primaryCta: "Enviar un correo",
     secondaryCta: "Ver mi CV",
     openProfile: "Abrir perfil",
@@ -163,12 +165,6 @@ export const messages = {
       metaTitle: "CV",
       copy: "Formación académica, cargos, distinciones y cualificaciones técnicas en ciencia climática y software de investigación.",
     },
-    career: {
-      title: "Trayectoria",
-      kicker: "Investigación, docencia, ciencia aplicada",
-      metaTitle: "Trayectoria",
-      copy: "Una vista cronológica de mis etapas en investigación climática, docencia universitaria y dirección científica aplicada.",
-    },
     publications: {
       title: "Investigación",
       kicker: "Publicaciones y resultados",
@@ -183,12 +179,6 @@ export const messages = {
       kicker: "Software de investigación y sistemas de datos",
       metaTitle: "Proyectos",
       copy: "Software de investigación, infraestructura de datos climáticos y plataformas geoespaciales que diseñé y desarrollé.",
-    },
-    profiles: {
-      title: "Perfiles externos",
-      kicker: "Registro público de investigación",
-      metaTitle: "Perfiles",
-      copy: "Dónde mis publicaciones, mi código y mi perfil profesional son públicamente visibles y verificables de forma independiente.",
     },
     contact: {
       title: "Contacto",
@@ -228,9 +218,7 @@ export const content: SiteContent = {
     { label: "nav.overview", to: "/" },
     { label: "nav.publications", to: "/publications" },
     { label: "nav.projects", to: "/projects" },
-    { label: "nav.career", to: "/career" },
     { label: "nav.cv", to: "/cv" },
-    { label: "nav.profiles", to: "/profiles" },
     { label: "nav.contact", to: "/contact" },
     { label: "nav.garden", to: "https://garden.benrlschmidt.de", external: true },
   ],
@@ -704,6 +692,14 @@ export const content: SiteContent = {
         "Página institucional en la Universidad Técnica de Brandeburgo Cottbus-Senftenberg.",
       category: "Academic",
     },
+    {
+      label: "Jardín digital",
+      href: "https://garden.benrlschmidt.de",
+      icon: "mdi-sprout-outline",
+      description:
+        "Notas públicas sobre ciencia climática, computación científica, NixOS y flujos de investigación.",
+      category: "Personal",
+    },
   ],
   services: [
     {
@@ -761,6 +757,25 @@ export const content: SiteContent = {
     {
       name: "farm-food-climate",
       note: "Análisis climático y de datos aplicado en un contexto de sostenibilidad orientado a los actores implicados.",
+    },
+  ],
+  researchCollaborations: [
+    {
+      name: "Universidad Técnica de Brandeburgo Cottbus-Senftenberg (BTU)",
+      note: "Investigación postdoctoral sobre procesos atmosféricos regionales y dinámica de nubes y precipitación en Galápagos (DFG FOR 5938 GArua) en la Cátedra de Procesos Atmosféricos.",
+      url: "https://www.b-tu.de/fg-meteorologie/",
+    },
+    {
+      name: "Universidad Técnica de Berlín",
+      note: "Investigación doctoral, downscaling dinámico regional, software de investigación e infraestructura de datos climáticos en la Cátedra de Climatología.",
+    },
+    {
+      name: "Universidad Libre de Berlín",
+      note: "Docencia universitaria en cursos cuantitativos de geociencias sobre observación de la Tierra, estadística con R y programación científica.",
+    },
+    {
+      name: "Instituto de Potsdam para la Investigación del Impacto Climático (PIK)",
+      note: "Métodos de datos climáticos contrafactuales (ATTRICI / ISI-CFACT) para la comunidad de atribución de impactos de ISIMIP.",
     },
   ],
   contactLinks: [

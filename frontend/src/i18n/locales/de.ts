@@ -5,10 +5,8 @@ export const messages = {
   nav: {
     overview: "Überblick",
     cv: "Lebenslauf",
-    career: "Werdegang",
     publications: "Forschung",
     projects: "Projekte",
-    profiles: "Profile",
     contact: "Kontakt",
     services: "Forschungsschwerpunkte",
     garden: "Garten",
@@ -62,13 +60,14 @@ export const messages = {
     kicker: "Lebenslauf",
     heading: "Lebenslauf",
     copy: "Akademischer Werdegang, Positionen und technische Qualifikationen in regionaler Klimamodellierung, Klimadaten-Engineering und wissenschaftlicher Software.",
-    download: "Lebenslauf herunterladen (PDF)",
+    printPdf: "Drucken / Als PDF speichern",
     profileTitle: "Profil",
     professionalAppointments: "Positionen",
     education: "Ausbildung",
     awardsAndHonors: "Akademische Auszeichnungen",
     certifications: "Zertifizierungen",
     selectedClients: "Kooperationen",
+    researchCollaborations: "Forschungskooperationen",
   },
   career: {
     kicker: "Werdegang",
@@ -120,6 +119,7 @@ export const messages = {
   },
   profiles: {
     heading: "Externe Profile",
+    copy: "Verifizierte wissenschaftliche, technische, institutionelle und persönliche Profile.",
     visitProfile: "Profil öffnen",
     comingSoon: "Demnächst",
     categories: {
@@ -138,6 +138,8 @@ export const messages = {
     kicker: "Kontakt",
     heading: "Interesse an Zusammenarbeit oder angewandter Klimaexpertise?",
     copy: "Ich freue mich über Anfragen zu Forschungskooperationen, Klimadaten- und Modellierungsfragen, Lehre sowie angewandten Projekten an der Schnittstelle von Klimawissenschaft und Software.",
+    emailLabel: "Öffentlicher Kontakt",
+    locationLabel: "Standort",
     primaryCta: "E-Mail schreiben",
     secondaryCta: "Lebenslauf ansehen",
     openProfile: "Profil öffnen",
@@ -163,12 +165,6 @@ export const messages = {
       metaTitle: "Lebenslauf",
       copy: "Akademischer Werdegang, Positionen, Auszeichnungen und technische Qualifikationen in Klimawissenschaft und Forschungssoftware.",
     },
-    career: {
-      title: "Werdegang",
-      kicker: "Forschung, Lehre, angewandte Wissenschaft",
-      metaTitle: "Werdegang",
-      copy: "Ein chronologischer Blick auf meine Stationen in der Klimaforschung, der universitären Lehre und der angewandten wissenschaftlichen Leitung.",
-    },
     publications: {
       title: "Forschung",
       kicker: "Publikationen und Ergebnisse",
@@ -183,12 +179,6 @@ export const messages = {
       kicker: "Forschungssoftware und Datensysteme",
       metaTitle: "Projekte",
       copy: "Forschungssoftware, Klimadaten-Infrastruktur und Geoplattformen, die ich entworfen und entwickelt habe.",
-    },
-    profiles: {
-      title: "Externe Profile",
-      kicker: "Öffentliche Forschungsbilanz",
-      metaTitle: "Profile",
-      copy: "Wo meine Publikationen, mein Code und mein berufliches Profil öffentlich sichtbar und unabhängig überprüfbar sind.",
     },
     contact: {
       title: "Kontakt",
@@ -228,9 +218,7 @@ export const content: SiteContent = {
     { label: "nav.overview", to: "/" },
     { label: "nav.publications", to: "/publications" },
     { label: "nav.projects", to: "/projects" },
-    { label: "nav.career", to: "/career" },
     { label: "nav.cv", to: "/cv" },
-    { label: "nav.profiles", to: "/profiles" },
     { label: "nav.contact", to: "/contact" },
     { label: "nav.garden", to: "https://garden.benrlschmidt.de", external: true },
   ],
@@ -704,6 +692,14 @@ export const content: SiteContent = {
         "Fachgebietsseite an der Brandenburgischen Technischen Universität Cottbus-Senftenberg.",
       category: "Academic",
     },
+    {
+      label: "Digitaler Garten",
+      href: "https://garden.benrlschmidt.de",
+      icon: "mdi-sprout-outline",
+      description:
+        "Öffentliche Arbeitsnotizen zu Klimawissenschaft, wissenschaftlichem Rechnen, NixOS und Forschungsworkflows.",
+      category: "Personal",
+    },
   ],
   services: [
     {
@@ -761,6 +757,25 @@ export const content: SiteContent = {
     {
       name: "farm-food-climate",
       note: "Angewandte Klima- und Datenanalyse in einem stakeholder-getriebenen Nachhaltigkeitskontext.",
+    },
+  ],
+  researchCollaborations: [
+    {
+      name: "Brandenburgische Technische Universität Cottbus-Senftenberg (BTU)",
+      note: "Postdoc-Forschung zu regionalen atmosphärischen Prozessen sowie Wolken- und Niederschlagsdynamik über Galápagos (DFG FOR 5938 GArua) am Fachgebiet Atmosphärische Prozesse.",
+      url: "https://www.b-tu.de/fg-meteorologie/",
+    },
+    {
+      name: "Technische Universität Berlin",
+      note: "Promotionsforschung, regionales dynamisches Downscaling, Forschungssoftware und Klimadaten-Infrastruktur am Fachgebiet Klimatologie.",
+    },
+    {
+      name: "Freie Universität Berlin",
+      note: "Universitäre Lehre in quantitativen geowissenschaftlichen Lehrveranstaltungen zu Erdbeobachtung, Statistik mit R und wissenschaftlicher Programmierung.",
+    },
+    {
+      name: "Potsdam-Institut für Klimafolgenforschung (PIK)",
+      note: "Methoden für kontrafaktische Klimadaten (ATTRICI / ISI-CFACT) für die ISIMIP-Impact-Attribution-Community.",
     },
   ],
   contactLinks: [

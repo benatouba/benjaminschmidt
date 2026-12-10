@@ -4,9 +4,15 @@ import { useI18n } from "vue-i18n";
 import AppIcon from "@/components/ui/AppIcon.vue";
 import type { ExternalProfileLink } from "@/types/site";
 
-const props = defineProps<{
-  profiles: ExternalProfileLink[];
-}>();
+const props = withDefaults(
+  defineProps<{
+    profiles: ExternalProfileLink[];
+    showHeading?: boolean;
+  }>(),
+  {
+    showHeading: false,
+  },
+);
 
 const { t } = useI18n({ useScope: "global" });
 </script>
@@ -14,6 +20,11 @@ const { t } = useI18n({ useScope: "global" });
 <template>
   <section id="profiles" class="section-block section-anchor">
     <div class="app-container">
+      <div v-if="props.showHeading" class="section-heading reveal-up" style="--delay: 80ms">
+        <h2>{{ t("profiles.heading") }}</h2>
+        <p class="section-copy">{{ t("profiles.copy") }}</p>
+      </div>
+
       <div class="profiles-grid">
         <article
           v-for="(profile, index) in props.profiles"
@@ -39,7 +50,7 @@ const { t } = useI18n({ useScope: "global" });
             v-if="profile.href"
             :href="profile.href"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             class="profile-link"
           >
             {{ t("profiles.visitProfile") }}
@@ -55,6 +66,14 @@ const { t } = useI18n({ useScope: "global" });
 </template>
 
 <style scoped>
+.section-copy {
+  margin: 0.45rem 0 0;
+  max-width: 68ch;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--page-text-muted);
+}
+
 .profiles-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));

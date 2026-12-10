@@ -75,7 +75,7 @@ const profilePhotoSrcset = `${profilePhotoSmall} 256w, ${profilePhoto} 384w`;
             :href="link.href"
             class="profile-link-chip"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             <AppIcon :icon="link.icon" size="15" />
             {{ link.label }}

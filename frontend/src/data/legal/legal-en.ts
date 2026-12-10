@@ -286,15 +286,15 @@ export const legalDocuments: LegalDocumentsByPage = {
         id: "no-contract",
         heading: "2. No Contractual or Consulting Relationship",
         paragraphs: [
-          "All content on this website—including research summaries, project descriptions, and the downloadable CV—is provided for general information only and does not constitute a binding offer or individualized scientific, technical, or business advice.",
-          "Simply visiting this website, downloading documents, or sending an initial inquiry by email or telephone does not create a consulting, service, employment, or collaboration contract. Any professional engagement requires a separate written agreement.",
+          "All content on this website—including research summaries, project descriptions, and the curriculum vitae (including printed or PDF exports)—is provided for general information only and does not constitute a binding offer or individualized scientific, technical, or business advice.",
+          "Simply visiting this website, printing or saving pages, or sending an initial inquiry by email or telephone does not create a consulting, service, employment, or collaboration contract. Any professional engagement requires a separate written agreement.",
         ],
       },
       {
         id: "intellectual-property",
         heading: "3. Intellectual Property and Copyright",
         paragraphs: [
-          "All texts, structure, layout, graphics, photographs, and CV documents created by the operator on this website are protected under German copyright law (Urheberrechtsgesetz – UrhG).",
+          "All texts, structure, layout, graphics, photographs, and curriculum vitae content created by the operator on this website are protected under German copyright law (Urheberrechtsgesetz – UrhG).",
           "Any reproduction, adaptation, distribution, or commercial exploitation beyond statutory exceptions (such as private use under § 53 UrhG or proper academic citation under § 51 UrhG) requires prior written consent.",
           "Linked peer-reviewed publications, datasets, and open-source software repositories are subject to their respective publisher terms or open-source licenses.",
         ],

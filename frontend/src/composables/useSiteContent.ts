@@ -38,6 +38,7 @@ const EMPTY_CONTENT: SiteContent = {
   services: [],
   infrastructure: [],
   selectedClients: [],
+  researchCollaborations: [],
   contactLinks: [],
 };
 

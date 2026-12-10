@@ -163,17 +163,6 @@ describe("public contact, canonical identity, BTU PostDoc, and legal compliance"
       expect(allAppointmentsText).toContain(expected.alganizePeriod);
       expect(allAppointmentsText).toContain("Alganize GmbH");
       expect(allAppointmentsText).toContain(expected.consultantPeriod);
-
-      // Career page also renders BTU PostDoc first with the Chair link
-      const careerPath = localizePath("/career", locale);
-      const careerDoc = parseHtml(readFileSync(htmlFilePathForRoute(careerPath), "utf8"));
-      const firstCareerCard = careerDoc.querySelector(".timeline-card");
-      expect(firstCareerCard?.textContent).toContain(expected.btuPeriod);
-      expect(firstCareerCard?.textContent).toContain(expected.btuChair);
-      expect(
-        firstCareerCard?.querySelector('a[href="https://www.b-tu.de/fg-meteorologie/"]'),
-        `Expected BTU Chair link in lead career card on ${careerPath}`,
-      ).not.toBeNull();
     }
   });
 

@@ -86,7 +86,7 @@ const projectStatusColor = (status: ResearchProject["status"]) => {
             v-if="project.link"
             :href="project.link"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             class="project-link"
           >
             {{ t("projects.viewProject") }}

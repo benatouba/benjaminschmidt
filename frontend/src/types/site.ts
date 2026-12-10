@@ -125,6 +125,12 @@ export interface SelectedClient {
   note: string;
 }
 
+export interface ResearchCollaboration {
+  name: string;
+  note: string;
+  url?: string;
+}
+
 export interface SiteContent {
   navItems: NavigationItem[];
   profile: ProfileInfo;
@@ -139,5 +145,6 @@ export interface SiteContent {
   services: ResearchService[];
   infrastructure: ResearchService[];
   selectedClients: SelectedClient[];
+  researchCollaborations: ResearchCollaboration[];
   contactLinks: ContactLink[];
 }

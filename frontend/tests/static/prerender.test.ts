@@ -20,10 +20,8 @@ const PUBLICATION_SLUGS = [
 const STATIC_BASE_PATHS = [
   "/",
   "/cv",
-  "/career",
   "/publications",
   "/projects",
-  "/profiles",
   "/contact",
   "/services",
   "/impressum",

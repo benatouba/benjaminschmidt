@@ -280,15 +280,15 @@ export const legalDocuments: LegalDocumentsByPage = {
         id: "no-contract",
         heading: "2. Kein Vertrags- oder Beratungsverhältnis",
         paragraphs: [
-          "Alle Inhalte dieser Website – einschließlich wissenschaftlicher Zusammenfassungen, Projektbeschreibungen und des herunterladbaren Lebenslaufs – dienen ausschließlich der allgemeinen Information und stellen kein rechtlich verbindliches Angebot sowie keine wissenschaftliche, technische oder geschäftliche Beratung im Einzelfall dar.",
-          "Durch den bloßen Besuch der Website, das Herunterladen von Dokumenten oder eine unverbindliche Kontaktaufnahme per E-Mail oder Telefon kommt weder ein Beratungs-, Dienstleistungs- noch ein Kooperationsvertrag zustande. Etwaige Aufträge oder Kooperationen bedürfen stets einer gesonderten schriftlichen Vereinbarung.",
+          "Alle Inhalte dieser Website – einschließlich wissenschaftlicher Zusammenfassungen, Projektbeschreibungen und des Lebenslaufs (einschließlich ausgedruckter oder als PDF gespeicherter Fassungen) – dienen ausschließlich der allgemeinen Information und stellen kein rechtlich verbindliches Angebot sowie keine wissenschaftliche, technische oder geschäftliche Beratung im Einzelfall dar.",
+          "Durch den bloßen Besuch der Website, das Ausdrucken oder Speichern von Seiten oder eine unverbindliche Kontaktaufnahme per E-Mail oder Telefon kommt weder ein Beratungs-, Dienstleistungs- noch ein Kooperationsvertrag zustande. Etwaige Aufträge oder Kooperationen bedürfen stets einer gesonderten schriftlichen Vereinbarung.",
         ],
       },
       {
         id: "intellectual-property",
         heading: "3. Urheber- und Nutzungsrechte",
         paragraphs: [
-          "Sämtliche vom Betreiber erstellten Texte, Strukturen, Gestaltungen, Grafiken, Fotografien und Lebenslauf-Dokumente auf dieser Website unterliegen dem deutschen Urheberrecht (UrhG).",
+          "Sämtliche vom Betreiber erstellten Texte, Strukturen, Gestaltungen, Grafiken, Fotografien und Lebenslauf-Inhalte auf dieser Website unterliegen dem deutschen Urheberrecht (UrhG).",
           "Eine Vervielfältigung, Bearbeitung, Verbreitung oder kommerzielle Nutzung über die gesetzlich zulässigen Schranken hinaus (insbesondere Privatgebrauch gemäß § 53 UrhG oder ordnungsgemäße wissenschaftliche Zitierung gemäß § 51 UrhG) bedarf der vorherigen schriftlichen Zustimmung des Betreibers.",
           "Verlinkte wissenschaftliche Fachpublikationen, Datensätze und Open-Source-Software-Repositories unterliegen den jeweils angegebenen Verlags-, Nutzungs- oder Open-Source-Lizenzbedingungen.",
         ],
