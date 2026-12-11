@@ -13,12 +13,12 @@ const content = useSiteContent();
   <HeroSection :profile="content.profile" />
   <div class="section-block--alt">
     <ResearchFocusSection
-      :pillars="content.services"
+      :pillars="content.researchFocus"
       :spotlight-project="content.projects[0]"
       :lead-appointment="content.careerStages[0]"
     />
   </div>
-  <PublicationHighlightsSection :insights="content.publicationInsights.slice(0, 4)" />
+  <PublicationHighlightsSection :summaries="content.publicationSummaries.slice(0, 4)" />
   <div class="section-block--alt">
     <ProjectsSection :projects="content.projects.slice(0, 4)" show-view-all />
   </div>

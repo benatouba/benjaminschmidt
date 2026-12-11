@@ -2,10 +2,10 @@
 import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
-import type { ResearchService } from "@/types/site";
+import type { ResearchFocusPillar } from "@/types/site";
 
 defineProps<{
-  items: ResearchService[];
+  items: ResearchFocusPillar[];
 }>();
 
 const { t } = useI18n({ useScope: "global" });

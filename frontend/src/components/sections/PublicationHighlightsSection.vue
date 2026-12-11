@@ -4,10 +4,10 @@ import { useI18n } from "vue-i18n";
 import AppIcon from "@/components/ui/AppIcon.vue";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
 
-import type { PublicationInsight } from "@/types/site";
+import type { PublicationSummary } from "@/types/site";
 
 defineProps<{
-  insights: PublicationInsight[];
+  summaries: PublicationSummary[];
 }>();
 
 const { t } = useI18n({ useScope: "global" });
@@ -24,7 +24,7 @@ const { localizedPath } = useLocalizedPath();
       </div>
 
       <div class="highlights-grid">
-        <article v-for="item in insights" :key="item.slug" class="highlight-card">
+        <article v-for="item in summaries" :key="item.slug" class="highlight-card">
           <p class="highlight-outlet">{{ item.outlet }} · {{ item.published.slice(0, 4) }}</p>
           <h3 class="highlight-title">{{ item.title }}</h3>
           <p class="highlight-oneliner">{{ item.oneLiner }}</p>
@@ -42,7 +42,7 @@ const { localizedPath } = useLocalizedPath();
         </article>
       </div>
 
-      <div v-if="insights.length" class="section-footer">
+      <div v-if="summaries.length" class="section-footer">
         <RouterLink :to="localizedPath('/publications')" class="section-link">
           {{ t("publicationHighlights.viewAll") }}
           <AppIcon icon="mdi-arrow-right" size="16" />

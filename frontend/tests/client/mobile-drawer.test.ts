@@ -1,39 +1,8 @@
 // @vitest-environment happy-dom
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { createMemoryHistory } from "vue-router";
 
-import { createSiteApp } from "@/app";
-import { preloadSiteContent } from "@/composables/useSiteContent";
-import { preloadLocaleMessages } from "@/i18n";
-import { extractLocaleFromPath } from "@/router/localize";
-
-const mountAppAt = async (initialPath: string) => {
-  const { locale } = extractLocaleFromPath(initialPath);
-  const history = createMemoryHistory();
-
-  await Promise.all([preloadLocaleMessages(locale), preloadSiteContent(locale)]);
-
-  const { router, i18n } = createSiteApp({
-    initialLocale: locale,
-    history,
-  });
-
-  await preloadLocaleMessages(locale, i18n);
-  await router.push(initialPath);
-  await router.isReady();
-
-  const { default: App } = await import("@/App.vue");
-  const wrapper = mount(App, {
-    attachTo: document.body,
-    global: {
-      plugins: [router, i18n],
-    },
-  });
-
-  await flushPromises();
-  return { wrapper, router, i18n };
-};
+import { mountAppAt } from "./helpers";
 
 describe("header navigation, compact locale switcher, and accessible mobile dialog drawer", () => {
   beforeEach(() => {
@@ -48,7 +17,7 @@ describe("header navigation, compact locale switcher, and accessible mobile dial
   });
 
   it("opens the mobile drawer with dialog ARIA semantics, locks body scroll, moves focus in, and closes on Escape returning focus to the toggle", async () => {
-    const { wrapper } = await mountAppAt("/");
+    const { wrapper } = await mountAppAt("/", { attachToBody: true });
 
     const toggleBtn = wrapper.find("button.menu-toggle");
     expect(toggleBtn.exists()).toBe(true);

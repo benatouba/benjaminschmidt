@@ -1,37 +1,16 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { Window } from "happy-dom";
 import { describe, expect, it } from "vitest";
 
-const FRONTEND_DIR = resolve(import.meta.dirname, "../..");
-const REPO_ROOT = resolve(FRONTEND_DIR, "..");
-const DIST_DIR = resolve(FRONTEND_DIR, "dist");
-const SITE_ORIGIN = "https://benrlschmidt.de";
-
-const LOCALES = ["en", "de", "es"] as const;
-type Locale = (typeof LOCALES)[number];
-
-const localizePath = (basePath: string, locale: Locale): string => {
-  if (locale === "en") {
-    return basePath;
-  }
-
-  return basePath === "/" ? `/${locale}` : `/${locale}${basePath}`;
-};
-
-const htmlFilePathForRoute = (routePath: string): string => {
-  if (routePath === "/") {
-    return resolve(DIST_DIR, "index.html");
-  }
-
-  return resolve(DIST_DIR, routePath.replace(/^\/+/, ""), "index.html");
-};
-
-const parseHtml = (html: string) => {
-  const window = new Window({ url: SITE_ORIGIN });
-  window.document.write(html);
-  return window.document;
-};
+import {
+  DIST_DIR,
+  FRONTEND_DIR,
+  LOCALES,
+  REPO_ROOT,
+  htmlFilePathForRoute,
+  localizePath,
+  parseHtml,
+} from "./helpers";
 
 const readPngDimensions = (filePath: string): { width: number; height: number } => {
   const buf = readFileSync(filePath);

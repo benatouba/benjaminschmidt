@@ -1,12 +1,8 @@
 // @vitest-environment happy-dom
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createMemoryHistory } from "vue-router";
 
-import { createSiteApp } from "@/app";
-import { preloadSiteContent } from "@/composables/useSiteContent";
-import { preloadLocaleMessages } from "@/i18n";
-import { extractLocaleFromPath } from "@/router/localize";
+import { mountAppAt } from "./helpers";
 
 const mockMatchMedia = (prefersDark: boolean) => {
   const listeners = new Set<(event: MediaQueryListEvent) => void>();
@@ -41,32 +37,6 @@ const mockMatchMedia = (prefersDark: boolean) => {
       }
     },
   };
-};
-
-const mountAppAt = async (initialPath: string) => {
-  const { locale } = extractLocaleFromPath(initialPath);
-  const history = createMemoryHistory();
-
-  await Promise.all([preloadLocaleMessages(locale), preloadSiteContent(locale)]);
-
-  const { router, i18n } = createSiteApp({
-    initialLocale: locale,
-    history,
-  });
-
-  await preloadLocaleMessages(locale, i18n);
-  await router.push(initialPath);
-  await router.isReady();
-
-  const { default: App } = await import("@/App.vue");
-  const wrapper = mount(App, {
-    global: {
-      plugins: [router, i18n],
-    },
-  });
-
-  await flushPromises();
-  return { wrapper, router, i18n };
 };
 
 describe("system-aware light/dark theme toggle", () => {

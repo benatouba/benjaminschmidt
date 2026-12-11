@@ -1,3 +1,5 @@
+import { CANONICAL_NAME, EXTERNAL_PROFILES, PUBLIC_EMAIL } from "@/data/identity";
+
 import type { SiteContent } from "@/types/site";
 
 export const messages = {
@@ -19,7 +21,7 @@ export const messages = {
     projects: "Projekte",
     contact: "Kontakt",
     consulting: "Beratung",
-    services: "Forschungsschwerpunkte",
+    researchFocus: "Forschungsschwerpunkte",
     garden: "Garten",
     ariaLabel: "Hauptnavigation",
   },
@@ -143,7 +145,7 @@ export const messages = {
       Personal: "Persönlich",
     },
   },
-  services: {
+  researchFocus: {
     kicker: "Forschungsschwerpunkte",
     heading: "Expertisefelder",
     copy: "Drei eng verbundene Stränge ziehen sich durch meine Arbeit: regionale Klimamodellierung, das Engineering von Klimadaten und die wissenschaftliche Software, die beides nutzbar macht.",
@@ -192,7 +194,7 @@ export const messages = {
     location: "Berlin, Deutschland",
     builtWith: "Erstellt mit Vue 3 und TypeScript.",
     tagline:
-      "Klimawissenschaftler | Regionale Klimamodellierung, Downscaling und wissenschaftliche Datensysteme",
+      "Klimawissenschaftler · Regionale Klimamodellierung, Downscaling und wissenschaftliche Datensysteme",
     legalAriaLabel: "Rechtliche Hinweise",
     legal: {
       impressum: "Impressum",
@@ -262,17 +264,17 @@ export const content: SiteContent = {
     { label: "nav.cv", to: "/cv" },
     { label: "nav.consulting", to: "/consulting" },
     { label: "nav.contact", to: "/contact" },
-    { label: "nav.garden", to: "https://garden.benrlschmidt.de", external: true },
+    { label: "nav.garden", to: EXTERNAL_PROFILES.digitalGarden, external: true },
   ],
   profile: {
-    name: "Dr. Benjamin Schmidt",
+    name: CANONICAL_NAME,
     headline:
       "Wissenschaftlicher Mitarbeiter (Postdoc), BTU Cottbus-Senftenberg · Atmosphärische Prozesse & Regionale Klimamodellierung",
     location: "Berlin, Deutschland",
     address: "10589 Berlin-Charlottenburg",
     phone: "Kontakt bitte per E-Mail",
-    email: "benjamin.schmidt@b-tu.de",
-    orcid: "https://orcid.org/0000-0002-9669-3360",
+    email: PUBLIC_EMAIL,
+    orcid: EXTERNAL_PROFILES.orcid,
     summary:
       "Ich bin Klimawissenschaftler (Dr. rer. nat., Technische Universität Berlin) und Wissenschaftlicher Mitarbeiter (Postdoc) am Fachgebiet Atmosphärische Prozesse der Brandenburgischen Technischen Universität Cottbus-Senftenberg (BTU). Meine Forschung nutzt WRF und COSMO-CLM für regionale Klimamodellierung und dynamisches Downscaling in beobachtungsarmen und sich schnell verändernden Regionen – vom Galápagos-Archipel (DFG FOR 5938 GArua) über das Tibet-Plateau bis Berlin-Brandenburg.",
     interests: [
@@ -332,7 +334,7 @@ export const content: SiteContent = {
       title: "Wissenschaftlicher Mitarbeiter (Postdoc)",
       institution:
         "Brandenburgische Technische Universität Cottbus-Senftenberg, Fachgebiet Atmosphärische Prozesse",
-      institutionUrl: "https://www.b-tu.de/fg-meteorologie/",
+      institutionUrl: EXTERNAL_PROFILES.btuChair,
       location: "Cottbus",
       description:
         "Postdoc-Forschung in der regionalen Atmosphärenmodellierung und im dynamischen Downscaling zu skalenübergreifenden Wolken- und Niederschlagsprozessen über dem Galápagos-Archipel in der DFG-Forschungsgruppe FOR 5938 (GArua).",
@@ -419,7 +421,7 @@ export const content: SiteContent = {
       ],
     },
   ],
-  publicationInsights: [
+  publicationSummaries: [
     {
       slug: "galapagos-downscaling",
       title:
@@ -589,7 +591,7 @@ export const content: SiteContent = {
         "Prozessdiagnostik zur Kopplung von synoptischer Zirkulation, Passatwinden, Topographie und Hochlandfeuchte",
         "Systematische Validierung gegen Insel-Stationsbeobachtungen und satellitengestützte Wolkenprodukte",
       ],
-      link: "https://www.b-tu.de/fg-meteorologie/",
+      link: EXTERNAL_PROFILES.btuChair,
     },
     {
       name: "DARWIN Klimadaten-Engineering",
@@ -700,35 +702,35 @@ export const content: SiteContent = {
   externalProfiles: [
     {
       label: "ORCID",
-      href: "https://orcid.org/0000-0002-9669-3360",
+      href: EXTERNAL_PROFILES.orcid,
       icon: "mdi-account-badge-outline",
       description: "Persistente Forschungsidentität und Publikationsverzeichnis.",
       category: "Academic",
     },
     {
       label: "Google Scholar",
-      href: "https://scholar.google.de/citations?hl=de&user=cRAeTxYAAAAJ",
+      href: EXTERNAL_PROFILES.googleScholar,
       icon: "mdi-school-outline",
       description: "Publikationsverzeichnis und Zitationen.",
       category: "Academic",
     },
     {
       label: "GitHub",
-      href: "https://github.com/benatouba/",
+      href: EXTERNAL_PROFILES.github,
       icon: "mdi-github",
       description: "Forschungssoftware, Analysecode und Open-Source-Beiträge.",
       category: "Code",
     },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/dr-benjamin-schmidt/",
+      href: EXTERNAL_PROFILES.linkedin,
       icon: "mdi-linkedin",
       description: "Berufliches Profil und Stationen.",
       category: "Professional",
     },
     {
       label: "BTU Fachgebiet Atmosphärische Prozesse",
-      href: "https://www.b-tu.de/fg-meteorologie/",
+      href: EXTERNAL_PROFILES.btuChair,
       icon: "mdi-web",
       description:
         "Fachgebietsseite an der Brandenburgischen Technischen Universität Cottbus-Senftenberg.",
@@ -736,14 +738,14 @@ export const content: SiteContent = {
     },
     {
       label: "Digitaler Garten",
-      href: "https://garden.benrlschmidt.de",
+      href: EXTERNAL_PROFILES.digitalGarden,
       icon: "mdi-sprout-outline",
       description:
         "Öffentliche Arbeitsnotizen zu Klimawissenschaft, wissenschaftlichem Rechnen, NixOS und Forschungsworkflows.",
       category: "Personal",
     },
   ],
-  services: [
+  researchFocus: [
     {
       title: "Regionale Klimamodellierung und Downscaling",
       icon: "mdi-weather-partly-cloudy",
@@ -787,7 +789,7 @@ export const content: SiteContent = {
     {
       name: "Brandenburgische Technische Universität Cottbus-Senftenberg",
       note: "Postdoc-Forschung am Fachgebiet Atmosphärische Prozesse zu skalenübergreifenden Wolken- und Niederschlagsprozessen auf Galápagos (DFG FOR 5938 GArua).",
-      url: "https://www.b-tu.de/fg-meteorologie/",
+      url: EXTERNAL_PROFILES.btuChair,
     },
     {
       name: "Technische Universität Berlin",
@@ -837,55 +839,17 @@ export const content: SiteContent = {
       "Reporting-Pipelines von Rohdaten aus Station und Boden bis zum Kundendokument",
       "Wissenschaftliche Qualitätsstandards in Produkt und Analytik",
     ],
-    link: "https://alganize.de",
+    link: EXTERNAL_PROFILES.alganize,
   },
   consultingClients: [
     {
       name: "Alganize GmbH",
       note: "Chief Scientific Officer für wissenschaftliche Strategie, Klima- und Bodenintelligenz-Scoring sowie automatisierte Reporting-Pipelines.",
-      url: "https://alganize.de",
+      url: EXTERNAL_PROFILES.alganize,
     },
     {
       name: "farm-food-climate",
       note: "Angewandte Klima- und Datenanalyse in einem stakeholder-getriebenen Nachhaltigkeitskontext.",
-    },
-  ],
-  contactLinks: [
-    {
-      label: "E-Mail",
-      href: "mailto:benjamin.schmidt@b-tu.de",
-      icon: "mdi-email-outline",
-      sublabel: "Direkter Kontakt für Kooperationen und Anfragen",
-    },
-    {
-      label: "ORCID",
-      href: "https://orcid.org/0000-0002-9669-3360",
-      icon: "mdi-account-badge-outline",
-      sublabel: "Publikations- und Forschungsverzeichnis",
-    },
-    {
-      label: "Google Scholar",
-      href: "https://scholar.google.de/citations?hl=de&user=cRAeTxYAAAAJ",
-      icon: "mdi-school-outline",
-      sublabel: "Zitationen und Forschungsbilanz",
-    },
-    {
-      label: "GitHub",
-      href: "https://github.com/benatouba/",
-      icon: "mdi-github",
-      sublabel: "Forschungssoftware und Analysecode",
-    },
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/dr-benjamin-schmidt/",
-      icon: "mdi-linkedin",
-      sublabel: "Berufliches Profil",
-    },
-    {
-      label: "BTU Fachgebiet Atmosphärische Prozesse",
-      href: "https://www.b-tu.de/fg-meteorologie/",
-      icon: "mdi-web",
-      sublabel: "Brandenburgische Technische Universität Cottbus-Senftenberg",
     },
   ],
 };

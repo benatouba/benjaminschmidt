@@ -1,53 +1,21 @@
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { Window } from "happy-dom";
 import { describe, expect, it } from "vitest";
 
-const DIST_DIR = resolve(import.meta.dirname, "../../dist");
-const SITE_ORIGIN = "https://benrlschmidt.de";
-const PUBLIC_CONTACT_EMAIL = "benjamin.schmidt@b-tu.de";
+import {
+  DIST_DIR,
+  LOCALES,
+  PUBLIC_CONTACT_EMAIL,
+  SITE_ORIGIN,
+  collectFilesWithExtension,
+  extractJsonLdBlocks,
+  htmlFilePathForRoute,
+  localizePath,
+  parseHtml,
+} from "./helpers";
+import type { Locale } from "./helpers";
+
 const FORBIDDEN_EMAILS = ["benjaminschmidt88@gmail.com", "b.schmidt@alganize.de"] as const;
-
-const LOCALES = ["en", "de", "es"] as const;
-type Locale = (typeof LOCALES)[number];
-
-const localizePath = (basePath: string, locale: Locale): string => {
-  if (locale === "en") {
-    return basePath;
-  }
-
-  return basePath === "/" ? `/${locale}` : `/${locale}${basePath}`;
-};
-
-const htmlFilePathForRoute = (routePath: string): string => {
-  if (routePath === "/") {
-    return resolve(DIST_DIR, "index.html");
-  }
-
-  return resolve(DIST_DIR, routePath.replace(/^\/+/, ""), "index.html");
-};
-
-const collectFilesWithExtension = (dir: string, ext: string): string[] => {
-  const results: string[] = [];
-
-  for (const entry of readdirSync(dir)) {
-    const fullPath = resolve(dir, entry);
-    const stats = statSync(fullPath);
-    if (stats.isDirectory()) {
-      results.push(...collectFilesWithExtension(fullPath, ext));
-    } else if (fullPath.endsWith(ext)) {
-      results.push(fullPath);
-    }
-  }
-
-  return results;
-};
-
-const parseHtml = (html: string) => {
-  const window = new Window({ url: SITE_ORIGIN });
-  window.document.write(html);
-  return window.document;
-};
 
 describe("public contact, canonical identity, BTU PostDoc, and legal compliance", () => {
   it("purges private Gmail and Alganize email from all built HTML and JS assets and uses benjamin.schmidt@b-tu.de everywhere", () => {
@@ -167,7 +135,17 @@ describe("public contact, canonical identity, BTU PostDoc, and legal compliance"
   });
 
   it("emits valid ProfilePage / Person JSON-LD with Canonical Identity, alternateName, BTU worksFor, TU Berlin alumniOf, portrait image, and sameAs links", () => {
-    const routesToCheck = ["/", "/de", "/es", "/cv", "/de/cv", "/es/cv", "/contact"] as const;
+    const routesToCheck = [
+      "/",
+      "/de",
+      "/es",
+      "/cv",
+      "/de/cv",
+      "/es/cv",
+      "/contact",
+      "/de/contact",
+      "/es/contact",
+    ] as const;
 
     for (const routePath of routesToCheck) {
       const expectedLocale: Locale = routePath.startsWith("/de")
@@ -176,14 +154,8 @@ describe("public contact, canonical identity, BTU PostDoc, and legal compliance"
           ? "es"
           : "en";
       const doc = parseHtml(readFileSync(htmlFilePathForRoute(routePath), "utf8"));
-      const jsonLdScripts = Array.from(doc.querySelectorAll('script[type="application/ld+json"]'));
-
-      expect(jsonLdScripts.length, `Expected JSON-LD script on ${routePath}`).toBeGreaterThan(0);
-
-      const parsedBlocks = jsonLdScripts.map((script) => {
-        const raw = script.textContent?.trim() ?? "";
-        return JSON.parse(raw) as Record<string, unknown>;
-      });
+      const parsedBlocks = extractJsonLdBlocks(doc);
+      expect(parsedBlocks.length, `Expected JSON-LD script on ${routePath}`).toBeGreaterThan(0);
 
       const profilePage = parsedBlocks.find((block) => block["@type"] === "ProfilePage");
       expect(profilePage, `Expected ProfilePage JSON-LD on ${routePath}`).toBeDefined();
@@ -237,6 +209,56 @@ describe("public contact, canonical identity, BTU PostDoc, and legal compliance"
       expect(sameAs).toContain("https://github.com/benatouba");
       expect(sameAs).toContain("https://www.linkedin.com/in/dr-benjamin-schmidt/");
       expect(sameAs).toContain("https://www.b-tu.de/fg-meteorologie/");
+    }
+  });
+
+  it("emits route-appropriate JSON-LD (CollectionPage, WebPage, ScholarlyArticle) without ProfilePage on non-profile routes", () => {
+    const personId = `${SITE_ORIGIN}/#person`;
+
+    for (const locale of LOCALES) {
+      // Collection routes emit CollectionPage referencing #person and no ProfilePage
+      for (const basePath of ["/publications", "/projects"] as const) {
+        const routePath = localizePath(basePath, locale);
+        const doc = parseHtml(readFileSync(htmlFilePathForRoute(routePath), "utf8"));
+        const blocks = extractJsonLdBlocks(doc);
+
+        expect(blocks.length, `Expected single JSON-LD block on ${routePath}`).toBe(1);
+        expect(blocks.some((block) => block["@type"] === "ProfilePage")).toBe(false);
+        expect(blocks[0]?.["@type"]).toBe("CollectionPage");
+        expect(blocks[0]?.url).toBe(`${SITE_ORIGIN}${routePath}`);
+        expect(blocks[0]?.inLanguage).toBe(locale);
+        expect(blocks[0]?.about).toEqual({ "@id": personId });
+      }
+
+      // Consulting emits WebPage referencing #person and no ProfilePage
+      const consultingPath = localizePath("/consulting", locale);
+      const consultingDoc = parseHtml(readFileSync(htmlFilePathForRoute(consultingPath), "utf8"));
+      const consultingBlocks = extractJsonLdBlocks(consultingDoc);
+      expect(consultingBlocks.length, `Expected single JSON-LD block on ${consultingPath}`).toBe(1);
+      expect(consultingBlocks.some((block) => block["@type"] === "ProfilePage")).toBe(false);
+      expect(consultingBlocks[0]?.["@type"]).toBe("WebPage");
+      expect(consultingBlocks[0]?.about).toEqual({ "@id": personId });
+
+      // Legal routes emit WebPage and never ProfilePage
+      for (const basePath of ["/impressum", "/privacy", "/terms"] as const) {
+        const routePath = localizePath(basePath, locale);
+        const doc = parseHtml(readFileSync(htmlFilePathForRoute(routePath), "utf8"));
+        const blocks = extractJsonLdBlocks(doc);
+
+        expect(blocks.length, `Expected single JSON-LD block on ${routePath}`).toBe(1);
+        expect(blocks.some((block) => block["@type"] === "ProfilePage")).toBe(false);
+        expect(blocks[0]?.["@type"]).toBe("WebPage");
+        expect(blocks[0]?.url).toBe(`${SITE_ORIGIN}${routePath}`);
+        expect(blocks[0]?.inLanguage).toBe(locale);
+      }
+
+      // Publication Summary routes emit ScholarlyArticle ONLY (never ProfilePage)
+      const pubPath = localizePath("/publications/galapagos-downscaling", locale);
+      const pubDoc = parseHtml(readFileSync(htmlFilePathForRoute(pubPath), "utf8"));
+      const pubBlocks = extractJsonLdBlocks(pubDoc);
+      expect(pubBlocks.length, `Expected ScholarlyArticle-only JSON-LD on ${pubPath}`).toBe(1);
+      expect(pubBlocks[0]?.["@type"]).toBe("ScholarlyArticle");
+      expect(pubBlocks.some((block) => block["@type"] === "ProfilePage")).toBe(false);
     }
   });
 

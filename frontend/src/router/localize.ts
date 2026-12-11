@@ -1,8 +1,9 @@
+import { SITE_ORIGIN } from "@/data/identity";
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES, isAppLocale } from "@/i18n";
 
 import type { AppLocale } from "@/i18n";
 
-export const SITE_ORIGIN = "https://benrlschmidt.de";
+export { SITE_ORIGIN };
 
 export const OG_LOCALE_BY_LANG: Record<AppLocale, string> = {
   en: "en_US",

@@ -4,21 +4,21 @@ import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
-import type { PublicationInsight } from "@/types/site";
+import type { PublicationSummary } from "@/types/site";
 
 const props = defineProps<{
-  insight: PublicationInsight;
+  summary: PublicationSummary;
 }>();
 
 const { t } = useI18n({ useScope: "global" });
 const { localizedPath } = useLocalizedPath();
 
 const doiHref = computed(() =>
-  props.insight.doi ? `https://doi.org/${props.insight.doi}` : undefined,
+  props.summary.doi ? `https://doi.org/${props.summary.doi}` : undefined,
 );
-const publicationHref = computed(() => props.insight.link ?? doiHref.value);
+const publicationHref = computed(() => props.summary.link ?? doiHref.value);
 const showDoiLink = computed(() =>
-  Boolean(props.insight.link && doiHref.value && props.insight.link !== doiHref.value),
+  Boolean(props.summary.link && doiHref.value && props.summary.link !== doiHref.value),
 );
 </script>
 
@@ -31,17 +31,17 @@ const showDoiLink = computed(() =>
           {{ t("publicationDetail.backToPublications") }}
         </RouterLink>
         <p class="detail-meta">
-          <span>{{ insight.outlet }}</span>
+          <span>{{ summary.outlet }}</span>
           <span aria-hidden="true"> · </span>
-          <time :datetime="insight.published">{{ insight.published }}</time>
+          <time :datetime="summary.published">{{ summary.published }}</time>
         </p>
-        <p v-if="insight.authors" class="detail-authors">
-          {{ insight.authors }}
+        <p v-if="summary.authors" class="detail-authors">
+          {{ summary.authors }}
         </p>
-        <div v-if="insight.doi" class="detail-badges">
-          <span class="doi-badge">{{ t("publications.doi") }} {{ insight.doi }}</span>
+        <div v-if="summary.doi" class="detail-badges">
+          <span class="doi-badge">{{ t("publications.doi") }} {{ summary.doi }}</span>
         </div>
-        <p class="detail-summary">{{ insight.summary }}</p>
+        <p class="detail-summary">{{ summary.summary }}</p>
 
         <div class="detail-links">
           <a
@@ -69,7 +69,7 @@ const showDoiLink = computed(() =>
         <article class="detail-card">
           <h2 class="card-kicker">{{ t("publicationDetail.mainFindings") }}</h2>
           <ul class="detail-list">
-            <li v-for="finding in insight.findings" :key="finding">
+            <li v-for="finding in summary.findings" :key="finding">
               {{ finding }}
             </li>
           </ul>
@@ -77,21 +77,21 @@ const showDoiLink = computed(() =>
 
         <article class="detail-card">
           <h2 class="card-kicker">{{ t("publicationDetail.whyItMatters") }}</h2>
-          <p class="detail-copy">{{ insight.whyItMatters }}</p>
+          <p class="detail-copy">{{ summary.whyItMatters }}</p>
         </article>
 
         <article class="detail-card">
           <h2 class="card-kicker">
             {{ t("publicationDetail.takeaway") }}
           </h2>
-          <p class="detail-copy">{{ insight.takeaway }}</p>
+          <p class="detail-copy">{{ summary.takeaway }}</p>
         </article>
       </div>
 
-      <div v-if="insight.metrics.length" class="metrics-card">
+      <div v-if="summary.metrics.length" class="metrics-card">
         <h2 class="card-kicker">{{ t("publicationDetail.keyMetrics") }}</h2>
         <div class="metrics-grid">
-          <span v-for="metric in insight.metrics" :key="metric" class="metric-chip">{{
+          <span v-for="metric in summary.metrics" :key="metric" class="metric-chip">{{
             metric
           }}</span>
         </div>

@@ -1,13 +1,7 @@
-import { SITE_ORIGIN } from "@/router/localize";
+import { ALTERNATE_NAMES, CANONICAL_NAME, PERSON_ID, SITE_ORIGIN } from "@/data/identity";
 
 import type { AppLocale } from "@/i18n";
-import type { PublicationInsight } from "@/types/site";
-
-export const CANONICAL_AUTHOR_NAME = "Dr. Benjamin Schmidt";
-export const CANONICAL_ALTERNATE_NAMES = [
-  "Ben Schmidt",
-  "Benjamin Rasmus Leander Schmidt",
-] as const;
+import type { PublicationSummary } from "@/types/site";
 
 const AUTHOR_PAIR_RE = /[^,]+,\s*(?:\p{Lu}\.\s*)+/gu;
 const CANONICAL_AUTHOR_MATCH_RE =
@@ -23,19 +17,19 @@ const buildCanonicalAuthorNode = (
   orcidUrl: string,
   citationAlias?: string,
 ): Record<string, unknown> => {
-  const alternateNames: string[] = [...CANONICAL_ALTERNATE_NAMES];
+  const alternateNames: string[] = [...ALTERNATE_NAMES];
   if (
     citationAlias &&
     !alternateNames.includes(citationAlias) &&
-    citationAlias !== CANONICAL_AUTHOR_NAME
+    citationAlias !== CANONICAL_NAME
   ) {
     alternateNames.push(citationAlias);
   }
 
   return {
     "@type": "Person",
-    "@id": `${SITE_ORIGIN}/#person`,
-    name: CANONICAL_AUTHOR_NAME,
+    "@id": PERSON_ID,
+    name: CANONICAL_NAME,
     alternateName: alternateNames,
     url: SITE_ORIGIN,
     sameAs: orcidUrl,
@@ -96,7 +90,7 @@ const extractThesisInstitution = (outlet: string): string => {
 };
 
 export interface BuildScholarlyArticleInput {
-  insight: PublicationInsight;
+  summary: PublicationSummary;
   locale: AppLocale;
   canonicalUrl: string;
   orcidUrl: string;
@@ -105,8 +99,8 @@ export interface BuildScholarlyArticleInput {
 export const buildScholarlyArticleJsonLd = (
   input: BuildScholarlyArticleInput,
 ): Record<string, unknown> => {
-  const { insight, locale, canonicalUrl, orcidUrl } = input;
-  const doiUrl = insight.doi ? `https://doi.org/${insight.doi}` : undefined;
+  const { summary, locale, canonicalUrl, orcidUrl } = input;
+  const doiUrl = summary.doi ? `https://doi.org/${summary.doi}` : undefined;
 
   const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -118,48 +112,48 @@ export const buildScholarlyArticleJsonLd = (
       "@id": canonicalUrl,
     },
     inLanguage: locale,
-    headline: insight.title,
-    name: insight.title,
-    description: insight.oneLiner,
-    abstract: insight.summary,
-    datePublished: insight.published,
-    author: buildAuthorNodes(insight.authors, orcidUrl),
-    keywords: insight.tags,
+    headline: summary.title,
+    name: summary.title,
+    description: summary.oneLiner,
+    abstract: summary.summary,
+    datePublished: summary.published,
+    author: buildAuthorNodes(summary.authors, orcidUrl),
+    keywords: summary.tags,
   };
 
-  if (insight.kind === "Journal") {
+  if (summary.kind === "Journal") {
     jsonLd.isPartOf = {
       "@type": "Periodical",
-      name: insight.outlet,
+      name: summary.outlet,
     };
-  } else if (insight.kind === "Thesis") {
+  } else if (summary.kind === "Thesis") {
     jsonLd.publisher = {
       "@type": "CollegeOrUniversity",
-      name: extractThesisInstitution(insight.outlet),
+      name: extractThesisInstitution(summary.outlet),
     };
   } else {
     jsonLd.publisher = {
       "@type": "Organization",
-      name: insight.outlet,
+      name: summary.outlet,
     };
   }
 
-  if (insight.doi && doiUrl) {
+  if (summary.doi && doiUrl) {
     jsonLd.identifier = {
       "@type": "PropertyValue",
       propertyID: "DOI",
-      value: insight.doi,
+      value: summary.doi,
       url: doiUrl,
     };
     jsonLd.sameAs = doiUrl;
-  } else if (insight.link) {
+  } else if (summary.link) {
     jsonLd.identifier = {
       "@type": "PropertyValue",
       propertyID: "URL",
-      value: insight.link,
-      url: insight.link,
+      value: summary.link,
+      url: summary.link,
     };
-    jsonLd.sameAs = insight.link;
+    jsonLd.sameAs = summary.link;
   }
 
   return jsonLd;

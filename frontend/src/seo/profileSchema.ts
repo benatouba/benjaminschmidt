@@ -1,13 +1,16 @@
 import profilePortraitAsset from "@/assets/cv-profile-pro-384.webp";
-import { SITE_ORIGIN } from "@/router/localize";
+import {
+  ALTERNATE_NAMES,
+  BTU_ORGANIZATION,
+  CANONICAL_NAME,
+  EXTERNAL_PROFILES,
+  PERSON_ID,
+  PUBLIC_EMAIL,
+  SITE_ORIGIN,
+} from "@/data/identity";
 
 import type { AppLocale } from "@/i18n";
 import type { SiteContent } from "@/types/site";
-
-export const CANONICAL_PERSON_ID = `${SITE_ORIGIN}/#person`;
-export const CANONICAL_IDENTITY_NAME = "Dr. Benjamin Schmidt";
-export const PUBLIC_CONTACT_EMAIL = "benjamin.schmidt@b-tu.de";
-export const BTU_CHAIR_URL = "https://www.b-tu.de/fg-meteorologie/";
 
 const JOB_TITLE_BY_LOCALE: Record<AppLocale, string> = {
   en: "Postdoctoral Researcher in Atmospheric Processes",
@@ -39,39 +42,29 @@ export const buildProfilePageJsonLd = (input: ProfilePageSchemaInput): Record<st
     inLanguage: locale,
     mainEntity: {
       "@type": "Person",
-      "@id": CANONICAL_PERSON_ID,
-      name: CANONICAL_IDENTITY_NAME,
+      "@id": PERSON_ID,
+      name: CANONICAL_NAME,
       givenName: "Benjamin",
       familyName: "Schmidt",
       honorificPrefix: "Dr. rer. nat.",
-      alternateName: ["Ben Schmidt", "Benjamin Rasmus Leander Schmidt"],
+      alternateName: [...ALTERNATE_NAMES],
       jobTitle: JOB_TITLE_BY_LOCALE[locale],
       description: content.profile.summary,
       url: SITE_ORIGIN,
       image: toAbsoluteUrl(profilePortraitAsset),
-      email: PUBLIC_CONTACT_EMAIL,
+      email: PUBLIC_EMAIL,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Berlin",
         addressCountry: "DE",
       },
-      affiliation: {
-        "@type": "CollegeOrUniversity",
-        name: "Brandenburg University of Technology Cottbus-Senftenberg",
-        alternateName: "BTU Cottbus-Senftenberg",
-        url: BTU_CHAIR_URL,
-      },
+      affiliation: { ...BTU_ORGANIZATION },
       worksFor: [
-        {
-          "@type": "CollegeOrUniversity",
-          name: "Brandenburg University of Technology Cottbus-Senftenberg",
-          alternateName: "BTU Cottbus-Senftenberg",
-          url: BTU_CHAIR_URL,
-        },
+        { ...BTU_ORGANIZATION },
         {
           "@type": "Organization",
           name: "Alganize GmbH",
-          url: "https://alganize.de",
+          url: EXTERNAL_PROFILES.alganize,
         },
       ],
       alumniOf: [
@@ -102,11 +95,11 @@ export const buildProfilePageJsonLd = (input: ProfilePageSchemaInput): Record<st
       ],
       knowsLanguage: ["en", "de", "es"],
       sameAs: [
-        "https://orcid.org/0000-0002-9669-3360",
-        "https://scholar.google.de/citations?hl=de&user=cRAeTxYAAAAJ",
-        "https://github.com/benatouba",
-        "https://www.linkedin.com/in/dr-benjamin-schmidt/",
-        BTU_CHAIR_URL,
+        EXTERNAL_PROFILES.orcid,
+        EXTERNAL_PROFILES.googleScholar,
+        EXTERNAL_PROFILES.github,
+        EXTERNAL_PROFILES.linkedin,
+        EXTERNAL_PROFILES.btuChair,
       ],
     },
   };

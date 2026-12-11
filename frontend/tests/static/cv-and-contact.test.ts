@@ -1,81 +1,18 @@
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { mdiHelpCircleOutline } from "@mdi/js";
-import { Window } from "happy-dom";
 import { describe, expect, it } from "vitest";
 
-const DIST_DIR = resolve(import.meta.dirname, "../../dist");
-const SITE_ORIGIN = "https://benrlschmidt.de";
-
-const collectFilesWithExtension = (dir: string, ext: string): string[] => {
-  const results: string[] = [];
-
-  for (const entry of readdirSync(dir)) {
-    const fullPath = resolve(dir, entry);
-    const stats = statSync(fullPath);
-    if (stats.isDirectory()) {
-      results.push(...collectFilesWithExtension(fullPath, ext));
-    } else if (fullPath.endsWith(ext)) {
-      results.push(fullPath);
-    }
-  }
-
-  return results;
-};
-
-const LOCALES = ["en", "de", "es"] as const;
-type Locale = (typeof LOCALES)[number];
-
-const localizePath = (basePath: string, locale: Locale): string => {
-  if (locale === "en") {
-    return basePath;
-  }
-
-  return basePath === "/" ? `/${locale}` : `/${locale}${basePath}`;
-};
-
-const htmlFilePathForRoute = (routePath: string): string => {
-  if (routePath === "/") {
-    return resolve(DIST_DIR, "index.html");
-  }
-
-  return resolve(DIST_DIR, routePath.replace(/^\/+/, ""), "index.html");
-};
-
-const parseRouteDocument = (routePath: string) => {
-  const html = readFileSync(htmlFilePathForRoute(routePath), "utf8");
-  const window = new Window({ url: `${SITE_ORIGIN}${routePath}` });
-  window.document.write(html);
-  return window.document;
-};
-
-const assertCleanHeadingHierarchy = (doc: Document, routePath: string) => {
-  const headings = Array.from(doc.querySelectorAll("h1, h2, h3, h4, h5, h6"));
-  const h1s = headings.filter((el) => el.tagName === "H1");
-
-  expect(h1s.length, `Expected exactly one <h1> on ${routePath}`).toBe(1);
-  expect(headings[0]?.tagName, `Expected first heading to be <h1> on ${routePath}`).toBe("H1");
-
-  let previousLevel = 1;
-  for (let index = 1; index < headings.length; index += 1) {
-    const heading = headings[index]!;
-    const level = Number(heading.tagName.slice(1));
-    expect(
-      level,
-      `Heading level skipped on ${routePath}: ${headings[index - 1]?.tagName} -> ${heading.tagName}`,
-    ).toBeLessThanOrEqual(previousLevel + 1);
-    previousLevel = level;
-  }
-
-  const h1Text = h1s[0]?.textContent?.trim() ?? "";
-  const firstH2 = headings.find((el) => el.tagName === "H2");
-  if (firstH2) {
-    expect(
-      firstH2.textContent?.trim(),
-      `Expected no duplicate adjacent H2 repeating H1 on ${routePath}`,
-    ).not.toBe(h1Text);
-  }
-};
+import {
+  DIST_DIR,
+  LOCALES,
+  assertCleanHeadingHierarchy,
+  collectFilesWithExtension,
+  htmlFilePathForRoute,
+  localizePath,
+  parseRouteDocument,
+} from "./helpers";
+import type { Locale } from "./helpers";
 
 describe("unified CV (/cv) and consolidated Contact (/contact)", () => {
   it("renders a single H1, unbroken heading hierarchy, complete chronological Appointments, education, honors, certifications, and Research Collaborations on /cv across EN, DE, and ES", () => {
@@ -236,7 +173,7 @@ describe("unified CV (/cv) and consolidated Contact (/contact)", () => {
     const requiredProfileHrefs = [
       "https://orcid.org/0000-0002-9669-3360",
       "https://scholar.google.de/citations?hl=de&user=cRAeTxYAAAAJ",
-      "https://github.com/benatouba/",
+      "https://github.com/benatouba",
       "https://www.linkedin.com/in/dr-benjamin-schmidt/",
       "https://www.b-tu.de/fg-meteorologie/",
       "https://garden.benrlschmidt.de",

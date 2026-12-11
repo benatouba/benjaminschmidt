@@ -1,15 +1,21 @@
 import { createMemoryHistory, createRouter, createWebHistory } from "vue-router";
 import type { Router, RouterHistory } from "vue-router";
 
-import { preloadLegalDocuments } from "@/composables/useLegalDocument";
-import { getLoadedSiteContent, preloadSiteContent } from "@/composables/useSiteContent";
-import { getLoadedLocaleMessages, normalizeLocaleCode, preloadLocaleMessages } from "@/i18n";
-import { extractLocaleFromPath } from "@/router/localize";
+import { loadLegalDocuments } from "@/composables/useLegalDocument";
+import { getLoadedSiteContent, loadLocaleContent } from "@/composables/useSiteContent";
+import {
+  DEFAULT_LOCALE,
+  getLoadedLocaleMessages,
+  normalizeLocaleCode,
+  preloadLocaleMessages,
+  readLocalePreference,
+} from "@/i18n";
+import { extractLocaleFromPath, localizePath } from "@/router/localize";
 import { createLocalizedRoutes } from "@/router/routes";
 import { applyHeadToDocument, resolveRouteHead } from "@/seo/head";
 
 import type { LegalPageKey } from "@/data/legal/types";
-import type { AppI18n, AppLocale } from "@/i18n";
+import type { AppI18n } from "@/i18n";
 import type { RouteKey } from "@/router/routes";
 
 const CHUNK_LOAD_ERROR_RE =
@@ -20,16 +26,10 @@ export interface CreateSiteRouterOptions {
   i18n: AppI18n;
   history?: RouterHistory;
   isServer?: boolean;
-  onRouteResolved?: (context: {
-    locale: AppLocale;
-    routeKey: RouteKey;
-    basePath: string;
-    publicationSlug?: string;
-  }) => void;
 }
 
 export const createSiteRouter = (options: CreateSiteRouterOptions): Router => {
-  const { i18n, isServer = false, onRouteResolved } = options;
+  const { i18n, isServer = false } = options;
   const history = options.history ?? (isServer ? createMemoryHistory() : createWebHistory());
 
   const router = createRouter({
@@ -51,8 +51,8 @@ export const createSiteRouter = (options: CreateSiteRouterOptions): Router => {
 
     await Promise.all([
       preloadLocaleMessages(targetLocale, i18n),
-      preloadSiteContent(targetLocale),
-      legalPageKey ? preloadLegalDocuments(targetLocale) : Promise.resolve(),
+      loadLocaleContent(targetLocale),
+      legalPageKey ? loadLegalDocuments(targetLocale) : Promise.resolve(),
     ]);
 
     i18n.global.locale.value = targetLocale;
@@ -88,13 +88,6 @@ export const createSiteRouter = (options: CreateSiteRouterOptions): Router => {
         );
       }
     }
-
-    onRouteResolved?.({
-      locale,
-      routeKey,
-      basePath,
-      publicationSlug,
-    });
   });
 
   router.onError((error, to) => {
@@ -120,4 +113,21 @@ export const createSiteRouter = (options: CreateSiteRouterOptions): Router => {
   });
 
   return router;
+};
+
+export const applyPreferredLocaleRedirect = async (
+  router: Router,
+  location: Pick<Location, "pathname" | "search" | "hash">,
+): Promise<void> => {
+  if (typeof window === "undefined" || location.pathname !== "/") {
+    return;
+  }
+
+  const savedLocale = readLocalePreference();
+  if (!savedLocale || savedLocale === DEFAULT_LOCALE) {
+    return;
+  }
+
+  const target = `${localizePath("/", savedLocale)}${location.search}${location.hash}`;
+  await router.replace(target);
 };

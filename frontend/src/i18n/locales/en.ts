@@ -1,3 +1,5 @@
+import { CANONICAL_NAME, EXTERNAL_PROFILES, PUBLIC_EMAIL } from "@/data/identity";
+
 import type { SiteContent } from "@/types/site";
 
 export const messages = {
@@ -19,7 +21,7 @@ export const messages = {
     projects: "Projects",
     contact: "Contact",
     consulting: "Consulting",
-    services: "Research Focus",
+    researchFocus: "Research Focus",
     garden: "Garden",
     ariaLabel: "Main navigation",
   },
@@ -143,7 +145,7 @@ export const messages = {
       Personal: "Personal",
     },
   },
-  services: {
+  researchFocus: {
     kicker: "Research Focus",
     heading: "Areas of expertise",
     copy: "Three closely connected strands run through my work: regional climate modelling, the engineering of climate data, and the scientific software that makes both usable.",
@@ -192,7 +194,7 @@ export const messages = {
     location: "Berlin, Germany",
     builtWith: "Built with Vue 3 and TypeScript.",
     tagline:
-      "Climate Scientist | Regional Climate Modelling, Downscaling, and Scientific Data Systems",
+      "Climate Scientist · Regional Climate Modelling, Downscaling, and Scientific Data Systems",
     legalAriaLabel: "Legal information",
     legal: {
       impressum: "Impressum",
@@ -262,17 +264,17 @@ export const content: SiteContent = {
     { label: "nav.cv", to: "/cv" },
     { label: "nav.consulting", to: "/consulting" },
     { label: "nav.contact", to: "/contact" },
-    { label: "nav.garden", to: "https://garden.benrlschmidt.de", external: true },
+    { label: "nav.garden", to: EXTERNAL_PROFILES.digitalGarden, external: true },
   ],
   profile: {
-    name: "Dr. Benjamin Schmidt",
+    name: CANONICAL_NAME,
     headline:
       "Postdoctoral Researcher, BTU Cottbus-Senftenberg · Atmospheric Processes & Regional Climate Modelling",
     location: "Berlin, Germany",
     address: "10589 Berlin-Charlottenburg",
     phone: "Please contact via email",
-    email: "benjamin.schmidt@b-tu.de",
-    orcid: "https://orcid.org/0000-0002-9669-3360",
+    email: PUBLIC_EMAIL,
+    orcid: EXTERNAL_PROFILES.orcid,
     summary:
       "I am a climate scientist (Dr. rer. nat., Technical University of Berlin) and Postdoctoral Researcher at the Chair of Atmospheric Processes, Brandenburg University of Technology Cottbus-Senftenberg (BTU). My research uses WRF and COSMO-CLM for regional climate modelling and dynamical downscaling across observation-sparse and rapidly changing regions, from the Galápagos Archipelago (DFG FOR 5938 GArua) to the Tibetan Plateau and Berlin-Brandenburg.",
     interests: [
@@ -332,7 +334,7 @@ export const content: SiteContent = {
       title: "Postdoctoral Researcher",
       institution:
         "Brandenburg University of Technology Cottbus-Senftenberg, Chair of Atmospheric Processes",
-      institutionUrl: "https://www.b-tu.de/fg-meteorologie/",
+      institutionUrl: EXTERNAL_PROFILES.btuChair,
       location: "Cottbus",
       description:
         "Postdoctoral research in regional atmospheric modelling and dynamical downscaling, investigating cross-scale cloud and precipitation processes over the Galápagos Archipelago within the DFG Research Unit FOR 5938 (GArua).",
@@ -419,7 +421,7 @@ export const content: SiteContent = {
       ],
     },
   ],
-  publicationInsights: [
+  publicationSummaries: [
     {
       slug: "galapagos-downscaling",
       title:
@@ -589,7 +591,7 @@ export const content: SiteContent = {
         "Process diagnostics linking synoptic circulation, trade winds, terrain, and highland moisture",
         "Systematic evaluation against island station observations and satellite cloud products",
       ],
-      link: "https://www.b-tu.de/fg-meteorologie/",
+      link: EXTERNAL_PROFILES.btuChair,
     },
     {
       name: "DARWIN Climate Data Engineering",
@@ -700,35 +702,35 @@ export const content: SiteContent = {
   externalProfiles: [
     {
       label: "ORCID",
-      href: "https://orcid.org/0000-0002-9669-3360",
+      href: EXTERNAL_PROFILES.orcid,
       icon: "mdi-account-badge-outline",
       description: "Persistent research identity and publication record.",
       category: "Academic",
     },
     {
       label: "Google Scholar",
-      href: "https://scholar.google.de/citations?hl=de&user=cRAeTxYAAAAJ",
+      href: EXTERNAL_PROFILES.googleScholar,
       icon: "mdi-school-outline",
       description: "Publication record and citations.",
       category: "Academic",
     },
     {
       label: "GitHub",
-      href: "https://github.com/benatouba/",
+      href: EXTERNAL_PROFILES.github,
       icon: "mdi-github",
       description: "Research software, analysis code, and open-source contributions.",
       category: "Code",
     },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/dr-benjamin-schmidt/",
+      href: EXTERNAL_PROFILES.linkedin,
       icon: "mdi-linkedin",
       description: "Professional profile and appointments.",
       category: "Professional",
     },
     {
       label: "BTU Chair of Atmospheric Processes",
-      href: "https://www.b-tu.de/fg-meteorologie/",
+      href: EXTERNAL_PROFILES.btuChair,
       icon: "mdi-web",
       description:
         "Institutional chair page at Brandenburg University of Technology Cottbus-Senftenberg.",
@@ -736,14 +738,14 @@ export const content: SiteContent = {
     },
     {
       label: "Digital Garden",
-      href: "https://garden.benrlschmidt.de",
+      href: EXTERNAL_PROFILES.digitalGarden,
       icon: "mdi-sprout-outline",
       description:
         "Public working notes on climate science, scientific computing, NixOS, and research workflows.",
       category: "Personal",
     },
   ],
-  services: [
+  researchFocus: [
     {
       title: "Regional climate modelling and downscaling",
       icon: "mdi-weather-partly-cloudy",
@@ -787,7 +789,7 @@ export const content: SiteContent = {
     {
       name: "Brandenburg University of Technology Cottbus-Senftenberg",
       note: "Postdoctoral research at the Chair of Atmospheric Processes on cross-scale Galápagos cloud and precipitation processes (DFG FOR 5938 GArua).",
-      url: "https://www.b-tu.de/fg-meteorologie/",
+      url: EXTERNAL_PROFILES.btuChair,
     },
     {
       name: "Technical University of Berlin",
@@ -837,55 +839,17 @@ export const content: SiteContent = {
       "Reporting pipelines from raw station and soil data to client documents",
       "Scientific quality standards across product and analytics",
     ],
-    link: "https://alganize.de",
+    link: EXTERNAL_PROFILES.alganize,
   },
   consultingClients: [
     {
       name: "Alganize GmbH",
       note: "Chief Scientific Officer leading scientific strategy, climate- and soil-intelligence scoring, and automated reporting pipelines.",
-      url: "https://alganize.de",
+      url: EXTERNAL_PROFILES.alganize,
     },
     {
       name: "farm-food-climate",
       note: "Applied climate and data analysis in a stakeholder-driven sustainability context.",
-    },
-  ],
-  contactLinks: [
-    {
-      label: "Email",
-      href: "mailto:benjamin.schmidt@b-tu.de",
-      icon: "mdi-email-outline",
-      sublabel: "Direct contact for collaborations and inquiries",
-    },
-    {
-      label: "ORCID",
-      href: "https://orcid.org/0000-0002-9669-3360",
-      icon: "mdi-account-badge-outline",
-      sublabel: "Publication and research record",
-    },
-    {
-      label: "Google Scholar",
-      href: "https://scholar.google.de/citations?hl=de&user=cRAeTxYAAAAJ",
-      icon: "mdi-school-outline",
-      sublabel: "Citations and research track record",
-    },
-    {
-      label: "GitHub",
-      href: "https://github.com/benatouba/",
-      icon: "mdi-github",
-      sublabel: "Research software and analysis code",
-    },
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/dr-benjamin-schmidt/",
-      icon: "mdi-linkedin",
-      sublabel: "Professional profile",
-    },
-    {
-      label: "BTU Chair of Atmospheric Processes",
-      href: "https://www.b-tu.de/fg-meteorologie/",
-      icon: "mdi-web",
-      sublabel: "Brandenburg University of Technology Cottbus-Senftenberg",
     },
   ],
 };

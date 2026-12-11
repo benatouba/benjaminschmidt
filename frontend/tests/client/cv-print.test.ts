@@ -1,38 +1,7 @@
 // @vitest-environment happy-dom
-import { flushPromises, mount } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createMemoryHistory } from "vue-router";
 
-import { createSiteApp } from "@/app";
-import { preloadSiteContent } from "@/composables/useSiteContent";
-import { preloadLocaleMessages } from "@/i18n";
-import { extractLocaleFromPath } from "@/router/localize";
-
-const mountAppAt = async (initialPath: string) => {
-  const { locale } = extractLocaleFromPath(initialPath);
-  const history = createMemoryHistory();
-
-  await Promise.all([preloadLocaleMessages(locale), preloadSiteContent(locale)]);
-
-  const { router, i18n } = createSiteApp({
-    initialLocale: locale,
-    history,
-  });
-
-  await preloadLocaleMessages(locale, i18n);
-  await router.push(initialPath);
-  await router.isReady();
-
-  const { default: App } = await import("@/App.vue");
-  const wrapper = mount(App, {
-    global: {
-      plugins: [router, i18n],
-    },
-  });
-
-  await flushPromises();
-  return { wrapper, router, i18n };
-};
+import { mountAppAt } from "./helpers";
 
 describe("CV Print / Save as PDF interaction", () => {
   beforeEach(() => {

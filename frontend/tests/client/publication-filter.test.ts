@@ -1,38 +1,8 @@
 // @vitest-environment happy-dom
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createMemoryHistory } from "vue-router";
 
-import { createSiteApp } from "@/app";
-import { preloadSiteContent } from "@/composables/useSiteContent";
-import { preloadLocaleMessages } from "@/i18n";
-import { extractLocaleFromPath } from "@/router/localize";
-
-const mountAppAt = async (initialPath: string) => {
-  const { locale } = extractLocaleFromPath(initialPath);
-  const history = createMemoryHistory();
-
-  await Promise.all([preloadLocaleMessages(locale), preloadSiteContent(locale)]);
-
-  const { router, i18n } = createSiteApp({
-    initialLocale: locale,
-    history,
-  });
-
-  await preloadLocaleMessages(locale, i18n);
-  await router.push(initialPath);
-  await router.isReady();
-
-  const { default: App } = await import("@/App.vue");
-  const wrapper = mount(App, {
-    global: {
-      plugins: [router, i18n],
-    },
-  });
-
-  await flushPromises();
-  return { wrapper, router, i18n };
-};
+import { mountAppAt } from "./helpers";
 
 describe("Publication Summaries filtering and client-side ScholarlyArticle metadata", () => {
   beforeEach(() => {
@@ -120,22 +90,23 @@ describe("Publication Summaries filtering and client-side ScholarlyArticle metad
     wrapper.unmount();
   });
 
-  it("syncs and cleans up ScholarlyArticle JSON-LD on client navigation without disturbing ProfilePage JSON-LD", async () => {
-    // Simulate a pre-existing ProfilePage JSON-LD block in <head> (managed separately)
-    const profileScript = document.createElement("script");
-    profileScript.type = "application/ld+json";
-    profileScript.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      mainEntity: { "@type": "Person", name: "Dr. Benjamin Schmidt" },
-    });
-    document.head.appendChild(profileScript);
+  it("syncs route-appropriate JSON-LD across homepage, publications index, and Publication Summary detail navigation", async () => {
+    const readHeadJsonLd = () =>
+      Array.from(document.head.querySelectorAll('script[type="application/ld+json"]')).map(
+        (script) => JSON.parse(script.textContent ?? "{}") as Record<string, unknown>,
+      );
 
-    const { wrapper, router } = await mountAppAt("/publications");
+    const { wrapper, router } = await mountAppAt("/");
 
+    expect(readHeadJsonLd().map((block) => block["@type"])).toEqual(["ProfilePage"]);
+
+    // Navigate to publications index -> CollectionPage only
+    await router.push("/publications");
+    await flushPromises();
+    expect(readHeadJsonLd().map((block) => block["@type"])).toEqual(["CollectionPage"]);
     expect(document.head.querySelector("script#scholarly-article-jsonld")).toBeNull();
 
-    // Navigate into a Publication Summary detail page
+    // Navigate into a Publication Summary detail page -> ScholarlyArticle only (no ProfilePage/CollectionPage)
     const firstPaperLink = wrapper.find('a[href="/publications/galapagos-downscaling"]');
     expect(firstPaperLink.exists()).toBe(true);
     await firstPaperLink.trigger("click");
@@ -144,10 +115,9 @@ describe("Publication Summaries filtering and client-side ScholarlyArticle metad
       expect(router.currentRoute.value.path).toBe("/publications/galapagos-downscaling");
     });
 
-    const articleScript = document.head.querySelector("script#scholarly-article-jsonld");
-    expect(articleScript).not.toBeNull();
-    const articleLd = JSON.parse(articleScript?.textContent ?? "{}") as Record<string, unknown>;
-    expect(articleLd["@type"]).toBe("ScholarlyArticle");
+    const articleBlocks = readHeadJsonLd();
+    expect(articleBlocks.map((block) => block["@type"])).toEqual(["ScholarlyArticle"]);
+    const articleLd = articleBlocks[0]!;
     expect(articleLd.datePublished).toBe("2025-11-15");
     expect(articleLd.url).toBe("https://benrlschmidt.de/publications/galapagos-downscaling");
 
@@ -157,10 +127,7 @@ describe("Publication Summaries filtering and client-side ScholarlyArticle metad
         ?.getAttribute("content"),
     ).toBe("2025-11-15");
 
-    // Pre-existing ProfilePage JSON-LD must remain untouched
-    expect(document.head.contains(profileScript)).toBe(true);
-
-    // Navigate back to the publications index
+    // Navigate back to the publications index -> CollectionPage restored, ScholarlyArticle removed
     const backLink = wrapper.find("#publication-detail a.back-link");
     expect(backLink.exists()).toBe(true);
     await backLink.trigger("click");
@@ -169,9 +136,9 @@ describe("Publication Summaries filtering and client-side ScholarlyArticle metad
       expect(router.currentRoute.value.path).toBe("/publications");
     });
 
+    expect(readHeadJsonLd().map((block) => block["@type"])).toEqual(["CollectionPage"]);
     expect(document.head.querySelector("script#scholarly-article-jsonld")).toBeNull();
     expect(document.head.querySelector('meta[property="article:published_time"]')).toBeNull();
-    expect(document.head.contains(profileScript)).toBe(true);
 
     wrapper.unmount();
   });

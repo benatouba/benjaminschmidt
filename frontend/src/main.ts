@@ -6,12 +6,12 @@ import "@fontsource/merriweather/latin-700.css";
 import "./style.css";
 
 import { createSiteApp } from "@/app";
-import { preloadLegalDocuments } from "@/composables/useLegalDocument";
-import { preloadSiteContent } from "@/composables/useSiteContent";
+import { loadLegalDocuments } from "@/composables/useLegalDocument";
+import { loadLocaleContent } from "@/composables/useSiteContent";
 import { preloadLocaleMessages } from "@/i18n";
+import { applyPreferredLocaleRedirect } from "@/router";
 import { extractLocaleFromPath } from "@/router/localize";
-
-const LEGAL_BASE_PATHS = new Set(["/impressum", "/privacy", "/terms"]);
+import { isLegalBasePath } from "@/router/routes";
 
 const bootstrap = async () => {
   const { locale, basePath } = extractLocaleFromPath(window.location.pathname);
@@ -20,8 +20,8 @@ const bootstrap = async () => {
 
   await Promise.all([
     preloadLocaleMessages(locale),
-    preloadSiteContent(locale),
-    LEGAL_BASE_PATHS.has(basePath) ? preloadLegalDocuments(locale) : Promise.resolve(),
+    loadLocaleContent(locale),
+    isLegalBasePath(basePath) ? loadLegalDocuments(locale) : Promise.resolve(),
   ]);
 
   const { app, router, i18n } = createSiteApp({
@@ -32,6 +32,7 @@ const bootstrap = async () => {
   await preloadLocaleMessages(locale, i18n);
   await router.isReady();
   app.mount("#app");
+  await applyPreferredLocaleRedirect(router, window.location);
 };
 
 void bootstrap();

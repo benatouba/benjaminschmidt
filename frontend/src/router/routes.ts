@@ -113,6 +113,16 @@ export const BASE_ROUTES: readonly BaseRouteDefinition[] = [
   },
 ];
 
+const LEGAL_BASE_PATHS = new Set(
+  BASE_ROUTES.filter((definition) => Boolean(definition.legalPageKey)).map(
+    (definition) => definition.basePath,
+  ),
+);
+
+export const isLegalBasePath = (basePath: string): boolean => {
+  return LEGAL_BASE_PATHS.has(basePath);
+};
+
 const RETIRED_ROUTE_REDIRECTS: readonly { fromBasePath: string; toBasePath: string }[] = [
   { fromBasePath: "/career", toBasePath: "/cv" },
   { fromBasePath: "/profiles", toBasePath: "/contact" },

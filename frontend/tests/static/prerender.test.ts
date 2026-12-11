@@ -1,13 +1,16 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { Window } from "happy-dom";
 import { describe, expect, it } from "vitest";
 
-const DIST_DIR = resolve(import.meta.dirname, "../../dist");
-const SITE_ORIGIN = "https://benrlschmidt.de";
-
-const LOCALES = ["en", "de", "es"] as const;
-type Locale = (typeof LOCALES)[number];
+import {
+  DIST_DIR,
+  LOCALES,
+  SITE_ORIGIN,
+  htmlFilePathForRoute,
+  localizePath,
+  parseHtml,
+} from "./helpers";
+import type { Locale } from "./helpers";
 
 const PUBLICATION_SLUGS = [
   "galapagos-downscaling",
@@ -34,33 +37,10 @@ const ALL_BASE_PATHS: readonly string[] = [
   ...PUBLICATION_SLUGS.map((slug) => `/publications/${slug}`),
 ];
 
-const localizePath = (basePath: string, locale: Locale): string => {
-  if (locale === "en") {
-    return basePath;
-  }
-
-  return basePath === "/" ? `/${locale}` : `/${locale}${basePath}`;
-};
-
-const htmlFilePathForRoute = (routePath: string): string => {
-  if (routePath === "/") {
-    return resolve(DIST_DIR, "index.html");
-  }
-
-  const trimmed = routePath.replace(/^\/+/, "");
-  return resolve(DIST_DIR, trimmed, "index.html");
-};
-
 const OG_LOCALE: Record<Locale, string> = {
   en: "en_US",
   de: "de_DE",
   es: "es_ES",
-};
-
-const parseHtml = (html: string) => {
-  const window = new Window({ url: SITE_ORIGIN });
-  window.document.write(html);
-  return window.document;
 };
 
 describe("prerendered static HTML output", () => {
@@ -121,6 +101,49 @@ describe("prerendered static HTML output", () => {
     expect(esHome.querySelector("a.identity-link")?.getAttribute("href")).toBe("/es");
     expect(esHome.querySelector('nav.nav-links a[href="/es/projects"]')).not.toBeNull();
     expect(esHome.querySelector('nav.footer-legal a[href="/es/privacy"]')).not.toBeNull();
+  });
+
+  it("renders the full localized footer tagline without vue-i18n pipe truncation across EN, DE, and ES", () => {
+    const expectedTaglines: Record<Locale, string> = {
+      en: "Climate Scientist · Regional Climate Modelling, Downscaling, and Scientific Data Systems",
+      de: "Klimawissenschaftler · Regionale Klimamodellierung, Downscaling und wissenschaftliche Datensysteme",
+      es: "Científico del clima · Modelización climática regional, downscaling y sistemas de datos científicos",
+    };
+
+    for (const locale of LOCALES) {
+      const routePath = localizePath("/", locale);
+      const doc = parseHtml(readFileSync(htmlFilePathForRoute(routePath), "utf8"));
+      const tagline = doc.querySelector("footer .footer-tagline")?.textContent?.trim() ?? "";
+
+      expect(tagline, `Expected full footer tagline on ${routePath}`).toBe(
+        expectedTaglines[locale],
+      );
+    }
+  });
+
+  it("frames homepage <title> with Canonical Identity, atmospheric/climate expertise, and BTU Cottbus-Senftenberg across EN, DE, and ES", () => {
+    const expectedHomeTitles: Record<Locale, string> = {
+      en: "Dr. Benjamin Schmidt | Atmospheric & Climate Scientist, BTU Cottbus-Senftenberg",
+      de: "Dr. Benjamin Schmidt | Atmosphären- & Klimawissenschaftler, BTU Cottbus-Senftenberg",
+      es: "Dr. Benjamin Schmidt | Científico Atmosférico y del Clima, BTU Cottbus-Senftenberg",
+    };
+
+    for (const locale of LOCALES) {
+      const homePath = localizePath("/", locale);
+      const homeDoc = parseHtml(readFileSync(htmlFilePathForRoute(homePath), "utf8"));
+      const homeTitle = homeDoc.querySelector("title")?.textContent?.trim() ?? "";
+
+      expect(homeTitle).toBe(expectedHomeTitles[locale]);
+      expect(homeTitle).toContain("Dr. Benjamin Schmidt");
+      expect(homeTitle).toContain("BTU Cottbus-Senftenberg");
+
+      // Subpage titles stay clean (<Page Title> | Dr. Benjamin Schmidt)
+      const cvPath = localizePath("/cv", locale);
+      const cvDoc = parseHtml(readFileSync(htmlFilePathForRoute(cvPath), "utf8"));
+      const cvTitle = cvDoc.querySelector("title")?.textContent?.trim() ?? "";
+      expect(cvTitle).toMatch(/\| Dr\. Benjamin Schmidt$/);
+      expect(cvTitle).not.toContain("BTU Cottbus-Senftenberg");
+    }
   });
 
   it("emits localized lang, title, description, canonical, hreflang, Open Graph, and Twitter tags on every route", () => {

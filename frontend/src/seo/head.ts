@@ -1,10 +1,6 @@
+import { CANONICAL_NAME, PERSON_ID, SITE_ORIGIN } from "@/data/identity";
 import { SUPPORTED_LOCALES } from "@/i18n";
-import {
-  OG_LOCALE_BY_LANG,
-  SITE_ORIGIN,
-  buildAlternateLinks,
-  buildCanonicalUrl,
-} from "@/router/localize";
+import { OG_LOCALE_BY_LANG, buildAlternateLinks, buildCanonicalUrl } from "@/router/localize";
 import { buildProfilePageJsonLd } from "@/seo/profileSchema";
 import { buildScholarlyArticleJsonLd, serializeJsonLd } from "@/seo/scholarly-article";
 
@@ -13,16 +9,20 @@ import type { AlternateLink } from "@/router/localize";
 import type { RouteKey } from "@/router/routes";
 import type { SiteContent } from "@/types/site";
 
-export const SITE_NAME = "Dr. Benjamin Schmidt";
+export const SITE_NAME = CANONICAL_NAME;
 export const OG_IMAGE_URL = `${SITE_ORIGIN}/og-image.png`;
 export const OG_IMAGE_WIDTH = "1200";
 export const OG_IMAGE_HEIGHT = "630";
+const PAGE_SCHEMA_SELECTOR = 'script[type="application/ld+json"][data-schema="page"]';
 const SCHOLARLY_ARTICLE_SCRIPT_ID = "scholarly-article-jsonld";
 
+const PROFILE_ROUTE_KEYS = new Set<RouteKey>(["home", "cv", "contact"]);
+const COLLECTION_ROUTE_KEYS = new Set<RouteKey>(["publications", "projects"]);
+
 const HOME_ROLE_BY_LOCALE: Record<AppLocale, string> = {
-  en: "Climate Scientist",
-  de: "Klimawissenschaftler",
-  es: "Científico del Clima",
+  en: "Atmospheric & Climate Scientist, BTU Cottbus-Senftenberg",
+  de: "Atmosphären- & Klimawissenschaftler, BTU Cottbus-Senftenberg",
+  es: "Científico Atmosférico y del Clima, BTU Cottbus-Senftenberg",
 };
 
 type PageMessageKey = Exclude<RouteKey, "home" | "publication-detail">;
@@ -53,7 +53,7 @@ export interface ResolvedHead {
   ogAlternateLocales: string[];
   siteName: string;
   ogImage: string;
-  profileJsonLd: Record<string, unknown>;
+  pageJsonLd?: Record<string, unknown>;
   article?: ArticleMeta;
   scholarlyArticleJsonLd?: Record<string, unknown>;
 }
@@ -83,20 +83,20 @@ export const resolveRouteHead = (input: ResolveRouteHeadInput): ResolvedHead => 
 
   if (routeKey === "publication-detail") {
     ogType = "article";
-    const insight = publicationSlug
-      ? content.publicationInsights.find((entry) => entry.slug === publicationSlug)
+    const summary = publicationSlug
+      ? content.publicationSummaries.find((entry) => entry.slug === publicationSlug)
       : undefined;
 
-    if (insight) {
-      title = `${insight.title} | ${SITE_NAME}`;
-      description = insight.oneLiner;
+    if (summary) {
+      title = `${summary.title} | ${SITE_NAME}`;
+      description = summary.oneLiner;
       article = {
-        publishedTime: insight.published,
+        publishedTime: summary.published,
         author: SITE_NAME,
-        tags: insight.tags,
+        tags: summary.tags,
       };
       scholarlyArticleJsonLd = buildScholarlyArticleJsonLd({
-        insight,
+        summary,
         locale,
         canonicalUrl: canonical,
         orcidUrl: content.profile.orcid,
@@ -112,6 +112,40 @@ export const resolveRouteHead = (input: ResolveRouteHeadInput): ResolvedHead => 
     description = pageMeta.copy;
   }
 
+  let pageJsonLd: Record<string, unknown> | undefined;
+  if (PROFILE_ROUTE_KEYS.has(routeKey)) {
+    pageJsonLd = buildProfilePageJsonLd({
+      locale,
+      canonicalUrl: canonical,
+      content,
+    });
+  } else if (routeKey === "publication-detail" && scholarlyArticleJsonLd) {
+    pageJsonLd = undefined;
+  } else if (COLLECTION_ROUTE_KEYS.has(routeKey)) {
+    pageJsonLd = {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": canonical,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: locale,
+      about: { "@id": PERSON_ID },
+      author: { "@id": PERSON_ID },
+    };
+  } else {
+    pageJsonLd = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": canonical,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: locale,
+      ...(routeKey === "consulting" ? { about: { "@id": PERSON_ID } } : {}),
+    };
+  }
+
   return {
     lang: locale,
     title,
@@ -123,11 +157,7 @@ export const resolveRouteHead = (input: ResolveRouteHeadInput): ResolvedHead => 
     ogAlternateLocales,
     siteName: SITE_NAME,
     ogImage: OG_IMAGE_URL,
-    profileJsonLd: buildProfilePageJsonLd({
-      locale,
-      canonicalUrl: canonical,
-      content,
-    }),
+    ...(pageJsonLd ? { pageJsonLd } : {}),
     ...(article ? { article } : {}),
     ...(scholarlyArticleJsonLd ? { scholarlyArticleJsonLd } : {}),
   };
@@ -167,7 +197,11 @@ export const renderHeadTags = (head: ResolvedHead): string => {
     `<meta name="twitter:title" content="${escapeHtml(head.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(head.description)}" />`,
     `<meta name="twitter:image" content="${escapeHtml(head.ogImage)}" />`,
-    `<script type="application/ld+json" data-schema="profile">${serializeJsonLd(head.profileJsonLd)}</script>`,
+    ...(head.pageJsonLd
+      ? [
+          `<script type="application/ld+json" data-schema="page">${serializeJsonLd(head.pageJsonLd)}</script>`,
+        ]
+      : []),
     ...(head.scholarlyArticleJsonLd
       ? [
           `<script id="${SCHOLARLY_ARTICLE_SCRIPT_ID}" type="application/ld+json">${serializeJsonLd(head.scholarlyArticleJsonLd)}</script>`,
@@ -262,16 +296,18 @@ export const applyHeadToDocument = (head: ResolvedHead): void => {
   upsertMetaTag("name", "twitter:description", head.description);
   upsertMetaTag("name", "twitter:image", head.ogImage);
 
-  let profileScript = document.head.querySelector<HTMLScriptElement>(
-    'script[type="application/ld+json"][data-schema="profile"]',
-  );
-  if (!profileScript) {
-    profileScript = document.createElement("script");
-    profileScript.setAttribute("type", "application/ld+json");
-    profileScript.setAttribute("data-schema", "profile");
-    document.head.appendChild(profileScript);
+  const existingPageScript = document.head.querySelector<HTMLScriptElement>(PAGE_SCHEMA_SELECTOR);
+  if (head.pageJsonLd) {
+    const script = existingPageScript ?? document.createElement("script");
+    script.setAttribute("type", "application/ld+json");
+    script.setAttribute("data-schema", "page");
+    script.textContent = serializeJsonLd(head.pageJsonLd);
+    if (!existingPageScript) {
+      document.head.appendChild(script);
+    }
+  } else {
+    existingPageScript?.remove();
   }
-  profileScript.textContent = serializeJsonLd(head.profileJsonLd);
 
   const existingScholarlyScript = document.head.querySelector<HTMLScriptElement>(
     `script#${SCHOLARLY_ARTICLE_SCRIPT_ID}`,
