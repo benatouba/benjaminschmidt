@@ -6,6 +6,7 @@ import {
   DIST_DIR,
   LOCALES,
   SITE_ORIGIN,
+  canonicalUrlForRoute,
   htmlFilePathForRoute,
   localizePath,
   parseHtml,
@@ -155,7 +156,7 @@ describe("prerendered static HTML output", () => {
 
       for (const basePath of ALL_BASE_PATHS) {
         const routePath = localizePath(basePath, locale);
-        const expectedCanonical = `${SITE_ORIGIN}${routePath}`;
+        const expectedCanonical = canonicalUrlForRoute(routePath);
         const html = readFileSync(htmlFilePathForRoute(routePath), "utf8");
         const doc = parseHtml(html);
 
@@ -202,10 +203,12 @@ describe("prerendered static HTML output", () => {
         );
 
         expect(alternateMap.size, `Expected 4 hreflang alternates on ${routePath}`).toBe(4);
-        expect(alternateMap.get("en")).toBe(`${SITE_ORIGIN}${localizePath(basePath, "en")}`);
-        expect(alternateMap.get("de")).toBe(`${SITE_ORIGIN}${localizePath(basePath, "de")}`);
-        expect(alternateMap.get("es")).toBe(`${SITE_ORIGIN}${localizePath(basePath, "es")}`);
-        expect(alternateMap.get("x-default")).toBe(`${SITE_ORIGIN}${localizePath(basePath, "en")}`);
+        expect(alternateMap.get("en")).toBe(canonicalUrlForRoute(localizePath(basePath, "en")));
+        expect(alternateMap.get("de")).toBe(canonicalUrlForRoute(localizePath(basePath, "de")));
+        expect(alternateMap.get("es")).toBe(canonicalUrlForRoute(localizePath(basePath, "es")));
+        expect(alternateMap.get("x-default")).toBe(
+          canonicalUrlForRoute(localizePath(basePath, "en")),
+        );
 
         // Open Graph tags
         const expectedOgType = basePath.startsWith("/publications/") ? "article" : "website";
@@ -299,7 +302,7 @@ describe("prerendered static HTML output", () => {
       ALL_BASE_PATHS.map((basePath) => ({
         locale,
         basePath,
-        loc: `${SITE_ORIGIN}${localizePath(basePath, locale)}`,
+        loc: canonicalUrlForRoute(localizePath(basePath, locale)),
       })),
     );
 
@@ -319,13 +322,13 @@ describe("prerendered static HTML output", () => {
       expect(block, `Missing <url> entry in sitemap.xml for ${entry.loc}`).toBeTruthy();
 
       for (const altLocale of LOCALES) {
-        const expectedHref = `${SITE_ORIGIN}${localizePath(entry.basePath, altLocale)}`;
+        const expectedHref = canonicalUrlForRoute(localizePath(entry.basePath, altLocale));
         expect(block).toContain(
           `<xhtml:link rel="alternate" hreflang="${altLocale}" href="${expectedHref}" />`,
         );
       }
 
-      const defaultHref = `${SITE_ORIGIN}${localizePath(entry.basePath, "en")}`;
+      const defaultHref = canonicalUrlForRoute(localizePath(entry.basePath, "en"));
       expect(block).toContain(
         `<xhtml:link rel="alternate" hreflang="x-default" href="${defaultHref}" />`,
       );

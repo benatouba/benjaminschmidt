@@ -20,6 +20,11 @@ export const localizePath = (basePath: string, locale: Locale): string => {
   return basePath === "/" ? `/${locale}` : `/${locale}${basePath}`;
 };
 
+export const canonicalUrlForRoute = (routePath: string): string => {
+  const canonicalPath = routePath === "/" ? "/" : `${routePath.replace(/\/+$/, "")}/`;
+  return `${SITE_ORIGIN}${canonicalPath}`;
+};
+
 export const htmlFilePathForRoute = (routePath: string): string => {
   if (routePath === "/") {
     return resolve(DIST_DIR, "index.html");

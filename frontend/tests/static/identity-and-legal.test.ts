@@ -7,6 +7,7 @@ import {
   LOCALES,
   PUBLIC_CONTACT_EMAIL,
   SITE_ORIGIN,
+  canonicalUrlForRoute,
   collectFilesWithExtension,
   extractJsonLdBlocks,
   htmlFilePathForRoute,
@@ -225,7 +226,7 @@ describe("public contact, canonical identity, BTU PostDoc, and legal compliance"
         expect(blocks.length, `Expected single JSON-LD block on ${routePath}`).toBe(1);
         expect(blocks.some((block) => block["@type"] === "ProfilePage")).toBe(false);
         expect(blocks[0]?.["@type"]).toBe("CollectionPage");
-        expect(blocks[0]?.url).toBe(`${SITE_ORIGIN}${routePath}`);
+        expect(blocks[0]?.url).toBe(canonicalUrlForRoute(routePath));
         expect(blocks[0]?.inLanguage).toBe(locale);
         expect(blocks[0]?.about).toEqual({ "@id": personId });
       }
@@ -248,7 +249,7 @@ describe("public contact, canonical identity, BTU PostDoc, and legal compliance"
         expect(blocks.length, `Expected single JSON-LD block on ${routePath}`).toBe(1);
         expect(blocks.some((block) => block["@type"] === "ProfilePage")).toBe(false);
         expect(blocks[0]?.["@type"]).toBe("WebPage");
-        expect(blocks[0]?.url).toBe(`${SITE_ORIGIN}${routePath}`);
+        expect(blocks[0]?.url).toBe(canonicalUrlForRoute(routePath));
         expect(blocks[0]?.inLanguage).toBe(locale);
       }
 

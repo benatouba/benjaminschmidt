@@ -301,12 +301,12 @@ describe("unified CV (/cv) and consolidated Contact (/contact)", () => {
     expect(fallbackIndex, "Expected SPA fallback rule /* /index.html 200").toBeGreaterThan(-1);
 
     const requiredRedirects = [
-      { from: "/career", to: "/cv", status: "301" },
-      { from: "/de/career", to: "/de/cv", status: "301" },
-      { from: "/es/career", to: "/es/cv", status: "301" },
-      { from: "/profiles", to: "/contact", status: "301" },
-      { from: "/de/profiles", to: "/de/contact", status: "301" },
-      { from: "/es/profiles", to: "/es/contact", status: "301" },
+      { from: "/career", to: "/cv/", status: "301" },
+      { from: "/de/career", to: "/de/cv/", status: "301" },
+      { from: "/es/career", to: "/es/cv/", status: "301" },
+      { from: "/profiles", to: "/contact/", status: "301" },
+      { from: "/de/profiles", to: "/de/contact/", status: "301" },
+      { from: "/es/profiles", to: "/es/contact/", status: "301" },
     ] as const;
 
     for (const expectedRule of requiredRedirects) {

@@ -60,7 +60,8 @@ export const switchLocalePath = (currentPath: string, targetLocale: AppLocale): 
 
 export const buildCanonicalUrl = (basePath: string, locale: AppLocale): string => {
   const localized = localizePath(basePath, locale);
-  return `${SITE_ORIGIN}${localized}`;
+  const canonicalPath = localized === "/" ? "/" : `${localized}/`;
+  return `${SITE_ORIGIN}${canonicalPath}`;
 };
 
 export interface AlternateLink {

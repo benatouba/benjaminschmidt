@@ -119,7 +119,7 @@ describe("Publication Summaries filtering and client-side ScholarlyArticle metad
     expect(articleBlocks.map((block) => block["@type"])).toEqual(["ScholarlyArticle"]);
     const articleLd = articleBlocks[0]!;
     expect(articleLd.datePublished).toBe("2025-11-15");
-    expect(articleLd.url).toBe("https://benrlschmidt.de/publications/galapagos-downscaling");
+    expect(articleLd.url).toBe("https://benrlschmidt.de/publications/galapagos-downscaling/");
 
     expect(
       document.head

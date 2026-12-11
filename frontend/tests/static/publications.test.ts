@@ -4,6 +4,7 @@ import {
   LOCALES,
   SITE_ORIGIN,
   assertCleanHeadingHierarchy,
+  canonicalUrlForRoute,
   extractJsonLdBlocks,
   localizePath,
   parseRouteDocument,
@@ -349,7 +350,7 @@ describe("prerendered Publication Summary pages", () => {
 
       for (const pub of EXPECTED_PUBLICATIONS) {
         const routePath = localizePath(`/publications/${pub.slug}`, locale);
-        const expectedCanonical = `${SITE_ORIGIN}${routePath}`;
+        const expectedCanonical = canonicalUrlForRoute(routePath);
         const doc = parseRouteDocument(routePath);
 
         // Paper-specific title, description, OG article metadata, and Twitter card

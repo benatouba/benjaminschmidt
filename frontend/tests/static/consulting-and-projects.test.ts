@@ -9,6 +9,7 @@ import {
   PUBLIC_CONTACT_EMAIL,
   SITE_ORIGIN,
   assertCleanHeadingHierarchy,
+  canonicalUrlForRoute,
   collectFilesWithExtension,
   htmlFilePathForRoute,
   localizePath,
@@ -125,9 +126,9 @@ describe("Consulting Track (/consulting) and /services retirement", () => {
     });
 
     const expectedRedirects = [
-      { from: "/services", to: "/consulting", status: "301" },
-      { from: "/de/services", to: "/de/consulting", status: "301" },
-      { from: "/es/services", to: "/es/consulting", status: "301" },
+      { from: "/services", to: "/consulting/", status: "301" },
+      { from: "/de/services", to: "/de/consulting/", status: "301" },
+      { from: "/es/services", to: "/es/consulting/", status: "301" },
     ];
 
     for (const expected of expectedRedirects) {
@@ -148,7 +149,10 @@ describe("Consulting Track (/consulting) and /services retirement", () => {
     const sitemapXml = readFileSync(resolve(DIST_DIR, "sitemap.xml"), "utf8");
     for (const locale of LOCALES) {
       expect(sitemapXml).toContain(
-        `<loc>${SITE_ORIGIN}${localizePath("/consulting", locale)}</loc>`,
+        `<loc>${canonicalUrlForRoute(localizePath("/consulting", locale))}</loc>`,
+      );
+      expect(sitemapXml).not.toContain(
+        `<loc>${canonicalUrlForRoute(localizePath("/services", locale))}</loc>`,
       );
       expect(sitemapXml).not.toContain(
         `<loc>${SITE_ORIGIN}${localizePath("/services", locale)}</loc>`,

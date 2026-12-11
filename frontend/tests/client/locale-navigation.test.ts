@@ -19,7 +19,7 @@ describe("client-side localized routing and locale switching", () => {
     expect(document.documentElement.getAttribute("lang")).toBe("en");
     expect(document.title).toContain("Projects");
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
-      "https://benrlschmidt.de/projects",
+      "https://benrlschmidt.de/projects/",
     );
 
     const langButtons = wrapper.findAll(".lang-switcher .lang-btn");
@@ -43,7 +43,7 @@ describe("client-side localized routing and locale switching", () => {
     expect(document.documentElement.getAttribute("lang")).toBe("de");
     expect(document.title).toContain("Projekte");
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
-      "https://benrlschmidt.de/de/projects",
+      "https://benrlschmidt.de/de/projects/",
     );
     expect(
       document.head.querySelector('meta[name="description"]')?.getAttribute("content"),
@@ -58,7 +58,7 @@ describe("client-side localized routing and locale switching", () => {
     expect(document.documentElement.getAttribute("lang")).toBe("es");
     expect(document.title).toContain("Proyectos");
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
-      "https://benrlschmidt.de/es/projects",
+      "https://benrlschmidt.de/es/projects/",
     );
 
     await enButton!.trigger("click");
@@ -88,7 +88,7 @@ describe("client-side localized routing and locale switching", () => {
     });
     expect(document.documentElement.getAttribute("lang")).toBe("es");
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
-      "https://benrlschmidt.de/es/publications/galapagos-downscaling",
+      "https://benrlschmidt.de/es/publications/galapagos-downscaling/",
     );
     expect(document.head.querySelector('meta[property="og:type"]')?.getAttribute("content")).toBe(
       "article",
