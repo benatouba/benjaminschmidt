@@ -11,6 +11,7 @@ import type {
   ImpactHighlight,
   ProfileInfo,
   ResearchCollaboration,
+  SkillGroup,
 } from "@/types/site";
 
 const props = withDefaults(
@@ -21,10 +22,12 @@ const props = withDefaults(
     education: EducationEntry[];
     honors: HonorEntry[];
     certifications: CertificationEntry[];
+    skillGroups?: SkillGroup[];
     collaborations: ResearchCollaboration[];
     showHeading?: boolean;
   }>(),
   {
+    skillGroups: () => [],
     showHeading: true,
   },
 );
@@ -181,6 +184,20 @@ const printCv = () => {
                 </p>
                 <p class="list-detail">{{ certification.description }}</p>
               </article>
+            </div>
+          </div>
+
+          <div v-if="props.skillGroups.length" class="cv-card" data-cv-section="skills">
+            <h2 class="card-title">{{ t("cv.technicalSkills") }}</h2>
+            <div class="skill-groups-stack">
+              <div v-for="group in props.skillGroups" :key="group.category" class="skill-group">
+                <h3 class="skill-group-title">{{ group.category }}</h3>
+                <div class="skill-group-chips">
+                  <span v-for="item in group.items" :key="item" class="skill-chip">
+                    {{ item }}
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -426,6 +443,50 @@ const printCv = () => {
   padding: 0.85rem 0.95rem;
 }
 
+.skill-groups-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.skill-group {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.skill-group:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.skill-group-title {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.skill-group-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--page-text-muted);
+  background: var(--chip-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+}
+
 .collaboration-list {
   display: flex;
   flex-direction: column;
@@ -524,9 +585,20 @@ const printCv = () => {
   }
 
   .cv-summary-card,
+  .skill-group,
   .collaboration-item {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .skill-group-title {
+    color: #0d5c7f;
+  }
+
+  .skill-chip {
+    background: #ffffff;
+    border-color: #d0d7de;
+    color: #333333;
   }
 
   .card-title {

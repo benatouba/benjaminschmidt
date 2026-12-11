@@ -157,8 +157,14 @@ const { t } = useI18n({ useScope: "global" });
 
 .offerings-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+}
+
+@media (width <= 760px) {
+  .offerings-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .offering-card,

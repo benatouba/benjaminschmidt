@@ -179,7 +179,7 @@ const { localizedPath } = useLocalizedPath();
 
 .pillars-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -218,7 +218,7 @@ const { localizedPath } = useLocalizedPath();
   color: var(--page-text-muted);
 }
 
-@media (width <= 860px) {
+@media (width <= 760px) {
   .pillars-grid {
     grid-template-columns: 1fr;
   }

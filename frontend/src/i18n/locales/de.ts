@@ -83,6 +83,7 @@ export const messages = {
     education: "Ausbildung",
     awardsAndHonors: "Akademische Auszeichnungen",
     certifications: "Zertifizierungen",
+    technicalSkills: "Technische Fähigkeiten & Methoden",
     researchCollaborations: "Forschungskooperationen",
   },
   career: {
@@ -148,7 +149,7 @@ export const messages = {
   researchFocus: {
     kicker: "Forschungsschwerpunkte",
     heading: "Expertisefelder",
-    copy: "Drei eng verbundene Stränge ziehen sich durch meine Arbeit: regionale Klimamodellierung, das Engineering von Klimadaten und die wissenschaftliche Software, die beides nutzbar macht.",
+    copy: "Vier eng verbundene Stränge ziehen sich durch meine Arbeit: regionale Klimamodellierung, Geodaten- und ML-Daten-Engineering, Full-Stack-Forschungssoftware sowie reproduzierbare HPC- und agentische KI-Workflows.",
   },
   consulting: {
     offeringsKicker: "Beratungsleistungen",
@@ -284,18 +285,16 @@ export const content: SiteContent = {
       "Klimadaten-Infrastruktur",
     ],
     skills: [
-      "WRF",
-      "COSMO-CLM",
+      "WRF / ICON / MPAS",
+      "COSMO-CLM / PALM-4U",
       "Python",
-      "xarray",
-      "R",
-      "NetCDF",
-      "CDO",
-      "PostGIS",
+      "xarray / Zarr",
+      "TypeScript",
+      "Vue 3 / Nuxt",
       "FastAPI",
-      "Vue 3",
-      "Linux",
-      "HPC",
+      "PostgreSQL / PostGIS",
+      "Nix / devenv",
+      "Linux / HPC",
     ],
   },
   impactHighlights: [
@@ -585,7 +584,7 @@ export const content: SiteContent = {
       timeframe: "10/2026 – heute",
       summary:
         "Untersuchung skalenübergreifender Wolken- und Niederschlagsmechanismen über dem Galápagos-Archipel mit hochaufgelösten WRF-Simulationen innerhalb der DFG-Forschungsgruppe FOR 5938 (GArua), Teilprojekt A2.",
-      stack: ["WRF", "Python", "xarray", "NetCDF", "CDO", "HPC"],
+      stack: ["WRF", "Python", "xarray", "NetCDF", "CDO", "Nix / devenv", "HPC"],
       outcomes: [
         "Hochaufgelöste WRF-Modellierung skalenübergreifender Wolken- und Niederschlagsprozesse über Galápagos",
         "Prozessdiagnostik zur Kopplung von synoptischer Zirkulation, Passatwinden, Topographie und Hochlandfeuchte",
@@ -595,15 +594,25 @@ export const content: SiteContent = {
     },
     {
       name: "DARWIN Klimadaten-Engineering",
-      role: "Leitender Entwickler für Modelldatenverarbeitung und Analysewerkzeuge",
+      role: "Leitender Entwickler für Modelldatenverarbeitung, Standards und Analyse-Dashboard",
       status: "Completed",
       timeframe: "2019 – 2026",
       summary:
-        "Python-Toolkit für das DARWIN-Projekt: WRF/GAR-Postprocessing, Stations-Remapping, Modellvalidierung, Trendanalysen, abgeleitete Variablen und publikationsreife Visualisierung für die Klimarisikobewertung der Wasserressourcen auf Galápagos.",
-      stack: ["Python", "xarray", "NetCDF", "CDO", "salem", "pandas", "Panel"],
+        "Python-Datenbibliothek und begleitendes wissenschaftliches Web-Dashboard für das DARWIN-Projekt: WRF/GAR-Postprocessing, CF-konforme NetCDF- und Zarr-Produkte, Stations-Remapping, Modellvalidierung, Trendanalysen und interaktive Klimadiagnostik für die Wasserressourcen auf Galápagos.",
+      stack: [
+        "Python",
+        "xarray",
+        "NetCDF",
+        "Zarr",
+        "CDO",
+        "FastAPI",
+        "Nuxt 4",
+        "OpenLayers",
+        "ECharts",
+      ],
       outcomes: [
-        "Reproduzierbare Verarbeitungspipelines für Multi-Terabyte-WRF-Archive",
-        "Automatisierte Workflows für Stationsvergleich, Remapping und Trendanalyse",
+        "Reproduzierbare CF-konforme NetCDF- und Zarr-Pipelines für Multi-Terabyte-WRF-Archive",
+        "Automatisierte Workflows für Stationsvergleich, Remapping und Trendanalyse mit interaktiver Web-Diagnostik",
         "Analytisches Rückgrat der GAR-Validierungs- und Trendpublikationen",
       ],
       link: "https://vhrz669.hrz.uni-marburg.de/darwin/home.do",
@@ -615,7 +624,16 @@ export const content: SiteContent = {
       timeframe: "2023 – 2026",
       summary:
         "Full-Stack-Geoplattform, die Publikationen der Erdsystemforschung einliest, mit NLP-extrahierten Metadaten anreichert und über interaktive Karten- und Graphoberflächen auf PostGIS-Basis erschließbar macht.",
-      stack: ["Vue 3", "TypeScript", "FastAPI", "PostGIS", "Celery", "Redis"],
+      stack: [
+        "Vue 3",
+        "TypeScript",
+        "FastAPI",
+        "PostGIS",
+        "OpenLayers",
+        "spaCy",
+        "Celery",
+        "Redis",
+      ],
       outcomes: [
         "Karten- und graphbasierte Erschließung von Forschungsorten und -zusammenhängen",
         "NLP/OCR-Pipeline zur Metadatenanreicherung wissenschaftlicher PDFs",
@@ -699,6 +717,85 @@ export const content: SiteContent = {
         "Architektur, Konfiguration und Administration des parallelen Dateisystems BeeGFS in performancekritischen Forschungsrechenumgebungen.",
     },
   ],
+  skillGroups: [
+    {
+      category: "Klima- & Erdsystemmodellierung",
+      items: [
+        "WRF (v4.8)",
+        "ICON",
+        "MPAS",
+        "COSMO-CLM",
+        "PALM-4U",
+        "WPS",
+        "Dynamisches Downscaling",
+        "CDO",
+        "NetCDF / CF",
+        "Zarr",
+        "ERA5 / Reanalyse",
+        "Modellvalidierung",
+      ],
+    },
+    {
+      category: "Wissenschaftliche Daten, Geodaten & Angewandtes ML",
+      items: [
+        "Python",
+        "xarray",
+        "Dask",
+        "R",
+        "GeoPandas / Shapely",
+        "Cartopy",
+        "OpenLayers",
+        "ECharts",
+        "spaCy / OCR",
+        "PyTorch / Transformers",
+        "Statsmodels",
+      ],
+    },
+    {
+      category: "Full-Stack-Web- & Cross-Platform-Apps",
+      items: [
+        "TypeScript",
+        "Vue 3",
+        "Nuxt 4",
+        "FastAPI",
+        "PostgreSQL / PostGIS",
+        "SQLModel / Kysely",
+        "Alembic",
+        "Redis / Celery",
+        "WebSockets",
+        "Capacitor (Mobile)",
+        "OpenAPI",
+      ],
+    },
+    {
+      category: "Reproduzierbare Umgebungen, Linux & HPC",
+      items: [
+        "Nix / NixOS",
+        "devenv.nix",
+        "Linux",
+        "HPC",
+        "BeeGFS",
+        "Docker / Compose",
+        "Ansible / SaltStack",
+        "uv / pnpm",
+        "Typst",
+      ],
+    },
+    {
+      category: "Softwarequalität & Agentische KI-Workflows",
+      items: [
+        "Spec-Driven Engineering",
+        "Claude Code",
+        "Antigravity (agy)",
+        "OpenCode",
+        "Pytest",
+        "Vitest",
+        "Playwright / Cypress",
+        "Ruff / ty / Oxlint",
+        "GitHub Actions CI",
+      ],
+    },
+  ],
   externalProfiles: [
     {
       label: "ORCID",
@@ -750,19 +847,25 @@ export const content: SiteContent = {
       title: "Regionale Klimamodellierung und Downscaling",
       icon: "mdi-weather-partly-cloudy",
       description:
-        "Hochaufgelöste WRF- und COSMO-CLM-Simulationen mit Reanalyse- und GCM-Antrieb, systematisch an Stations- und Satellitenbeobachtungen validiert – vom Experimentdesign bis zum publizierten Datensatz.",
+        "Hochaufgelöste Simulationen mit WRF (v4.8), ICON, MPAS, COSMO-CLM und PALM-4U mit ERA5-Reanalyse- und GCM-Antrieb – von Physik-Sensitivitätsexperimenten über automatisierte HPC-Kampagnen bis zur systematischen Validierung an Stations- und Satellitendaten.",
     },
     {
-      title: "Klimadaten-Engineering",
+      title: "Klima-, Geodaten- & angewandtes ML-Daten-Engineering",
       icon: "mdi-database-cog-outline",
       description:
-        "Reproduzierbare Pipelines für große netCDF-Archive: Postprocessing, Remapping, abgeleitete Variablen, Trend- und Unsicherheitsanalysen sowie Community-Datenstandards wie der [UC]²-Standard.",
+        "Reproduzierbare Python-, xarray-, Dask- und CDO-Pipelines für CF-konforme NetCDF- und Zarr-Archive, räumliche PostGIS-Analysen, Community-Datenstandards ([UC]²) sowie angewandte NLP/OCR- und PyTorch-Anreicherungspipelines.",
     },
     {
-      title: "Wissenschaftliche Software und Datenplattformen",
+      title: "Full-Stack-Forschungssoftware & Webplattformen",
       icon: "mdi-monitor-dashboard",
       description:
-        "Forschungsdatenportale, APIs und interaktive Visualisierung, die Klimadaten über die Modellierungsgruppe hinaus nutzbar machen – darunter das UC2-DMS, UCO Berlin und MaRESS.",
+        "Typisierte Full-Stack-Forschungsportale, APIs und interaktive Diagnostik mit TypeScript, Vue 3, Nuxt 4, FastAPI, PostgreSQL/PostGIS, OpenLayers und ECharts – von DARWIN-Dashboards und MaRESS bis zu UC2-DMS und UCO Berlin.",
+    },
+    {
+      title: "Reproduzierbares Rechnen, HPC & agentische KI-Workflows",
+      icon: "mdi-code-tags-check",
+      description:
+        "Deklarative NixOS- und devenv.nix-Umgebungen, BeeGFS-/Linux-HPC-Infrastruktur, kryptographisch signierte Artefakt-Auslieferung sowie spezifikationsgetriebene KI-gestützte Entwicklung mit Claude Code, Antigravity und OpenCode samt strengen Test- und Linting-Prüfungen.",
     },
   ],
   infrastructure: [
@@ -773,16 +876,16 @@ export const content: SiteContent = {
         "Certified BeeGFS System Engineer. Praktische Erfahrung mit parallelen Dateisystemen, Metadaten- und Speicherzielen, RAID-Design und den Speicherabwägungen von Multi-Terabyte-Modellarchiven.",
     },
     {
-      title: "Linux-Administration und Automatisierung",
+      title: "Linux, Nix & reproduzierbare Umgebungen",
       icon: "mdi-console-network-outline",
       description:
-        "Linux-Systemadministration mit SaltStack- und Ansible-Automatisierung, Proxmox-Virtualisierung und NixOS – für reproduzierbares und wartbares Forschungsrechnen.",
+        "Linux-Systemadministration mit SaltStack, Ansible, Proxmox und NixOS neben deklarativen devenv.nix-Entwicklungsumgebungen, Docker Compose, uv, pnpm und automatisierten CI-Pipelines.",
     },
     {
-      title: "Modelllauf-Workflows",
+      title: "Modelllauf- & Auslieferungs-Workflows",
       icon: "mdi-server-network",
       description:
-        "Job-Orchestrierung, InfiniBand-Netzwerke und Speicherdurchsatz-Tuning für langlaufende WRF-Simulationen und ihre Postprocessing-Ketten.",
+        "Automatisierte WRF-Kampagnen-Orchestrierung, Job-Watcher, InfiniBand-Netzwerke, Speicherdurchsatz-Tuning und kryptographisch signierte Artefakt-Auslieferung für reproduzierbare Postprocessing-Ketten.",
     },
   ],
   researchCollaborations: [
@@ -810,21 +913,28 @@ export const content: SiteContent = {
       icon: "mdi-weather-partly-cloudy",
       scope: "Modellierung & Validierung",
       description:
-        "Experimentdesign, Bewertung von WRF- und COSMO-CLM-Downscaling, Bias- und Unsicherheitsanalysen gegen Stations- und Satellitendaten sowie belastbare Klimadiagnostik.",
+        "Experimentdesign, Bewertung von Downscaling- und Stadtklimasimulationen mit WRF, ICON, MPAS, COSMO-CLM und PALM-4U, Bias- und Unsicherheitsanalysen gegen Stations- und Satellitendaten sowie belastbare Klimadiagnostik.",
     },
     {
-      title: "Wissenschaftliche Software, Datenpipelines & Portale",
+      title: "Wissenschaftliche Software, Datenpipelines & Full-Stack-Plattformen",
       icon: "mdi-database-cog-outline",
-      scope: "Daten-Engineering & Webplattformen",
+      scope: "Daten-Engineering & Web-/Mobile-Apps",
       description:
-        "Reproduzierbare Python-, xarray- und netCDF-Pipelines sowie geowissenschaftliche PostGIS-, FastAPI- und Vue-3-Portale, die Umweltdaten für Teams und Kunden nutzbar machen.",
+        "Reproduzierbare Python-, xarray- und Zarr/NetCDF-Pipelines sowie Full-Stack-Systeme mit TypeScript, Vue 3/Nuxt 4, FastAPI, PostgreSQL/PostGIS, OpenLayers, Capacitor-Mobile und OpenAPI samt automatisierten E2E-Tests.",
     },
     {
-      title: "HPC- & Linux-Forschungsrechen-Infrastruktur",
+      title: "Reproduzierbare Umgebungen, HPC- & Linux-Infrastruktur",
       icon: "mdi-server-network",
-      scope: "Systeme & Speicher",
+      scope: "Systeme, Nix & Speicher",
       description:
-        "Beratung zu parallelen BeeGFS-Dateisystemen (Certified Engineer), Linux-Administration mit Ansible, SaltStack und NixOS sowie Durchsatzoptimierung für rechenintensive Simulationen.",
+        "Beratung zu parallelen BeeGFS-Dateisystemen (Certified Engineer), Linux-Administration mit Ansible, SaltStack, NixOS und deklarativen devenv.nix-Umgebungen, Docker/Traefik-Deployments und Durchsatzoptimierung.",
+    },
+    {
+      title: "Angewandte KI, NLP & agentisches Software-Engineering",
+      icon: "mdi-code-tags-check",
+      scope: "Angewandtes ML & KI-gestützte Entwicklung",
+      description:
+        "Angewandte spaCy-, OCR- und lokale PyTorch/Transformers-Pipelines sowie spezifikationsgetriebene, agentische Entwicklungs-Workflows (Claude Code, Antigravity, OpenCode) mit strenger Typprüfung, Linting und automatisierter Verifikation.",
     },
   ],
   consultingShowcase: {
@@ -833,7 +943,16 @@ export const content: SiteContent = {
     timeframe: "02/2024 – heute",
     summary:
       "Angewandte Klima- und Bodenintelligenz-Plattform: Probenlebenszyklen, Gesundheits-Scoring, Pflegeempfehlungen, Reporting und mehrsprachige Workflows, die Umweltmessungen in operative Entscheidungen übersetzen.",
-    stack: ["Vue 3", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
+    stack: [
+      "Vue 3",
+      "TypeScript",
+      "FastAPI",
+      "SQLModel",
+      "PostgreSQL",
+      "Typst",
+      "Nix / devenv",
+      "Docker",
+    ],
     outcomes: [
       "Wissenschaftlich fundierte Scoring- und Empfehlungsworkflows",
       "Reporting-Pipelines von Rohdaten aus Station und Boden bis zum Kundendokument",

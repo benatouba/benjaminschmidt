@@ -88,6 +88,21 @@ describe("unified CV (/cv) and consolidated Contact (/contact)", () => {
       expect(mainText).toContain("magna cum laude");
       expect(mainText).toContain("Certified BeeGFS System Engineer");
 
+      // Technical skills & methods section (5 structured skill groups)
+      const skillsSection = doc.querySelector("[data-cv-section='skills']");
+      expect(skillsSection, `Expected Technical Skills section on ${routePath}`).not.toBeNull();
+      expect(skillsSection?.querySelectorAll(".skill-group").length).toBe(5);
+      const skillsText = skillsSection?.textContent ?? "";
+      expect(skillsText).toContain("WRF (v4.8)");
+      expect(skillsText).toContain("ICON");
+      expect(skillsText).toContain("MPAS");
+      expect(skillsText).toContain("PALM-4U");
+      expect(skillsText).toContain("TypeScript");
+      expect(skillsText).toContain("Nix / NixOS");
+      expect(skillsText).toContain("Claude Code");
+      expect(skillsText).toContain("Antigravity (agy)");
+      expect(skillsText).toContain("OpenCode");
+
       // Research Collaborations section (academic/institutional partners, not consulting clients)
       const collabSection = doc.querySelector("[data-cv-section='research-collaborations']");
       expect(

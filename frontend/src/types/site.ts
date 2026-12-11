@@ -142,9 +142,15 @@ export interface ConsultingClient {
   url?: string;
 }
 
+export interface SkillGroup {
+  category: string;
+  items: string[];
+}
+
 export interface SiteContent {
   navItems: NavigationItem[];
   profile: ProfileInfo;
+  skillGroups: SkillGroup[];
   impactHighlights: ImpactHighlight[];
   careerStages: CareerStage[];
   publicationSummaries: PublicationSummary[];

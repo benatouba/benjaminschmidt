@@ -107,7 +107,11 @@ const profilePhotoSrcset = `${profilePhotoSmall} 256w, ${profilePhoto} 384w`;
         <div class="toolkit-block">
           <p class="toolkit-heading">{{ t("hero.coreStrengths") }}</p>
           <div class="toolkit-chips">
-            <span v-for="skill in props.profile.skills.slice(0, 8)" :key="skill" class="skill-chip">
+            <span
+              v-for="skill in props.profile.skills.slice(0, 10)"
+              :key="skill"
+              class="skill-chip"
+            >
               {{ skill }}
             </span>
           </div>

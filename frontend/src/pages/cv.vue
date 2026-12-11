@@ -13,6 +13,7 @@ const content = useSiteContent();
     :education="content.education"
     :honors="content.honors"
     :certifications="content.certifications"
+    :skill-groups="content.skillGroups"
     :collaborations="content.researchCollaborations"
   />
 </template>

@@ -68,7 +68,7 @@ describe("editorial visual redesign, 5-section homepage, 6-link nav, and theme s
       expect(
         focusSection.querySelector('a[href="https://www.b-tu.de/fg-meteorologie/"]'),
       ).not.toBeNull();
-      expect(focusSection.querySelectorAll(".focus-pillar").length).toBe(3);
+      expect(focusSection.querySelectorAll(".focus-pillar").length).toBe(4);
 
       // (3) Selected Publications (3-4 cards)
       const pubSection = topSections[2]!;

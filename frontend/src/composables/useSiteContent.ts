@@ -16,6 +16,7 @@ const EMPTY_CONTENT: SiteContent = {
     interests: [],
     skills: [],
   },
+  skillGroups: [],
   impactHighlights: [],
   careerStages: [],
   publicationSummaries: [],
