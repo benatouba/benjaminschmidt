@@ -23,13 +23,13 @@ const slug = computed(() =>
 );
 const hasRequestedSlug = computed(() => Boolean(slug.value));
 
-const insight = computed(() =>
-  content.value.publicationInsights.find((entry) => entry.slug === slug.value),
+const summary = computed(() =>
+  content.value.publicationSummaries.find((entry) => entry.slug === slug.value),
 );
 
 const pageTitle = computed(() => {
-  if (insight.value) {
-    return insight.value.title;
+  if (summary.value) {
+    return summary.value.title;
   }
 
   if (hasRequestedSlug.value) {
@@ -40,8 +40,8 @@ const pageTitle = computed(() => {
 });
 
 const pageCopy = computed(() => {
-  if (insight.value) {
-    return insight.value.oneLiner;
+  if (summary.value) {
+    return summary.value.oneLiner;
   }
 
   if (hasRequestedSlug.value) {
@@ -54,7 +54,7 @@ const pageCopy = computed(() => {
 
 <template>
   <PageSectionShell :title="pageTitle" :kicker="t('pages.publications.kicker')" :copy="pageCopy">
-    <PublicationDetailSection v-if="insight" :insight="insight" />
+    <PublicationDetailSection v-if="summary" :summary="summary" />
     <section v-else class="missing-entry">
       <div class="missing-card">
         <p class="missing-copy">{{ t("pages.publications.notFoundCopy") }}</p>

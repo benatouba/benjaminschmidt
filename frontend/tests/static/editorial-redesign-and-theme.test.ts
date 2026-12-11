@@ -1,83 +1,19 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { mdiHelpCircleOutline } from "@mdi/js";
-import { Window } from "happy-dom";
 import { describe, expect, it } from "vitest";
 
-const DIST_DIR = resolve(import.meta.dirname, "../../dist");
-const SITE_ORIGIN = "https://benrlschmidt.de";
-
-const LOCALES = ["en", "de", "es"] as const;
-type Locale = (typeof LOCALES)[number];
-
-const localizePath = (basePath: string, locale: Locale): string => {
-  if (locale === "en") {
-    return basePath;
-  }
-
-  return basePath === "/" ? `/${locale}` : `/${locale}${basePath}`;
-};
-
-const htmlFilePathForRoute = (routePath: string): string => {
-  if (routePath === "/") {
-    return resolve(DIST_DIR, "index.html");
-  }
-
-  return resolve(DIST_DIR, routePath.replace(/^\/+/, ""), "index.html");
-};
-
-const collectFilesWithExtension = (dir: string, ext: string): string[] => {
-  const results: string[] = [];
-
-  for (const entry of readdirSync(dir)) {
-    const fullPath = resolve(dir, entry);
-    const stats = statSync(fullPath);
-    if (stats.isDirectory()) {
-      results.push(...collectFilesWithExtension(fullPath, ext));
-    } else if (fullPath.endsWith(ext)) {
-      results.push(fullPath);
-    }
-  }
-
-  return results;
-};
-
-const parseHtml = (html: string, url = SITE_ORIGIN) => {
-  const window = new Window({ url });
-  window.document.write(html);
-  return window.document;
-};
-
-const assertValidHeadingHierarchy = (doc: Document, label: string) => {
-  const headings = Array.from(
-    doc.querySelectorAll("main h1, main h2, main h3, main h4, main h5, main h6"),
-  );
-  const h1s = headings.filter((el) => el.tagName === "H1");
-
-  expect(h1s.length, `Expected exactly one <h1> on ${label}`).toBe(1);
-  expect(headings[0]?.tagName, `Expected first heading in <main> to be <h1> on ${label}`).toBe(
-    "H1",
-  );
-
-  let previousLevel = 1;
-  for (let index = 1; index < headings.length; index += 1) {
-    const heading = headings[index]!;
-    const level = Number(heading.tagName.slice(1));
-    expect(
-      level,
-      `Skipped heading level on ${label}: h${previousLevel} -> h${level} ("${heading.textContent?.trim()}")`,
-    ).toBeLessThanOrEqual(previousLevel + 1);
-    previousLevel = level;
-  }
-
-  const h1Text = h1s[0]?.textContent?.trim() ?? "";
-  const firstH2 = headings.find((el) => el.tagName === "H2");
-  if (firstH2) {
-    expect(firstH2.textContent?.trim(), `Duplicate adjacent H2 repeating H1 on ${label}`).not.toBe(
-      h1Text,
-    );
-  }
-};
+import {
+  DIST_DIR,
+  LOCALES,
+  SITE_ORIGIN,
+  assertCleanHeadingHierarchy,
+  collectFilesWithExtension,
+  htmlFilePathForRoute,
+  localizePath,
+  parseHtml,
+} from "./helpers";
+import type { Locale } from "./helpers";
 
 describe("editorial visual redesign, 5-section homepage, 6-link nav, and theme system", () => {
   it("renders a focused 5-section homepage across EN, DE, and ES with Hero, Research Focus + BTU/GArua spotlight, Selected Publications, Featured Projects, and compact Consulting + Contact strip", () => {
@@ -266,7 +202,7 @@ describe("editorial visual redesign, 5-section homepage, 6-link nav, and theme s
         `Found ${fallbackPaths.length} fallback '?' icon(s) in ${filePath}`,
       ).toBe(0);
 
-      assertValidHeadingHierarchy(doc, filePath);
+      assertCleanHeadingHierarchy(doc, filePath);
     }
   });
 

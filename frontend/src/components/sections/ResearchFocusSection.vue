@@ -4,10 +4,10 @@ import { useI18n } from "vue-i18n";
 import AppIcon from "@/components/ui/AppIcon.vue";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
 
-import type { CareerStage, ResearchProject, ResearchService } from "@/types/site";
+import type { CareerStage, ResearchFocusPillar, ResearchProject } from "@/types/site";
 
 defineProps<{
-  pillars: ResearchService[];
+  pillars: ResearchFocusPillar[];
   spotlightProject?: ResearchProject;
   leadAppointment?: CareerStage;
 }>();
@@ -20,9 +20,9 @@ const { localizedPath } = useLocalizedPath();
   <section id="research-focus" class="section-block section-anchor">
     <div class="app-container">
       <div class="section-heading">
-        <p class="kicker">{{ t("services.kicker") }}</p>
-        <h2>{{ t("services.heading") }}</h2>
-        <p class="section-copy">{{ t("services.copy") }}</p>
+        <p class="kicker">{{ t("researchFocus.kicker") }}</p>
+        <h2>{{ t("researchFocus.heading") }}</h2>
+        <p class="section-copy">{{ t("researchFocus.copy") }}</p>
       </div>
 
       <article v-if="spotlightProject && leadAppointment" class="spotlight-card">

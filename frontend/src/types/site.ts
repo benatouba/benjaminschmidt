@@ -46,7 +46,7 @@ export type PublicationKind =
   | "Editorial"
   | "Review";
 
-export interface PublicationInsight {
+export interface PublicationSummary {
   slug: string;
   title: string;
   outlet: string;
@@ -73,13 +73,6 @@ export interface ResearchProject {
   stack: string[];
   outcomes: string[];
   link?: string;
-}
-
-export interface ContactLink {
-  label: string;
-  href?: string;
-  icon: string;
-  sublabel: string;
 }
 
 export interface EducationEntry {
@@ -111,7 +104,7 @@ export interface ExternalProfileLink {
   category: "Academic" | "Code" | "Professional" | "Personal";
 }
 
-export interface ResearchService {
+export interface ResearchFocusPillar {
   title: string;
   icon: string;
   audience?: string;
@@ -154,17 +147,16 @@ export interface SiteContent {
   profile: ProfileInfo;
   impactHighlights: ImpactHighlight[];
   careerStages: CareerStage[];
-  publicationInsights: PublicationInsight[];
+  publicationSummaries: PublicationSummary[];
   projects: ResearchProject[];
   education: EducationEntry[];
   honors: HonorEntry[];
   certifications: CertificationEntry[];
   externalProfiles: ExternalProfileLink[];
-  services: ResearchService[];
-  infrastructure: ResearchService[];
+  researchFocus: ResearchFocusPillar[];
+  infrastructure: ResearchFocusPillar[];
   researchCollaborations: ResearchCollaboration[];
   consultingOfferings: ConsultingOffering[];
   consultingShowcase: ConsultingShowcase;
   consultingClients: ConsultingClient[];
-  contactLinks: ContactLink[];
 }

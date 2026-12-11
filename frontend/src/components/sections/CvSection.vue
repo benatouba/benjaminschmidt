@@ -2,6 +2,7 @@
 import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
+import { EXTERNAL_PROFILES } from "@/data/identity";
 import type {
   CareerStage,
   CertificationEntry,
@@ -73,7 +74,7 @@ const printCv = () => {
             ORCID: {{ profile.orcid.split("/").pop() }}
           </a>
           <a
-            href="https://github.com/benatouba"
+            :href="EXTERNAL_PROFILES.github"
             target="_blank"
             rel="noopener noreferrer"
             class="contact-link"

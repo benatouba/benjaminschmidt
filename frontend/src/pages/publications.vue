@@ -8,7 +8,7 @@ import { useSiteContent } from "@/composables/useSiteContent";
 
 const { t } = useI18n({ useScope: "global" });
 const content = useSiteContent();
-const publicationInsights = computed(() => content.value.publicationInsights);
+const publicationSummaries = computed(() => content.value.publicationSummaries);
 </script>
 
 <template>
@@ -17,7 +17,7 @@ const publicationInsights = computed(() => content.value.publicationInsights);
     :kicker="t('pages.publications.kicker')"
     :copy="t('pages.publications.copy')"
   >
-    <PublicationsSection :insights="publicationInsights" />
+    <PublicationsSection :summaries="publicationSummaries" />
   </PageSectionShell>
 </template>
 

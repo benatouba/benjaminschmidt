@@ -1,45 +1,8 @@
 // @vitest-environment happy-dom
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createMemoryHistory } from "vue-router";
 
-import { createSiteApp } from "@/app";
-import { preloadLegalDocuments } from "@/composables/useLegalDocument";
-import { preloadSiteContent } from "@/composables/useSiteContent";
-import { preloadLocaleMessages } from "@/i18n";
-import { extractLocaleFromPath } from "@/router/localize";
-
-const mountAppAt = async (initialPath: string) => {
-  const { locale, basePath } = extractLocaleFromPath(initialPath);
-  const history = createMemoryHistory();
-
-  await Promise.all([
-    preloadLocaleMessages(locale),
-    preloadSiteContent(locale),
-    basePath === "/impressum" || basePath === "/privacy" || basePath === "/terms"
-      ? preloadLegalDocuments(locale)
-      : Promise.resolve(),
-  ]);
-
-  const { router, i18n } = createSiteApp({
-    initialLocale: locale,
-    history,
-  });
-
-  await preloadLocaleMessages(locale, i18n);
-  await router.push(initialPath);
-  await router.isReady();
-
-  const { default: App } = await import("@/App.vue");
-  const wrapper = mount(App, {
-    global: {
-      plugins: [router, i18n],
-    },
-  });
-
-  await flushPromises();
-  return { wrapper, router, i18n };
-};
+import { mountAppAt } from "./helpers";
 
 describe("client-side localized routing and locale switching", () => {
   beforeEach(() => {
@@ -165,5 +128,60 @@ describe("client-side localized routing and locale switching", () => {
     expect(privacyFooterLink!.attributes("href")).toBe("/de/privacy");
 
     wrapper.unmount();
+  });
+
+  it("redirects root / to saved non-default locale preference on client startup while preserving query and hash", async () => {
+    localStorage.setItem("locale", "de");
+
+    const { wrapper, router } = await mountAppAt("/?ref=orcid#projects", {
+      applyLocaleRedirect: true,
+    });
+
+    expect(router.currentRoute.value.fullPath).toBe("/de?ref=orcid#projects");
+    expect(document.documentElement.getAttribute("lang")).toBe("de");
+    expect(document.title).toContain("Atmosphären- & Klimawissenschaftler");
+
+    wrapper.unmount();
+  });
+
+  it("never hijacks explicit localized URLs or direct English subpages regardless of saved locale preference", async () => {
+    localStorage.setItem("locale", "en");
+    const deVisit = await mountAppAt("/de/", { applyLocaleRedirect: true });
+    expect(deVisit.router.currentRoute.value.path).toBe("/de/");
+    expect(document.documentElement.getAttribute("lang")).toBe("de");
+    deVisit.wrapper.unmount();
+
+    localStorage.setItem("locale", "de");
+    const enSubpageVisit = await mountAppAt("/publications/galapagos-downscaling", {
+      applyLocaleRedirect: true,
+    });
+    expect(enSubpageVisit.router.currentRoute.value.path).toBe(
+      "/publications/galapagos-downscaling",
+    );
+    expect(document.documentElement.getAttribute("lang")).toBe("en");
+    enSubpageVisit.wrapper.unmount();
+  });
+
+  it("persists 'en' when switching back to English so subsequent visits to / stay on English", async () => {
+    localStorage.setItem("locale", "de");
+
+    const firstVisit = await mountAppAt("/de");
+    const enButton = firstVisit.wrapper
+      .findAll(".lang-switcher .lang-btn")
+      .find((btn) => btn.attributes("lang") === "en");
+    expect(enButton).toBeDefined();
+
+    await enButton!.trigger("click");
+    await vi.waitFor(() => {
+      expect(firstVisit.router.currentRoute.value.path).toBe("/");
+    });
+    expect(localStorage.getItem("locale")).toBe("en");
+    firstVisit.wrapper.unmount();
+
+    // Fresh visit to / with stored "en" stays on /
+    const returnVisit = await mountAppAt("/", { applyLocaleRedirect: true });
+    expect(returnVisit.router.currentRoute.value.path).toBe("/");
+    expect(document.documentElement.getAttribute("lang")).toBe("en");
+    returnVisit.wrapper.unmount();
   });
 });

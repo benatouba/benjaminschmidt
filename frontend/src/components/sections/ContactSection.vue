@@ -3,27 +3,20 @@ import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
-import type { ContactLink, ProfileInfo } from "@/types/site";
+import type { ProfileInfo } from "@/types/site";
 
 const props = withDefaults(
   defineProps<{
     profile: ProfileInfo;
-    links: ContactLink[];
     showHeading?: boolean;
-    showLinksPanel?: boolean;
   }>(),
   {
     showHeading: true,
-    showLinksPanel: true,
   },
 );
 
 const { t } = useI18n({ useScope: "global" });
 const { localizedPath } = useLocalizedPath();
-
-const isExternalLink = (href?: string): boolean => {
-  return Boolean(href && /^https?:\/\//i.test(href));
-};
 </script>
 
 <template>
@@ -52,39 +45,7 @@ const isExternalLink = (href?: string): boolean => {
           </div>
         </div>
 
-        <div v-if="props.showLinksPanel" class="links-panel">
-          <a
-            v-for="link in links"
-            :key="link.label"
-            :href="link.href"
-            :target="isExternalLink(link.href) ? '_blank' : undefined"
-            :rel="isExternalLink(link.href) ? 'noopener noreferrer' : undefined"
-            class="link-item"
-          >
-            <div class="link-icon">
-              <AppIcon :icon="link.icon" size="20" />
-            </div>
-            <div class="link-content">
-              <span class="link-label">{{ link.label }}</span>
-              <span class="link-sublabel">{{
-                link.href ? link.sublabel : t("contact.comingSoon")
-              }}</span>
-            </div>
-            <AppIcon
-              :icon="
-                link.href
-                  ? isExternalLink(link.href)
-                    ? 'mdi-arrow-top-right'
-                    : 'mdi-arrow-right'
-                  : 'mdi-clock-outline'
-              "
-              size="16"
-              class="link-arrow"
-            />
-          </a>
-        </div>
-
-        <div v-else class="links-panel direct-details-panel">
+        <div class="links-panel direct-details-panel">
           <a :href="`mailto:${profile.email}`" class="link-item">
             <div class="link-icon">
               <AppIcon icon="mdi-email-outline" size="20" />

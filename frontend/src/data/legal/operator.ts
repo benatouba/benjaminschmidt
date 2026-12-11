@@ -1,3 +1,5 @@
+import { CANONICAL_NAME, PUBLIC_EMAIL, SITE_ORIGIN } from "@/data/identity";
+
 import type { AppLocale } from "@/i18n";
 
 export interface LegalOperatorInfo {
@@ -20,7 +22,7 @@ export interface LegalOperatorInfo {
 export const LEGAL_LAST_UPDATED = "2026-12-10";
 
 export const legalOperator: LegalOperatorInfo = {
-  name: "Dr. Benjamin Schmidt",
+  name: CANONICAL_NAME,
   street: "Kaiserin-Augusta-Allee 43",
   postalCode: "10589",
   city: "Berlin",
@@ -29,11 +31,11 @@ export const legalOperator: LegalOperatorInfo = {
     de: "Deutschland",
     es: "Alemania",
   },
-  email: "benjamin.schmidt@b-tu.de",
+  email: PUBLIC_EMAIL,
   phoneDisplay: "+49 30 79743197",
   phoneHref: "tel:+493079743197",
   websiteDomain: "benrlschmidt.de",
-  websiteUrl: "https://benrlschmidt.de",
+  websiteUrl: SITE_ORIGIN,
   economicId: "DE418112117-00001",
   vatId: undefined,
 };

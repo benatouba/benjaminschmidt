@@ -4,11 +4,11 @@ import { useI18n } from "vue-i18n";
 
 import AppIcon from "@/components/ui/AppIcon.vue";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
-import type { PublicationInsight, PublicationKind } from "@/types/site";
+import type { PublicationKind, PublicationSummary } from "@/types/site";
 
 const props = withDefaults(
   defineProps<{
-    insights: PublicationInsight[];
+    summaries: PublicationSummary[];
     showHeading?: boolean;
   }>(),
   {
@@ -38,11 +38,11 @@ const preferredKinds: PublicationKind[] = [
 
 const writingKinds = computed<Array<"All" | PublicationKind>>(() => [
   "All",
-  ...preferredKinds.filter((kind) => props.insights.some((entry) => entry.kind === kind)),
+  ...preferredKinds.filter((kind) => props.summaries.some((entry) => entry.kind === kind)),
 ]);
 
 const filteredEntries = computed(() =>
-  props.insights.filter((entry) => kindFilter.value === "All" || entry.kind === kindFilter.value),
+  props.summaries.filter((entry) => kindFilter.value === "All" || entry.kind === kindFilter.value),
 );
 
 watchEffect(() => {
@@ -80,7 +80,7 @@ const kindLabel = (kind: "All" | PublicationKind) => {
         <p class="section-copy">{{ t("publications.copy") }}</p>
       </div>
 
-      <div v-if="insights.length" class="filter-bar">
+      <div v-if="summaries.length" class="filter-bar">
         <button
           v-for="kind in writingKinds"
           :key="kind"

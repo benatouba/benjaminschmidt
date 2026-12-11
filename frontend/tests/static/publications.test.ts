@@ -1,13 +1,14 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { Window } from "happy-dom";
 import { describe, expect, it } from "vitest";
 
-const DIST_DIR = resolve(import.meta.dirname, "../../dist");
-const SITE_ORIGIN = "https://benrlschmidt.de";
-
-const LOCALES = ["en", "de", "es"] as const;
-type Locale = (typeof LOCALES)[number];
+import {
+  LOCALES,
+  SITE_ORIGIN,
+  assertCleanHeadingHierarchy,
+  extractJsonLdBlocks,
+  localizePath,
+  parseRouteDocument,
+} from "./helpers";
+import type { Locale } from "./helpers";
 
 interface ExpectedPublication {
   slug: string;
@@ -264,58 +265,6 @@ const EXPECTED_PUBLICATIONS: readonly ExpectedPublication[] = [
   },
 ];
 
-const localizePath = (basePath: string, locale: Locale): string => {
-  if (locale === "en") {
-    return basePath;
-  }
-
-  return basePath === "/" ? `/${locale}` : `/${locale}${basePath}`;
-};
-
-const htmlFilePathForRoute = (routePath: string): string => {
-  if (routePath === "/") {
-    return resolve(DIST_DIR, "index.html");
-  }
-
-  const trimmed = routePath.replace(/^\/+/, "");
-  return resolve(DIST_DIR, trimmed, "index.html");
-};
-
-const parseRouteDocument = (routePath: string) => {
-  const html = readFileSync(htmlFilePathForRoute(routePath), "utf8");
-  const window = new Window({ url: `${SITE_ORIGIN}${routePath}` });
-  window.document.write(html);
-  return window.document;
-};
-
-const assertCleanHeadingHierarchy = (doc: Document, routePath: string) => {
-  const headings = Array.from(doc.querySelectorAll("h1, h2, h3, h4, h5, h6"));
-  const h1s = headings.filter((el) => el.tagName === "H1");
-
-  expect(h1s.length, `Expected exactly one <h1> on ${routePath}`).toBe(1);
-  expect(headings[0]?.tagName, `Expected first heading to be <h1> on ${routePath}`).toBe("H1");
-
-  let previousLevel = 1;
-  for (let index = 1; index < headings.length; index += 1) {
-    const heading = headings[index]!;
-    const level = Number(heading.tagName.slice(1));
-    expect(
-      level,
-      `Heading level skipped on ${routePath}: ${headings[index - 1]?.tagName} -> ${heading.tagName}`,
-    ).toBeLessThanOrEqual(previousLevel + 1);
-    previousLevel = level;
-  }
-
-  const h1Text = h1s[0]?.textContent?.trim() ?? "";
-  const firstH2 = headings.find((el) => el.tagName === "H2");
-  if (firstH2) {
-    expect(
-      firstH2.textContent?.trim(),
-      `Expected no duplicate adjacent H2 repeating H1 on ${routePath}`,
-    ).not.toBe(h1Text);
-  }
-};
-
 describe("prerendered Publication Summary pages", () => {
   it("renders full Publication Summary content (not the list) across all 15 localized routes", () => {
     for (const locale of LOCALES) {
@@ -445,17 +394,17 @@ describe("prerendered Publication Summary pages", () => {
         );
 
         // Valid ScholarlyArticle JSON-LD block
-        const ldScripts = Array.from(doc.querySelectorAll('script[type="application/ld+json"]'));
-        const parsedBlocks = ldScripts.map((script) => {
-          const raw = script.textContent?.trim() ?? "";
-          expect(raw.length, `Expected non-empty JSON-LD script on ${routePath}`).toBeGreaterThan(
-            2,
-          );
-          return JSON.parse(raw) as Record<string, unknown>;
-        });
+        const parsedBlocks = extractJsonLdBlocks(doc);
 
         const articleLd = parsedBlocks.find((block) => block["@type"] === "ScholarlyArticle");
         expect(articleLd, `Expected ScholarlyArticle JSON-LD on ${routePath}`).toBeDefined();
+        expect(
+          parsedBlocks.some((block) => block["@type"] === "ProfilePage"),
+          `Did not expect ProfilePage JSON-LD on Publication Summary ${routePath}`,
+        ).toBe(false);
+        expect(parsedBlocks.length, `Expected only ScholarlyArticle JSON-LD on ${routePath}`).toBe(
+          1,
+        );
 
         expect(articleLd?.["@context"]).toBe("https://schema.org");
         expect(articleLd?.headline).toBe(pub.title);

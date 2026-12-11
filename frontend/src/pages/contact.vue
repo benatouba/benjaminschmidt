@@ -16,12 +16,7 @@ const content = useSiteContent();
     :kicker="t('pages.contact.kicker')"
     :copy="t('pages.contact.copy')"
   >
-    <ContactSection
-      :profile="content.profile"
-      :links="content.contactLinks"
-      :show-heading="false"
-      :show-links-panel="false"
-    />
+    <ContactSection :profile="content.profile" :show-heading="false" />
     <ProfilesSection :profiles="content.externalProfiles" show-heading />
   </PageSectionShell>
 </template>

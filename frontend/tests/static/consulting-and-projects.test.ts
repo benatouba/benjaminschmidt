@@ -1,73 +1,20 @@
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { mdiHelpCircleOutline } from "@mdi/js";
-import { Window } from "happy-dom";
 import { describe, expect, it } from "vitest";
 
-const DIST_DIR = resolve(import.meta.dirname, "../../dist");
-const SITE_ORIGIN = "https://benrlschmidt.de";
-const PUBLIC_CONTACT_EMAIL = "benjamin.schmidt@b-tu.de";
-
-const LOCALES = ["en", "de", "es"] as const;
-type Locale = (typeof LOCALES)[number];
-
-const localizePath = (basePath: string, locale: Locale): string => {
-  if (locale === "en") {
-    return basePath;
-  }
-
-  return basePath === "/" ? `/${locale}` : `/${locale}${basePath}`;
-};
-
-const htmlFilePathForRoute = (routePath: string): string => {
-  if (routePath === "/") {
-    return resolve(DIST_DIR, "index.html");
-  }
-
-  return resolve(DIST_DIR, routePath.replace(/^\/+/, ""), "index.html");
-};
-
-const parseHtml = (html: string) => {
-  const window = new Window({ url: SITE_ORIGIN });
-  window.document.write(html);
-  return window.document;
-};
-
-const collectFilesWithExtension = (dir: string, ext: string): string[] => {
-  const results: string[] = [];
-
-  for (const entry of readdirSync(dir)) {
-    const fullPath = resolve(dir, entry);
-    const stats = statSync(fullPath);
-    if (stats.isDirectory()) {
-      results.push(...collectFilesWithExtension(fullPath, ext));
-    } else if (fullPath.endsWith(ext)) {
-      results.push(fullPath);
-    }
-  }
-
-  return results;
-};
-
-const assertValidHeadingHierarchy = (doc: ReturnType<typeof parseHtml>, routePath: string) => {
-  const headings = Array.from(
-    doc.querySelectorAll("main h1, main h2, main h3, main h4, main h5, main h6"),
-  );
-  const h1Count = headings.filter((el) => el.tagName === "H1").length;
-  expect(h1Count, `Expected exactly one <h1> on ${routePath}`).toBe(1);
-
-  let previousLevel = 0;
-  for (const heading of headings) {
-    const level = Number(heading.tagName.slice(1));
-    if (previousLevel > 0) {
-      expect(
-        level,
-        `Skipped heading level on ${routePath}: h${previousLevel} -> h${level} ("${heading.textContent?.trim()}")`,
-      ).toBeLessThanOrEqual(previousLevel + 1);
-    }
-    previousLevel = level;
-  }
-};
+import {
+  DIST_DIR,
+  LOCALES,
+  PUBLIC_CONTACT_EMAIL,
+  SITE_ORIGIN,
+  assertCleanHeadingHierarchy,
+  collectFilesWithExtension,
+  htmlFilePathForRoute,
+  localizePath,
+  parseHtml,
+} from "./helpers";
+import type { Locale } from "./helpers";
 
 describe("Consulting Track (/consulting) and /services retirement", () => {
   it("prerenders /consulting across EN, DE, and ES with advisory offerings, Alganize showcase linking to alganize.de, Consulting Clients, and non-binding Public Contact CTA", () => {
@@ -111,7 +58,7 @@ describe("Consulting Track (/consulting) and /services retirement", () => {
 
       const doc = parseHtml(readFileSync(filePath, "utf8"));
       expect(doc.documentElement.getAttribute("lang")).toBe(locale);
-      assertValidHeadingHierarchy(doc, routePath);
+      assertCleanHeadingHierarchy(doc, routePath);
 
       // Zero '?' fallback icon paths on /consulting
       const fallbackIcons = Array.from(doc.querySelectorAll("svg path")).filter(
@@ -222,7 +169,7 @@ describe("Academic Research Projects (/projects) with GArua and Research Computi
     for (const locale of LOCALES) {
       const routePath = localizePath("/projects", locale);
       const doc = parseHtml(readFileSync(htmlFilePathForRoute(routePath), "utf8"));
-      assertValidHeadingHierarchy(doc, routePath);
+      assertCleanHeadingHierarchy(doc, routePath);
 
       const projectCards = Array.from(doc.querySelectorAll("#projects .project-card"));
       expect(projectCards.length, `Expected 5 academic Research Projects on ${routePath}`).toBe(5);

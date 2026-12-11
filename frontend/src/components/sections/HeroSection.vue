@@ -5,6 +5,7 @@ import profilePhotoSmall from "@/assets/cv-profile-pro-256.webp";
 import profilePhoto from "@/assets/cv-profile-pro-384.webp";
 import AppIcon from "@/components/ui/AppIcon.vue";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
+import { EXTERNAL_PROFILES } from "@/data/identity";
 
 import type { ProfileInfo } from "@/types/site";
 
@@ -18,22 +19,22 @@ const { localizedPath } = useLocalizedPath();
 const academicLinks = [
   {
     label: "ORCID",
-    href: "https://orcid.org/0000-0002-9669-3360",
+    href: EXTERNAL_PROFILES.orcid,
     icon: "mdi-account-badge-outline",
   },
   {
     label: "Google Scholar",
-    href: "https://scholar.google.de/citations?hl=de&user=cRAeTxYAAAAJ",
+    href: EXTERNAL_PROFILES.googleScholar,
     icon: "mdi-school-outline",
   },
   {
     label: "GitHub",
-    href: "https://github.com/benatouba/",
+    href: EXTERNAL_PROFILES.github,
     icon: "mdi-github",
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/dr-benjamin-schmidt/",
+    href: EXTERNAL_PROFILES.linkedin,
     icon: "mdi-linkedin",
   },
 ];
