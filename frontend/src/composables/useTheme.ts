@@ -5,7 +5,7 @@ export type ThemeMode = "light" | "dark";
 export const THEME_STORAGE_KEY = "theme";
 
 const THEME_COLOR_BY_MODE: Record<ThemeMode, string> = {
-  light: "#f6f8fa",
+  light: "#eae6de",
   dark: "#0d151e",
 };
 

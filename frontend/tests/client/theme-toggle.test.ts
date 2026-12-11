@@ -42,7 +42,7 @@ const mockMatchMedia = (prefersDark: boolean) => {
 describe("system-aware light/dark theme toggle", () => {
   beforeEach(() => {
     localStorage.clear();
-    document.head.innerHTML = '<meta name="theme-color" content="#f6f8fa" />';
+    document.head.innerHTML = '<meta name="theme-color" content="#eae6de" />';
     document.documentElement.removeAttribute("data-theme");
     document.documentElement.setAttribute("lang", "en");
   });

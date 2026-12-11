@@ -103,7 +103,7 @@ describe("atmospheric BS monogram logo, brand assets, preload hints, and reposit
     expect(manifest.name).toBe("Dr. Benjamin Schmidt");
     expect(manifest.description).toMatch(/Climate Scientist/i);
     expect(manifest.theme_color.toLowerCase()).toBe("#0d5c7f");
-    expect(manifest.background_color.toLowerCase()).toBe("#f5f7fa");
+    expect(manifest.background_color.toLowerCase()).toBe("#eae6de");
 
     // Cache-busting query string bumped from old 20260406-3 and consistent across index.html & site.webmanifest
     const indexHtml = readFileSync(resolve(DIST_DIR, "index.html"), "utf8");
